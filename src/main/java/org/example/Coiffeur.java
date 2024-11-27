@@ -14,4 +14,12 @@ public class Coiffeur extends Personnage implements Metiers{
     public void facturerClient() {
 
     }
+
+    public void faireUneCoupe(TypeCoupe typeCoupe){
+
+    }
+
+    public void poserExtesions(int longueur) {
+
+    }
 }
