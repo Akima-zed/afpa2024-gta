@@ -1,8 +1,13 @@
 package org.example;
 
+import java.awt.*;
+
 public class Garagiste extends Personnage implements Metiers {
+
+    // Attribut
     private String[] competence; // je crée un tableau de compétence vide
 
+    // Constructeur
     public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe) {
         super(pseudo, longueurCheveux, taille, sexe);
 
@@ -13,6 +18,7 @@ public class Garagiste extends Personnage implements Metiers {
         };
     }
 
+    // Méthode
     @Override
     public void listerCompetence() {  //  j'affiche la liste des competence (tache) dispo du garagiste
         System.out.println( " Compétence disponible pour " + getPseudo() + " : ");
@@ -49,6 +55,17 @@ public class Garagiste extends Personnage implements Metiers {
 
     @Override
     public void facturerClient() {
+        System.out.println( getPseudo() + " a facturé le client . ");
 
+    }
+
+
+    // Guetteur et setteur pas sûr de l'utilité ?? dans ce code
+    public String[] getCompetence() {
+        return competence;
+    }
+
+    public void setCompetence(String[] competence) {
+        this.competence = competence;
     }
 }
