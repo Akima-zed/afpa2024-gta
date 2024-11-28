@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Garagiste extends Personnage implements Metiers {
 
     // Attribut
@@ -34,7 +36,7 @@ public class Garagiste extends Personnage implements Metiers {
 
     public void getVoiture (String marque, String modele, String couleur, Personnage proprietaire) {
         Voiture voiture = new Voiture(marque, modele, couleur, proprietaire);
-        /** TO DO **/
+
     }
 
     @Override
@@ -63,6 +65,10 @@ public class Garagiste extends Personnage implements Metiers {
 
     public void repeindreLeVehicule(Voiture voiture) {
         System.out.println( getPseudo() + " repeint le véhicule. ");
+        Scanner scanner = new Scanner(System.in); // demander quelle couleur pour voiture
+        System.out.println( " Veuillez choisir votre nouvelle couleur :  ");
+        String nouvelleCouleur = scanner.nextLine();
+        voiture.setCouleur(nouvelleCouleur); // couleur de la voiture changée !
     }
 
     @Override
@@ -80,4 +86,5 @@ public class Garagiste extends Personnage implements Metiers {
     public void setCompetence(String[] competence) {
         this.competence = competence;
     }
+
 }
