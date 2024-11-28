@@ -1,5 +1,8 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Vehicules {
 
     protected String marque;
@@ -8,6 +11,7 @@ public abstract class Vehicules {
     protected int pointsDegats;
     protected Moteur moteur;
     protected Personnage proprietaire;
+    protected List<Personnage> conducteur = new ArrayList<>(1);
 
 
     public Vehicules(String modele, String marque, String couleur, Personnage proprietaire){
@@ -25,6 +29,11 @@ public abstract class Vehicules {
         } else {
             System.out.println(joueur + "fait vroum vroum sur son véhicule heheCat");
         }
+    }
+
+    public void prendreDegats(int degats){
+        this.setPointsDegats(this.getPointsDegats()-degats);
+        this.moteur.setPointDegats(this.moteur.getPointDegats()-degats);
     }
 
     public Personnage getProprietaire() {
