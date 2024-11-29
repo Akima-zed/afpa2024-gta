@@ -14,11 +14,14 @@ public class Personnage {
     private List<Vetement> vetements = new ArrayList<>();
     private List<Vehicules> vehicules = new ArrayList<>();
 
-    public Personnage(String pseudo, int longueurCheveux, int taille, String sexe) {
+    public Personnage(String pseudo, int longueurCheveux, int taille, String sexe, int argent, int pointsVie) {
         this.pseudo = pseudo;
         this.longueurCheveux = longueurCheveux;
         this.taille = taille;
         this.sexe = sexe;
+        this.argent = argent;
+        this.degatsPhysiques = 10;
+        this.pointsVie = 100;
         habillerPersonnage();
     }
 
@@ -29,6 +32,20 @@ public class Personnage {
         this.vetements.add(tshirt);
         this.vetements.add(pantalon);
         this.vetements.add(chaussures);
+    }
+
+    public void payer(Personnage crediteur, Personnage cible, int somme){
+        if(crediteur.getArgent()<somme){
+            System.out.println("Tu peux pas payer, t'es à sec Michel !");
+        }
+        else{
+            crediteur.setArgent(crediteur.getArgent()-somme);
+            cible.crediter(somme);
+        }
+    }
+
+    public void crediter(int somme){
+        this.setArgent(this.getArgent()+somme);
     }
 
     public String getPseudo() {
