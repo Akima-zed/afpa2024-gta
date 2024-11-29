@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public abstract class Vehicules {
 
@@ -28,6 +29,16 @@ public abstract class Vehicules {
             System.out.println("Impossible de conduire, ce véhicule est kaput");
         } else if (!this.getConducteur().isEmpty()) {
             System.out.println("Quelqu'un conduit déjà ce véhicule womp womp");
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Voulez-vous voler le véhicule ? O/N");
+            String choix = scanner.nextLine();
+            choix = choix.toUpperCase();
+            if(choix.equals("O") || choix.equals("OUI")){
+//                joueur.attaquer(joueur.getDegatsPhysiques(), null, this);
+            }
+            else{
+                System.out.println("T'es une bonne personne Martine !");
+            }
         } else {
             this.conducteur.add(joueur);
             System.out.println(joueur + "fait vroum vroum sur son véhicule heheCat");
