@@ -8,6 +8,9 @@ public class Personnage {
     private String sexe;
     private int taille;
     private int longueurCheveux;
+    private int argent;
+    private int degatsPhysiques;
+    private int pointsVie;
     private List<Vetement> vetements = new ArrayList<>();
     private List<Vehicules> vehicules = new ArrayList<>();
 
@@ -16,6 +19,7 @@ public class Personnage {
         this.longueurCheveux = longueurCheveux;
         this.taille = taille;
         this.sexe = sexe;
+
     }
 
     public String getPseudo() {
@@ -48,5 +52,29 @@ public class Personnage {
 
     public void setLongueurCheveux(int longueurCheveux) {
         this.longueurCheveux = longueurCheveux;
+    }
+
+    public int getArgent() {
+        return argent;
+    }
+
+    public void setArgent(int argent) {
+        this.argent = argent;
+    }
+
+    public int getDegatsPhysiques() {
+        return degatsPhysiques;
+    }
+
+    public void setDegatsPhysiques(int degatsPhysiques) {
+        this.degatsPhysiques = degatsPhysiques;
+    }
+
+    public int getPointsVie() {
+        return pointsVie;
+    }
+
+    public void setPointsVie(int pointsVie) {
+        this.pointsVie = pointsVie;
     }
 }
