@@ -48,6 +48,26 @@ public class Personnage {
         this.setArgent(this.getArgent()+somme);
     }
 
+    public void attaquer(int degats, Personnage cibleHumaine, Vehicules cibleVehiculaire){
+        if(cibleHumaine == null && cibleVehiculaire == null){
+            System.out.println("Frérot tu veux attaquer qui ? Seppuku ??????");
+            System.out.println("Votre intelligence descend de 5 points");
+        } else if (cibleHumaine == null) {
+            this.attaquerVehicule(degats, cibleVehiculaire);
+        }
+        else {
+            this.attaquerPersonne(degats, cibleHumaine);
+        }
+    }
+
+    public void attaquerPersonne(int degats, Personnage cible){
+        cible.setPointsVie(cible.getPointsVie()-degats);
+    }
+
+    public void attaquerVehicule(int degats, Vehicules cible){
+        cible.setPointsDegats(cible.getPointsDegats()-degats);
+    }
+
     public String getPseudo() {
         return pseudo;
     }
