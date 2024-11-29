@@ -34,7 +34,9 @@ public abstract class Vehicules {
             String choix = scanner.nextLine();
             choix = choix.toUpperCase();
             if(choix.equals("O") || choix.equals("OUI")){
-//                joueur.attaquer(joueur.getDegatsPhysiques(), null, this);
+                this.conducteur.clear();
+                this.conducteur.add(joueur);
+                System.out.println("Fuyez avant de vous faire attraper");
             }
             else{
                 System.out.println("T'es une bonne personne Martine !");
