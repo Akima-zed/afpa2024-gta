@@ -21,7 +21,7 @@ public class Personnage {
         this.sexe = sexe;
         this.argent = argent;
         this.degatsPhysiques = 10;
-        this.pointsVie = 100;
+        this.pointsVie = pointsVie;
         habillerPersonnage();
     }
 
