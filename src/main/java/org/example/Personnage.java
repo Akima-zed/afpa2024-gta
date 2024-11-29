@@ -19,7 +19,16 @@ public class Personnage {
         this.longueurCheveux = longueurCheveux;
         this.taille = taille;
         this.sexe = sexe;
+        habillerPersonnage();
+    }
 
+    public void habillerPersonnage(){
+        Vetement tshirt = new Vetement(TypeVetement.T_SHIRT, "bleu", TailleVetement.L);
+        Vetement pantalon = new Vetement(TypeVetement.JEAN, "noir", TailleVetement.M);
+        Vetement chaussures = new Vetement(TypeVetement.CHAUSSURE, "noir", TailleVetement.L);
+        this.vetements.add(tshirt);
+        this.vetements.add(pantalon);
+        this.vetements.add(chaussures);
     }
 
     public String getPseudo() {
