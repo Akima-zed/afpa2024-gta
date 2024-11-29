@@ -8,21 +8,26 @@ public class Garagiste extends Personnage implements Metiers {
     private String[] competence; // je crée un tableau de compétence vide
 
     // Constructeur
-    public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe) {
-        super(pseudo, longueurCheveux, taille, sexe);
+    public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe, int argent, int pointsVie) {
+        super(pseudo, longueurCheveux, taille, sexe, argent, pointsVie);
 
         competence = new String[]{    // j'initialise avec possibilité 'en rajouter si besoin
-                "Réparer la carrosserie ",
-                "Réparer le moteur ",
-                "Repeindre le véhicule ",
-                "Quiter le garage " // toujours mettre en dernier
+                "\tRéparer la carrosserie ",
+                "\tRéparer le moteur ",
+                "\tRepeindre le véhicule ",
+                "\tQuiter le garage \n" // toujours mettre en dernier
         };
     }
 
-    // Méthode
+    // Méthodes
+    public Voiture getVoiture (String marque, String modele, String couleur, Personnage proprietaire) {
+        return new Voiture(marque, modele, couleur, proprietaire);// obtenir une voiture sans avoir a la stoker
+    }
+
+
     @Override
     public void listerCompetence() {
-        System.out.println( " Compétence disponible pour " + getPseudo() + " : ");
+        System.out.println( " Que voulez-vous qu " + getPseudo() + " fasse ? \n");
         for (int tache  = 0 ; tache < competence.length; tache++){
             System.out.println(tache + " : " + competence[tache]);  // Affiche chaque compétence avec son indice
         }
@@ -34,22 +39,22 @@ public class Garagiste extends Personnage implements Metiers {
         boolean quitter = false;
 
         while(!quitter) {
-            System.out.println( getPseudo() + " sera votre garagiste aujourd'hui . ");
-            System.out.println( " Voici les choix de réparation possible : ");
+            System.out.print( "\n" + getPseudo() + " sera votre garagiste aujourd'hui, ");
+            System.out.println( " voici les choix de réparation possible : \n");
             listerCompetence(); //afficher les compétences dispo
 
-            System.out.print("Entrez le numéro de la tâche que vous souhaitez réaliser : ");
+            System.out.print("Entrez le numéro de la tâche que vous souhaitez réaliser : \n");
             String input = scanner.nextLine();  // Lire l'entrée de l'utilisateur
             int choixTache = 0;
 
             try {
                 choixTache = Integer.parseInt(input); // converti string en int
             } catch (NumberFormatException e) { // si entré autre qu'un nombre
-                System.out.println( " Entrée non valide , veuillez choisir un nombre  ! ");
+                System.out.println( " Entrée non valide , veuillez choisir un nombre  ! \n");
             }
 
             if (choixTache == competence.length - 1) { // pour selection quitter programme
-                System.out.println(getPseudo() + ". À bientôt !");
+                System.out.println(getPseudo() + ". À bientôt !\n\n");
                 quitter = true; // sorti de la boucle
             }
 
@@ -57,16 +62,10 @@ public class Garagiste extends Personnage implements Metiers {
                 effectuerLeTravail(choixTache, this, voiture);// si choix entre 0 et -1 effectue tache choisi
             } else {
                 System.out.println(" Choix non valide, veuillez entrer un numéro entre 0 et " +
-                        (competence.length - 2) + " ou " + (competence.length - 1) + " pour quitter ! ");
+                        (competence.length - 2) + " ou " + (competence.length - 1) + " pour quitter !\n ");
             }
 
         }
-    }
-
-    public void getVoiture (String marque, String modele, String couleur, Personnage proprietaire) {
-        Voiture voiture = new Voiture(marque, modele, couleur, proprietaire);
-
-
     }
 
     @Override
@@ -82,32 +81,33 @@ public class Garagiste extends Personnage implements Metiers {
                 repeindreLeVehicule(voiture);
                 break;
             default:
-                System.out.println("Tâche inconnue.");
+                System.out.println("Tâche non reconnue.\n");
         }
     }
 
     // je crée les méthodes relatives aux différentes tâches
     public void reparerLeMoteur(Voiture voiture) {
-        System.out.println( getPseudo() + " répare le moteur du véhicule. ");
-        voiture.moteur.setPointDegats(100);  // remet les point de dégat au max après réparation
+        voiture.moteur.setPointDegats(100); // Remet les points de dégâts du moteur à 100 après réparation
+        System.out.println(getPseudo() + " a réparé le moteur. Les points de dégâts sont désormais au maximum ! \n");
     }
 
     public void reparerCarrosserie(Voiture voiture) {
-        System.out.println( getPseudo() + " répare la carrosserie du véhicule. ");
-        voiture.setPointsDegats(100);
+        voiture.setPointsDegats(100); // Remet les points de dégâts à 100 après réparation
+        System.out.println(getPseudo() + " a réparé la carrosserie. Les points de dégâts sont désormais au maximum !\n ");
     }
 
     public void repeindreLeVehicule(Voiture voiture) {
-        System.out.println( getPseudo() + " repeint le véhicule. ");
-        Scanner scanner = new Scanner(System.in); // demander quelle couleur pour voiture
-        System.out.println( " Veuillez choisir votre nouvelle couleur :  ");
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Veuillez choisir la nouvelle couleur du véhicule : \n");
         String nouvelleCouleur = scanner.nextLine();
-        voiture.setCouleur(nouvelleCouleur); // couleur de la voiture changée !
+        voiture.setCouleur(nouvelleCouleur); // Change la couleur de la voiture
+        System.out.println(getPseudo() + " a repeint le véhicule. La nouvelle couleur est : \n" + nouvelleCouleur  );
     }
+
 
     @Override
     public void facturerClient() {
-        System.out.println( getPseudo() + " a facturé le client . ");
+        System.out.println("\n" +getPseudo() + " a facturé le client . \n");
 
     }
 
