@@ -1,5 +1,6 @@
 package org.example;
 
+import java.awt.*;
 import java.util.Scanner;
 
 public class Garagiste extends Personnage implements Metiers {
@@ -96,21 +97,30 @@ public class Garagiste extends Personnage implements Metiers {
         System.out.println(getPseudo() + " a réparé la carrosserie. Les points de dégâts sont désormais au maximum !\n ");
     }
 
-    public void repeindreLeVehicule(Voiture voiture) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Veuillez choisir la nouvelle couleur du véhicule : \n");
+    public void repeindreLeVehicule(Voiture voiture) { // Méthode entrée utilisateur à part pour pouvoir effectuer
+        Scanner scanner = new Scanner(System.in);                                              // les tests unitaires
+        System.out.print("Veuillez choisir la nouvelle couleur de votre véhicule : \n");
         String nouvelleCouleur = scanner.nextLine();
-        voiture.setCouleur(nouvelleCouleur); // Change la couleur de la voiture
-        System.out.println(getPseudo() + " a repeint le véhicule. La nouvelle couleur est : \n" + nouvelleCouleur  );
+        repeindreLeVehicule(voiture, nouvelleCouleur); // Appel de la méthode
     }
-
+    public void repeindreLeVehicule(Voiture voiture, String nouvelleCouleur) {  // vérif si entrée valide
+        if (nouvelleCouleur == null || nouvelleCouleur.trim().isEmpty()) {
+            System.out.println("La couleur n'a pas été changée, vous devez entrer une couleur valide !");
+        } else if (nouvelleCouleur.matches("\\d+")) {
+            System.out.println("La couleur ne peut pas être composée uniquement de chiffres !");
+        } else if (!nouvelleCouleur.matches("[a-zA-Z\\s+]")) {
+            System.out.print("La couleur ne peux pas contenir uniquement des caractères spéciaux ! ");
+        } else {
+            voiture.setCouleur(nouvelleCouleur); // Mise à jour de la nouvelle couleur
+            System.out.println(getPseudo() + " a repeint le véhicule en " + nouvelleCouleur + " !");
+        }
+    }
 
     @Override
     public void facturerClient() {
         System.out.println("\n" +getPseudo() + " a facturé le client . \n");
 
     }
-
 
     // Guetteur et setteur pas sûr de l'utilité ?? dans ce code
     public String[] getCompetence() {

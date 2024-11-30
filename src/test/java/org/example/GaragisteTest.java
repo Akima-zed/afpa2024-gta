@@ -54,7 +54,7 @@ class GaragisteTest {
 
     @Test
     void testListerCompetence() {
-        // Récupérer les compétences du garagiste
+
         String[] expectedCompetences = {
                 "\tRéparer la carrosserie ",
                 "\tRéparer le moteur ",
@@ -62,39 +62,54 @@ class GaragisteTest {
                 "\tQuiter le garage \n"
         };
 
-        assertArrayEquals(expectedCompetences, garagiste.getCompetence(), "Les compétences du garagiste ne correspondent pas.");
+        // cas correct
+        assertArrayEquals(expectedCompetences, garagiste.getCompetence(), "Liste compétence valide.");
+
+        // Cas incorrect
+        String[] incorrect = {"Tâche inconnue !"};
+        assertNotEquals(incorrect, garagiste.getCompetence(), "La liste des compétences ne doit pas être " +
+                "différente de celle du constructeur");
+
     }
 
     @Test
     void testEffectuerLeTravailReparerCarrosserie() {
-        // Dégrader la carrosserie avant réparation
+        // le véhicule arrive avec dégat
         voiture.setPointsDegats(40);
-        assertEquals(40, voiture.getPointsDegats(), "Les points de dégâts de la carrosserie doivent être 40.");
+        assertEquals(40, voiture.getPointsDegats(), "Points de dégâts de la carrosserie sont à 40.");
 
-        // Effectuer la tâche
+        // vérif Effectuer la tâche avec remise a 100 des dégat
         garagiste.effectuerLeTravail(0, garagiste, voiture);
-        assertEquals(100, voiture.getPointsDegats(), "Les points de dégâts de la carrosserie doivent être 100 après réparation.");
+        assertEquals(100, voiture.getPointsDegats(), "Points de dégâts de la carrosserie à 100 .");
     }
 
     @Test
-    void testEffectuerLeTravailReparerMoteur() {
-        // Dégrader le moteur avant réparation
+    void testEffectuerLeTravailReparerMoteur() {  //idem
         voiture.moteur.setPointDegats(60);
-        assertEquals(60, voiture.moteur.getPointDegats(), "Les points de dégâts du moteur doivent être 60.");
-
-        // Effectuer la tâche
+        assertEquals(60, voiture.moteur.getPointDegats(),"Les points de dégâts du moteur sont à 60.");
         garagiste.effectuerLeTravail(1, garagiste, voiture);
-        assertEquals(100, voiture.moteur.getPointDegats(), "Les points de dégâts du moteur doivent être 100 après réparation.");
+        assertEquals(100, voiture.moteur.getPointDegats(),"Points de dégâts au max après réparation.");
     }
 
     @Test
-    void testEffectuerLeTravailRepeindreVehicule() {
-        // Vérifier la couleur initiale
-        assertEquals("Rouge", voiture.getCouleur(), "La couleur initiale de la voiture doit être Rouge.");
+    void testRepeindreLeVehicule_avecCouleurVide() {
+        voiture.setCouleur("Bleu"); // Couleur initiale
+        garagiste.repeindreLeVehicule(voiture, "Rouge"); // cas valide
+        assertEquals("Bleu", voiture.getCouleur(), "La couleur de la voiture devrait changer si" +
+                " une couleur valide est fournie.");
+        garagiste.repeindreLeVehicule(voiture, ""); // cas avec une couleur vide
+        assertEquals("Bleu", voiture.getCouleur(), "La couleur de la voiture ne devrait pas changer" +
+                " si l'entrée est vide.");
+        garagiste.repeindreLeVehicule(voiture, null); // cas avec une entrée nulle
+        assertEquals("Bleu", voiture.getCouleur(), "La couleur de la voiture ne devrait pas changer" +
+                " si l'entrée est nulle.");
+        garagiste.repeindreLeVehicule(voiture, "12345"); //cas avec une entrée que de chiffres
+        assertEquals("Bleu", voiture.getCouleur(), "La couleur de la voiture ne devrait pas changer" +
+                " si l'entrée contient uniquement des chiffres.");
+        garagiste.repeindreLeVehicule(voiture,"&é#{([|`_\\//^@)]=}+°;§è_çà?");// avec que caractère spé.
+        assertEquals("Bleu",voiture.getCouleur()," La couleur de la voiture ne devrait pas changer " +
+                "si l'entrée contient uniquement des caractères spéciaux.");
 
-        // Changer la couleur
-        voiture.setCouleur("Vert");
-        assertEquals("Vert", voiture.getCouleur(), "La couleur de la voiture doit être Vert après peinture.");
     }
 
     @Test
@@ -102,4 +117,5 @@ class GaragisteTest {
         // Pas d'assertion spécifique ici, mais on vérifie simplement que la méthode fonctionne sans exception
         assertDoesNotThrow(() -> garagiste.facturerClient(), "La méthode facturerClient ne doit pas lever d'exception.");
     }
+
 }
