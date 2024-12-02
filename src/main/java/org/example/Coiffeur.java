@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Coiffeur extends Personnage implements Metiers{
@@ -10,48 +11,51 @@ public class Coiffeur extends Personnage implements Metiers{
     }
 
     @Override
-    public void listerCompetence() {
-
-        String besoin = "";
-        int choixJuer = 0;
+    public  int listerCompetence(Personnage personnage) {
         int choisir = 0;
         Scanner s = new Scanner(System.in);
-        while (true) {
-            System.out.println("Bienvenuie dans notre Salon: \n" +
-                    "Qu'est-ce que vous voulez faire: \n" +
-                    "1. Une Coupe\n" +
-                    "2. Une Extension\n" +
-                    "3. Quitter\n" +
-                    "" +
-                    "Votre choix: ");
 
-            choisir = s.nextInt();
-            switch (choisir) {
-                case 1:
-                    choixJuer = 1;
-                    System.out.println("Vous avez choisi -> Une Coupe");
-                    effectuerLeTravail(1, personna, null);
-                    break;
-                case 2:
-                    choixJuer = 2;
-                    System.out.println("Vous avez choisi -> Une Extension");
-                    break;
-                case 3:
-                    System.out.println("Vous avez choisi -> Quitter");
-                    return;
-                default:
-                    System.out.println("Inserir un numéro de 1 a 3!");
+        while (true) {
+            try {
+                System.out.println("Bienvenue dans notre Salon: \n" +
+                        "Qu'est-ce que vous voulez faire: \n" +
+                        "1. Une Coupe\n" +
+                        "2. Une Extension\n" +
+                        "3. Quitter\n" +
+                        "Votre choix: ");
+
+                choisir = s.nextInt();
+
+
+                if (choisir < 1 || choisir > 3) {
+                    System.out.println("Veuillez entrer un numéro entre 1 et 3!");
                     continue;
-            }
-            if (choixJuer != 0) break;
-        }
+                }
 
-        while (true) {
-            switch (choixJuer) {
-                case 1:
+                switch (choisir) {
+                    case 1:
+                        System.out.println("Vous avez choisi -> Une Coupe");
+                        return choisir;
+                    case 2:
+                        System.out.println("Vous avez choisi -> Une Extension");
+                        return choisir;
+                    case 3:
+                        System.out.println("Vous avez choisi -> Quitter");
+                        return choisir;
+                }
+
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                s.nextLine();
             }
         }
     }
+
+    @Override
+    public void listerCompetence() {
+        System.out.println("Error! You need to use another method!");
+    }
+
     @Override
     public void effectuerLeTravail(int idCompetence, Personnage personnage, Voiture voiture){
         Scanner scanner = new Scanner(System.in);
@@ -118,7 +122,7 @@ public class Coiffeur extends Personnage implements Metiers{
         System.out.println("Choisir oui/non");
         besoin = scanner.nextLine();
         if (besoin.toLowerCase().equals("oui")){
-            break;
+//            break;
         }else {
             return;
         }
