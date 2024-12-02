@@ -4,8 +4,15 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Personnage joueur = new Personnage("XxXBenoitDu22xXx", 25, 155, "Homme");
-        System.out.println("Coucou la Tchim");
-        Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", joueur);
+        System.out.println("Bienvenue sur notre SUPER GTA WOW :emoji rigolo ici: \n");
+        String pseudoJoueur = Personnage.prendrePseudo();
+        int longueurCheveuxJoueur = Personnage.tailleCheveux();
+        int tailleJoueur = Personnage.tailleJoueur();
+        String genreJoueur = Personnage.genreJoueur();
+        Personnage conducteur = new Personnage("Jim", 0,0,"homme");
+        Personnage joueur = new Personnage(pseudoJoueur, longueurCheveuxJoueur, tailleJoueur, genreJoueur);
+        Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", conducteur);
+        voiture.conduire(conducteur);
+        voiture.conduire(joueur);
     }
 }

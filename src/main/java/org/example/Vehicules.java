@@ -43,7 +43,7 @@ public abstract class Vehicules {
             }
         } else {
             this.conducteur.add(joueur);
-            System.out.println(joueur + "fait vroum vroum sur son véhicule heheCat");
+            System.out.println(joueur.getPseudo() + " fait vroum vroum sur son véhicule heheCat");
         }
     }
 

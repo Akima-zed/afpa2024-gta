@@ -35,6 +35,11 @@ public class Garagiste extends Personnage implements Metiers {
 
     }
 
+    @Override
+    public int listerCompetence(Personnage personnage) {
+        return 0;
+    }
+
     public void afficher(Voiture voiture) { //afficher le menu et gérer les choix
         Scanner scanner = new Scanner(System.in);
         boolean quitter = false;
@@ -97,23 +102,52 @@ public class Garagiste extends Personnage implements Metiers {
         System.out.println(getPseudo() + " a réparé la carrosserie. Les points de dégâts sont désormais au maximum !\n ");
     }
 
-    public void repeindreLeVehicule(Voiture voiture) { // Méthode entrée utilisateur à part pour pouvoir effectuer
-        Scanner scanner = new Scanner(System.in);                                              // les tests unitaires
-        System.out.print("Veuillez choisir la nouvelle couleur de votre véhicule : \n");
-        String nouvelleCouleur = scanner.nextLine();
-        repeindreLeVehicule(voiture, nouvelleCouleur); // Appel de la méthode
+    public void repeindreLeVehicule(Voiture voiture) { // changement couleur avec validation utilisateur
+        Scanner scanner = new Scanner(System.in);
+        int essais = 0;
+        String nouvelleCouleur = null;
+
+        while (essais < 3 ){ // au bout de trois essais retour au menu
+            System.out.println( " Veuillez entrer la nouvelle couleur de votre véhicule : \n ");
+            nouvelleCouleur = scanner.nextLine();
+
+            if (validerCouleur(nouvelleCouleur)) {  // valide l'entrée utilisateur
+                appliquerPeinture(voiture, nouvelleCouleur);
+                return;
+            }else {
+                essais++;
+            }    }
+
+
+        if (essais == 3) {  // au bout de trois essais couleur non valide
+            System.out.print( " Etes-vous sûr de vouloir changer de couleur ? oui / non ? ");
+            String reponse = scanner.nextLine();
+
+            if (reponse.equalsIgnoreCase("oui")) {
+                repeindreLeVehicule(voiture);
+            } else {
+                System.out.println(" J'annule la peinture ! ");
+            }
+        }
     }
-    public void repeindreLeVehicule(Voiture voiture, String nouvelleCouleur) {  // vérif si entrée valide
+
+    private boolean validerCouleur(String nouvelleCouleur) {  // vérif si entrée valide
         if (nouvelleCouleur == null || nouvelleCouleur.trim().isEmpty()) {
             System.out.println("La couleur n'a pas été changée, vous devez entrer une couleur valide !");
+            return false;
         } else if (nouvelleCouleur.matches("\\d+")) {
             System.out.println("La couleur ne peut pas être composée uniquement de chiffres !");
+            return false;
         } else if (!nouvelleCouleur.matches("[a-zA-Z\\s+]")) {
             System.out.print("La couleur ne peux pas contenir uniquement des caractères spéciaux ! ");
-        } else {
-            voiture.setCouleur(nouvelleCouleur); // Mise à jour de la nouvelle couleur
-            System.out.println(getPseudo() + " a repeint le véhicule en " + nouvelleCouleur + " !");
+            return false;
         }
+        return true;
+    }
+
+    private void appliquerPeinture(Voiture voiture, String couleur) {
+        voiture.setCouleur(couleur);
+        System.out.println(getPseudo() + " a repeint le véhicule en " + couleur + " , magnifique ! " );
     }
 
     @Override
