@@ -55,7 +55,7 @@ public class Personnage {
                 System.out.println("Vous avez choisi Cheveux Longs");
                 return 30;
             default:
-                System.out.println("Rentre une vraie valeur par pitié...\n");
+                System.out.println("Eh ba tu seras chauve gg\n");
         }
         return 0;
     }
@@ -73,7 +73,7 @@ public class Personnage {
             case 2:
                 return 180;
             default:
-                System.out.println("Rentre une vraie valeur par pitié...\n");
+                System.out.println("Tu veux donc pas choisir, tant mieux\n");
         }
         return 69;
     }
@@ -90,7 +90,7 @@ public class Personnage {
             case 2:
                 return "Femme";
             default:
-                System.out.println("Rentre une vraie valeur par pitié...\n");
+                System.out.println("À bats la binarité woop woop\n");
         }
         return "Non-Binaire";
     }

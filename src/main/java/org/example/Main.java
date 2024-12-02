@@ -9,7 +9,10 @@ public class Main {
         int longueurCheveuxJoueur = Personnage.tailleCheveux();
         int tailleJoueur = Personnage.tailleJoueur();
         String genreJoueur = Personnage.genreJoueur();
+        Personnage conducteur = new Personnage("Jim", 0,0,"homme");
         Personnage joueur = new Personnage(pseudoJoueur, longueurCheveuxJoueur, tailleJoueur, genreJoueur);
-        Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", joueur);
+        Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", conducteur);
+        voiture.conduire(conducteur);
+        voiture.conduire(joueur);
     }
 }
