@@ -24,10 +24,7 @@ public class Coiffeur extends Personnage implements Metiers {
                         "3. Quitter\n" +
                         "Votre choix: ");
 
-                System.out.println(personnage);
-                System.out.println(this);
                 choisir = s.nextInt();
-
 
                 if (choisir < 1 || choisir > 3) {
                     System.out.println("Veuillez entrer un numéro entre 1 et 3!");
@@ -64,7 +61,6 @@ public class Coiffeur extends Personnage implements Metiers {
     public void effectuerLeTravail(int idCompetence, Personnage personnage, Voiture voiture) {
         Scanner scanner = new Scanner(System.in);
         int choisir = 0;
-        String besoin = "";
 
         if (idCompetence == 1) {
             while (true) {
@@ -88,7 +84,6 @@ public class Coiffeur extends Personnage implements Metiers {
                                 System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + 5);
                                 facturerClient();
                             }
-                            System.out.println(personnage);
                             return;
                         case 2:
                             coupeType = Type_Coupe.MILITAIRE;
@@ -97,7 +92,6 @@ public class Coiffeur extends Personnage implements Metiers {
                                 System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (3 * 2));
                                 facturerClient();
                             }
-                            System.out.println(personnage);
                             return;
                         case 3:
                             coupeType = Type_Coupe.COURT;
@@ -107,7 +101,6 @@ public class Coiffeur extends Personnage implements Metiers {
                                 facturerClient();
                             }
 
-                            System.out.println(personnage);
                             return;
                         case 4:
                             coupeType = Type_Coupe.MI_LONGS;
@@ -116,7 +109,6 @@ public class Coiffeur extends Personnage implements Metiers {
                                 System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (22 * 2));
                                 facturerClient();
                             }
-                            System.out.println(personnage);
                             return;
                         case 5:
                             coupeType = Type_Coupe.LONGS;
@@ -125,7 +117,6 @@ public class Coiffeur extends Personnage implements Metiers {
                                 System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (40 * 2));
                                 facturerClient();
                             }
-                            System.out.println(personnage);
                             return;
                         case 6:
                             return;
@@ -154,17 +145,13 @@ public class Coiffeur extends Personnage implements Metiers {
                         return;
                     } else {
                         System.out.println("Quelle est la longueur d'extension que vous voulez ?\n" +
-                                "Choisissez un nombre de 1 à " + (60 - personnage.getLongueurCheveux()));
+                                "Choisissez un nombre de 1 à 40" );
                         choisir = scanner.nextInt();
-                        if (choisir > 0 && choisir <= 60) {
+                        if (choisir > 0 && choisir <= 40) {
                             poserExtesions(choisir, personnage);
-                            if (payer(personnage, this, ((60 - personnage.getLongueurCheveux())*2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + ((60 - personnage.getLongueurCheveux())*2));
-                                facturerClient();
-                            }
                             return;
                         } else {
-                            System.out.println("Inserir un numéro de 1 à " + (60 - personnage.getLongueurCheveux()));
+                            System.out.println("Inserir un numéro de 1 à 40");
                             System.out.println("Vous avez choisi une extension de " + choisir + " cm.");
                             continue;
                         }
@@ -196,10 +183,16 @@ public class Coiffeur extends Personnage implements Metiers {
 
     public void poserExtesions(int longueur, Personnage personnage) {
 
-        personnage.setLongueurCheveux(personnage.getLongueurCheveux() + longueur);
-
-        if (personnage.getLongueurCheveux() > 60) {
-            personnage.setLongueurCheveux(60);
+        if (longueur + personnage.getLongueurCheveux() > 60) {
+            System.out.println("La longueur totale des cheveux, extensions comprises, ne peut pas dépasser 60 cm.");
+            System.out.println("La longueur des ton cheveux est: " + personnage.getLongueurCheveux());
+        } else {
+            personnage.setLongueurCheveux(personnage.getLongueurCheveux() + longueur);
+            if (payer(personnage, this, (longueur*2))) {
+                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (longueur*2));
+                facturerClient();
+            }
         }
+
     }
 }
