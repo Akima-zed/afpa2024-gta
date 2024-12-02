@@ -2,8 +2,8 @@ package org.example;
 
 public class Bateau extends Vehicules{
 
-    public Bateau(String modele, String marque, String couleur, Personnage proprietaire) {
-        super(modele, marque, couleur, proprietaire);
+    public Bateau(MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire) {
+        super(marque, modele, couleur, proprietaire);
     }
 
 }
