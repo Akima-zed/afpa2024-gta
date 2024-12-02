@@ -14,9 +14,9 @@ class GaragisteTest {
     @BeforeEach
     void setUp() {
         // Initialisation d'un garagiste, d'un propriétaire et d'une voiture
-        proprietaire = new Personnage("Julie", 10, 160, "Femme", 800, 100);
-        garagiste = new Garagiste("MécanoMax", 15, 175, "Homme", 1000, 200);
-        voiture = new Voiture("Tesla", "Model X", "Rouge", proprietaire);
+        proprietaire = new Personnage("Julie", 10, 160, "Femme");
+        garagiste = new Garagiste("MécanoMax", 15, 175, "Homme");
+        voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "gris", proprietaire);
     }
 
     @Test
