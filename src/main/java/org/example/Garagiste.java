@@ -107,7 +107,7 @@ public class Garagiste extends Personnage implements Metiers {
         int essais = 0;
         String nouvelleCouleur = null;
 
-        while (essais < 3 ); // au bout de trois essais retour au menu
+        while (essais < 3 ){ // au bout de trois essais retour au menu
             System.out.println( " Veuillez entrer la nouvelle couleur de votre véhicule : \n ");
             nouvelleCouleur = scanner.nextLine();
 
@@ -116,7 +116,7 @@ public class Garagiste extends Personnage implements Metiers {
                 return;
             }else {
                 essais++;
-            }
+            }    }
 
 
         if (essais == 3) {  // au bout de trois essais couleur non valide
