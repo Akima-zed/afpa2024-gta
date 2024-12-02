@@ -5,13 +5,8 @@ import java.util.Scanner;
 public class Coiffeur extends Personnage implements Metiers{
 
 
-
-    public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe) {
-        super(pseudo, longueurCheveux, taille, sexe);
-    }
-
-    public void afficher(Personnage personnage){
-
+    public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe, int argent, int pointsVie) {
+        super(pseudo, longueurCheveux, taille, sexe, argent, pointsVie);
     }
 
     @Override
