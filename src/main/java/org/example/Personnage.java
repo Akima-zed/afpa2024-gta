@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Personnage {
     private String pseudo;
@@ -32,6 +33,66 @@ public class Personnage {
         this.vetements.add(tshirt);
         this.vetements.add(pantalon);
         this.vetements.add(chaussures);
+    }
+
+    public static String prendrePseudo(){
+        Scanner scannerNomJoueur = new Scanner(System.in);
+        System.out.println("Veuillez entrer votre pseudo !");
+        return scannerNomJoueur.nextLine();
+    }
+
+    public static int tailleCheveux(){
+        System.out.println("Voulez-vous des cheveux :");
+        System.out.println("1 : \tCourts");
+        System.out.println("2 : \tLongs");
+        Scanner scannerCheveux = new Scanner(System.in);
+        int longueurCheveux = scannerCheveux.nextInt();
+        switch (longueurCheveux) {
+            case 1:
+                System.out.println("Vous avez choisi Cheveux Courts");
+                return 5;
+            case 2:
+                System.out.println("Vous avez choisi Cheveux Longs");
+                return 30;
+            default:
+                System.out.println("Rentre une vraie valeur par pitié...\n");
+        }
+        return 0;
+    }
+
+    public static int tailleJoueur(){
+        System.out.println("Êtes-vous plutôt :");
+        System.out.println("1 : \tPetit");
+        System.out.println("2 : \tGrand");
+
+        Scanner scannerTaille = new Scanner(System.in);
+        int tailleJoueur = scannerTaille.nextInt();
+        switch (tailleJoueur) {
+            case 1:
+                return 155;
+            case 2:
+                return 180;
+            default:
+                System.out.println("Rentre une vraie valeur par pitié...\n");
+        }
+        return 69;
+    }
+
+    public static String genreJoueur(){
+        System.out.println("Voulez-vous être :");
+        System.out.println("1 : \tUn Homme");
+        System.out.println("2 : \tUne Femme");
+        Scanner scannerGenre = new Scanner(System.in);
+        int genreJoueur = scannerGenre.nextInt();
+        switch (genreJoueur) {
+            case 1:
+                return "Homme";
+            case 2:
+                return "Femme";
+            default:
+                System.out.println("Rentre une vraie valeur par pitié...\n");
+        }
+        return "Non-Binaire";
     }
 
     public void payer(Personnage crediteur, Personnage cible, int somme){
