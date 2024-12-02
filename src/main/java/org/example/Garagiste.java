@@ -9,8 +9,8 @@ public class Garagiste extends Personnage implements Metiers {
     private String[] competence; // je crée un tableau de compétence vide
 
     // Constructeur
-    public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe, int argent, int pointsVie) {
-        super(pseudo, longueurCheveux, taille, sexe, argent, pointsVie);
+    public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe) {
+        super(pseudo, longueurCheveux, taille, sexe);
 
         competence = new String[]{    // j'initialise avec possibilité 'en rajouter si besoin
                 "\tRéparer la carrosserie ",
@@ -21,7 +21,7 @@ public class Garagiste extends Personnage implements Metiers {
     }
 
     // Méthodes
-    public Voiture getVoiture (MarqueVehicule marque, ModeleVehicule modele, String couleur, Personnage proprietaire) {
+    public Voiture getVoiture (MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire) {
         return new Voiture(marque, modele, couleur, proprietaire);// obtenir une voiture sans avoir a la stoker
     }
 
