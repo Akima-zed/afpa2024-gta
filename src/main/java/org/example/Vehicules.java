@@ -15,7 +15,7 @@ public abstract class Vehicules {
     protected List<Personnage> conducteur = new ArrayList<>(1);
 
 
-    public Vehicules(MarqueVehicule marque, ModeleVehicule modele, String couleur, Personnage proprietaire){
+    public Vehicules(MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire){
         this.marque = marque.toString();
         this.modele = modele.toString();
         this.couleur = couleur;
