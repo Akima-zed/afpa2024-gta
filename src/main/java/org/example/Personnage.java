@@ -95,13 +95,15 @@ public class Personnage {
         return "Non-Binaire";
     }
 
-    public void payer(Personnage crediteur, Personnage cible, int somme){
+    public boolean payer(Personnage crediteur, Personnage cible, int somme){
         if(crediteur.getArgent()<somme){
             System.out.println("Tu peux pas payer, t'es à sec Michel !");
+            return false;
         }
         else{
             crediteur.setArgent(crediteur.getArgent()-somme);
             cible.crediter(somme);
+            return true;
         }
     }
 
