@@ -20,7 +20,7 @@ public class Garagiste extends Personnage implements Metiers {
     }
 
     // Méthodes
-    public Voiture getVoiture (String marque, String modele, String couleur, Personnage proprietaire) {
+    public Voiture getVoiture (MarqueVehicule marque, ModeleVehicule modele, String couleur, Personnage proprietaire) {
         return new Voiture(marque, modele, couleur, proprietaire);// obtenir une voiture sans avoir a la stoker
     }
 
