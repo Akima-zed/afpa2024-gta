@@ -9,7 +9,7 @@ public class Personnage {
     private int taille;
     private int longueurCheveux;
     private List<Vetement> vetements = new ArrayList<>();
-    private List<Vehicule> vehicules = new ArrayList<>();
+    private List<Vehicules> vehicules = new ArrayList<>();
 
     public Personnage(String pseudo, int longueurCheveux, int taille, String sexe) {
         this.pseudo = pseudo;

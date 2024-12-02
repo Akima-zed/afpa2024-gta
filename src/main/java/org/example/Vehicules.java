@@ -10,9 +10,9 @@ public abstract class Vehicules {
     protected Personnage proprietaire;
 
 
-    public Vehicules(String modele, String marque, String couleur, Personnage proprietaire){
-        this.marque = marque;
-        this.modele = modele;
+    public Vehicules(MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire){
+        this.marque = marque.toString();
+        this.modele = modele.toString();
         this.couleur = couleur;
         this.pointsDegats = 100;
         this.moteur = new Moteur(100);
