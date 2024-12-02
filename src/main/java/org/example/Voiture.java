@@ -2,7 +2,7 @@ package org.example;
 
 public class Voiture extends Vehicules{
 
-    public Voiture(String marque, String modele, String couleur, Personnage proprietaire){
+    public Voiture(MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire){
         super(marque, modele, couleur, proprietaire);
     }
 
