@@ -10,6 +10,8 @@ public class Main {
         int tailleJoueur = Personnage.tailleJoueur();
         String genreJoueur = Personnage.genreJoueur();
         Personnage conducteur = new Personnage("Jim", 0,0,"homme");
+        Garagiste garagiste = new Garagiste("Billy", 0, 0, "Homme");
+        Coiffeur coiffeur = new Coiffeur("Micheline",0,0,"Femme");
         Personnage joueur = new Personnage(pseudoJoueur, longueurCheveuxJoueur, tailleJoueur, genreJoueur);
         Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", conducteur);
         voiture.conduire(conducteur);

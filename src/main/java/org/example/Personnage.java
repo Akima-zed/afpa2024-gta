@@ -15,6 +15,13 @@ public class Personnage {
     private List<Vetement> vetements = new ArrayList<>();
     private List<Vehicules> vehicules = new ArrayList<>();
 
+    /**
+     * Constructeur de nos personnages (joueurs et/ou PNJs)
+     * @param pseudo Nom du personnage
+     * @param longueurCheveux Longueur des cheveux
+     * @param taille Taille du perso
+     * @param sexe Son genre
+     */
     public Personnage(String pseudo, int longueurCheveux, int taille, String sexe) {
         this.pseudo = pseudo;
         this.longueurCheveux = longueurCheveux;
@@ -26,21 +33,47 @@ public class Personnage {
         habillerPersonnage();
     }
 
+    //TODO POur permettre au joueur de choisir ses vetements
+
     public void habillerPersonnage(){
-        Vetement tshirt = new Vetement(TypeVetement.T_SHIRT, "bleu", TailleVetement.L);
-        Vetement pantalon = new Vetement(TypeVetement.JEAN, "noir", TailleVetement.M);
-        Vetement chaussures = new Vetement(TypeVetement.CHAUSSURE, "noir", TailleVetement.L);
-        this.vetements.add(tshirt);
-        this.vetements.add(pantalon);
-        this.vetements.add(chaussures);
+        int compteVetements = 0;
+        System.out.println("Vous devez maintenant vous habiller !");
+        while(compteVetements<3){
+            System.out.println("Quel type de vetement voulez-vous mettre ?");
+            Scanner scannerFringues = new Scanner(System.in);
+            System.out.println("Voici les vêtements disponibles :");
+            System.out.println("1 : \tT-Shirt");
+            System.out.println("2 : \tPull");
+            System.out.println("3 : \tJean");
+            System.out.println("4 : \tShort");
+            System.out.println("5 : \tChaussures");
+            System.out.println("6 : \tOn s'arrête ici");
+            System.out.println("\nVotre choix : ");
+            int choixFringues = scannerFringues.nextInt();
+
+        }
     }
 
+    //TODO Va créer le vetement et le renvoyer
+
+//    public Vetement creationVetement(TypeVetement type){
+//        return vetement;
+//    }
+
+    /**
+     * Méthode qui récupère un pseudo pour notre joueur
+     * @return Retourne le nom entré par l'utilisateur
+     */
     public static String prendrePseudo(){
         Scanner scannerNomJoueur = new Scanner(System.in);
         System.out.println("Veuillez entrer votre pseudo !");
         return scannerNomJoueur.nextLine();
     }
 
+    /**
+     * Méthode pour récupérer une taille de cheveux
+     * @return Retourne une coupe longue, courte ou chauve
+     */
     public static int tailleCheveux(){
         System.out.println("Voulez-vous des cheveux :");
         System.out.println("1 : \tCourts");
@@ -60,6 +93,10 @@ public class Personnage {
         return 0;
     }
 
+    /**
+     * Méthode pour récupérer la taille du joueur
+     * @return Retourne une taille de 1.55m, 1.80m ou moins
+     */
     public static int tailleJoueur(){
         System.out.println("Êtes-vous plutôt :");
         System.out.println("1 : \tPetit");
@@ -78,6 +115,10 @@ public class Personnage {
         return 69;
     }
 
+    /**
+     * Méthode pour déterminer le genre du joueur
+     * @return Retourne le genre choisi
+     */
     public static String genreJoueur(){
         System.out.println("Voulez-vous être :");
         System.out.println("1 : \tUn Homme");
@@ -95,6 +136,13 @@ public class Personnage {
         return "Non-Binaire";
     }
 
+    /**
+     * Méthode pour payer quelque chose à quelqu'un
+     * @param crediteur Le personnage qui va payer
+     * @param cible Le personnage qui va être payé
+     * @param somme La somme demandée
+     * @return Retourne un booléen pour être utilisé chez les pros
+     */
     public boolean payer(Personnage crediteur, Personnage cible, int somme){
         if(crediteur.getArgent()<somme){
             System.out.println("Tu peux pas payer, t'es à sec Michel !");
@@ -107,10 +155,20 @@ public class Personnage {
         }
     }
 
+    /**
+     * Méthode qui crédite la personne
+     * @param somme Arjon
+     */
     public void crediter(int somme){
         this.setArgent(this.getArgent()+somme);
     }
 
+    /**
+     * Si les voitures ont des PVs...
+     * @param degats Les dégâts infligés
+     * @param cibleHumaine La cible si humaine
+     * @param cibleVehiculaire La cible si c'est un Transformers
+     */
     public void attaquer(int degats, Personnage cibleHumaine, Vehicules cibleVehiculaire){
         if(cibleHumaine == null && cibleVehiculaire == null){
             System.out.println("Frérot tu veux attaquer qui ? Seppuku ??????");
@@ -123,12 +181,22 @@ public class Personnage {
         }
     }
 
+    /**
+     * Méthode si on attaque un humain
+     * @param degats Les dégâts infligés
+     * @param cible La cible qui va prendre une raclée
+     */
     public void attaquerPersonne(int degats, Personnage cible){
         cible.setPointsVie(cible.getPointsVie()-degats);
     }
 
+    /**
+     * Méthode si on attaque Flash McQueen
+     * @param degats Les dégâts infligés
+     * @param cible Pauvre Flash...
+     */
     public void attaquerVehicule(int degats, Vehicules cible){
-        cible.setPointsDegats(cible.getPointsDegats()-degats);
+        cible.prendreDegats(degats);
     }
 
     public String getPseudo() {
