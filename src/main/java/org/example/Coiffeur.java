@@ -3,13 +3,27 @@ package org.example;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * La classe Coiffeur représente un coiffeur dans un jeu, héritant de la classe Personnage et implémentant l'interface Metiers.
+ * Elle permet de gérer des services comme les coupes de cheveux et les extensions, et d'interagir avec le joueur.
+ */
 public class Coiffeur extends Personnage implements Metiers {
 
 
+    /**
+     * Constructeur de class coiffeur
+     * @param pseudo
+     * @param longueurCheveux
+     * @param taille
+     * @param sexe
+     */
     public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe) {
         super(pseudo, longueurCheveux, taille, sexe);
     }
 
+    /**
+     * Affiche le menu principal du salon de coiffure.
+     */
     private void afficherMenuPrincipal() {
         System.out.println("*****************************");
         System.out.println("* Bienvenue dans notre Salon *");
@@ -21,6 +35,9 @@ public class Coiffeur extends Personnage implements Metiers {
         System.out.print("Votre choix: ");
     }
 
+    /**
+     * Affiche le menu pour choisir le type de coupe de cheveux.
+     */
     private void afficherMenuCoupe() {
         System.out.println("Type de coupe disponible dans notre boutique:\n" +
                 "1. A la Zidane (0cm)\n" +
@@ -32,6 +49,11 @@ public class Coiffeur extends Personnage implements Metiers {
         System.out.print("Choisissez le type de coupe: ");
     }
 
+    /**
+     * Méthode principale permettant au joueur d'interagir avec le coiffeur.
+     * Elle permet de choisir entre une coupe, des extensions, ou de quitter.
+     * @param personnage Le personnage qui interagit avec le coiffeur.
+     */
     @Override
     public void listerCompetence(Personnage personnage) {
         int choisir;
@@ -56,16 +78,22 @@ public class Coiffeur extends Personnage implements Metiers {
                         break;
                     case 3:
                         System.out.println("Vous avez choisi -> Quitter");
-                        return;
+                        return;     // Quitte la methode si l'utilisateur choisit de quitter.
                 }
 
             } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                s.nextLine();
+                s.nextLine();   // Consomme l'entree incorrecte.
             }
         }
     }
 
+    /**
+     * Effectue l'action correspondant à l'option choisie par le joueur (coupe ou extension).
+     * @param idCompetence L'identifiant de la compétence (1 pour coupe, 2 pour extension).
+     * @param personnage Le personnage auquel la compétence est appliquée.
+     * @param voiture Non utilisé dans cette classe.
+     */
     @Override
     public void effectuerLeTravail(int idCompetence, Personnage personnage, Voiture voiture) {
         if (idCompetence == 1) {
@@ -75,6 +103,12 @@ public class Coiffeur extends Personnage implements Metiers {
         }
     }
 
+
+    /**
+     * Permet au joueur de choisir le type de coupe de cheveux.
+     * La coupe de cheveux est appliquée au personnage.
+     * @param personnage Le personnage dont la coupe de cheveux sera modifiée.
+     */
     private void choisirTypeDeCoupe(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
 
@@ -87,23 +121,29 @@ public class Coiffeur extends Personnage implements Metiers {
                 Type_Coupe coupeType = getTypeCoupe(choisir);
 
                 if (coupeType != null) {
-                    faireUneCoupe(coupeType, personnage);
-                    facturer(personnage, coupeType);
-                    return;
+                    faireUneCoupe(coupeType, personnage);   // Applique la coupe choisie
+                    facturer(personnage, coupeType);    // Facture la coupe
+                    return;     // Quitte après avoir effectué la coupe.
                 } else if (choisir == 6) {
-                    return;
+                    return;      // Retour au menu précédent.
                 } else {
                     System.out.println("Choix invalide pour le type de coupe.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                scanner.nextLine();
+                scanner.nextLine();     // Consomme l'entrée incorrecte.
 
             }
 
         }
     }
 
+
+    /**
+     * Applique la coupe de cheveux choisie au personnage.
+     * @param typeCoupe Le type de coupe choisi.
+     * @param personnage Le personnage dont la coupe de cheveux sera modifiée.
+     */
     public void faireUneCoupe(Type_Coupe typeCoupe, Personnage personnage) {
         switch (typeCoupe) {
             case ZIDANE -> personnage.setLongueurCheveux(0);
@@ -114,6 +154,11 @@ public class Coiffeur extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Retourne l'énumération Type_Coupe correspondant à l'option choisie par le joueur.
+     * @param choisir Le numéro de l'option choisie par le joueur.
+     * @return Le type de coupe correspondant ou null si l'option est invalide.
+     */
     private Type_Coupe getTypeCoupe(int choisir) {
         switch (choisir) {
             case 1:
@@ -131,6 +176,12 @@ public class Coiffeur extends Personnage implements Metiers {
         }
     }
 
+
+    /**
+     * Retourne le coût d'une coupe de cheveux en fonction du type choisi.
+     * @param coupeType Le type de coupe choisi.
+     * @return Le coût associé à ce type de coupe.
+     */
     private int getCostForCoupe(Type_Coupe coupeType) {
         switch (coupeType) {
             case ZIDANE:
@@ -148,6 +199,12 @@ public class Coiffeur extends Personnage implements Metiers {
         }
     }
 
+
+    /**
+     * Permet d'ajouter des extensions de cheveux au personnage.
+     * Le joueur choisit la longueur des extensions.
+     * @param personnage Le personnage auquel les extensions seront ajoutées.
+     */
     private void poserExtensions(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
         int longueur;
@@ -160,7 +217,7 @@ public class Coiffeur extends Personnage implements Metiers {
                 } else if (personnage.getLongueurCheveux() == 59) {
                     System.out.println("Vous pouvez seulement ajouter 1 cm d'extensions.");
                     personnage.setLongueurCheveux(personnage.getLongueurCheveux() + 1);
-                    facturer(personnage, Type_Coupe.ZIDANE);
+                    facturer(personnage, Type_Coupe.ZIDANE);    // Facture 1 cm d'extension
                     return;
                 } else {
 
@@ -179,7 +236,7 @@ public class Coiffeur extends Personnage implements Metiers {
                     if (longueur > 0 && longueur <= 40) {
                         if (personnage.getLongueurCheveux() + longueur <= 60) {
                             personnage.setLongueurCheveux(personnage.getLongueurCheveux() + longueur);
-                            facturer(personnage, coupeType);
+                            facturer(personnage, coupeType);    // Facture les extensions
                         } else {
                             System.out.println("La longueur totale des cheveux, extensions comprises, ne peut pas dépasser 60 cm.");
                             System.out.println("La longueur actuel est " + personnage.getLongueurCheveux());
@@ -192,25 +249,37 @@ public class Coiffeur extends Personnage implements Metiers {
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                scanner.nextLine();
+                scanner.nextLine();      // Consomme l'entrée incorrecte.
             }
         }
     }
 
+
+    /**
+     * Effectue la facturation d'une coupe ou extension.
+     * @param personnage Le personnage qui paie pour la coupe ou l'extension.
+     * @param coupeType Le type de coupe effectué.
+     */
     private void facturer(Personnage personnage, Type_Coupe coupeType) {
         int cost = getCostForCoupe(coupeType);
         if (payer(personnage, this, cost)) {
             System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + cost);
-            facturerClient();
+            facturerClient();   // Appelle la méthode de facturation finale.
         }
     }
 
 
+    /**
+     * Finalise la facturation auprès du client.
+     */
     @Override
     public void facturerClient() {
         System.out.println("See you soon!");
     }
 
+    /**
+     * Méthode de l'interface Metiers qui ne doit pas être utilisée ici.
+     */
     @Override
     public void listerCompetence() {
         System.out.println("Error! You need to use another method!");
