@@ -12,7 +12,7 @@ public class Personnage {
     private int argent;
     private int degatsPhysiques;
     private int pointsVie;
-    private List<Vetement> vetements = new ArrayList<>();
+    protected List<Vetement> vetements = new ArrayList<>();
     private List<Vehicules> vehicules = new ArrayList<>();
 
     /**
@@ -30,110 +30,6 @@ public class Personnage {
         this.argent = 200;
         this.degatsPhysiques = 10;
         this.pointsVie = 150;
-        habillerPersonnage();
-    }
-
-    //TODO POur permettre au joueur de choisir ses vetements
-
-    public void habillerPersonnage(){
-        int compteVetements = 0;
-        System.out.println("Vous devez maintenant vous habiller !");
-        while(compteVetements<3){
-            System.out.println("Quel type de vetement voulez-vous mettre ?");
-            Scanner scannerFringues = new Scanner(System.in);
-            System.out.println("Voici les vêtements disponibles :");
-            System.out.println("1 : \tT-Shirt");
-            System.out.println("2 : \tPull");
-            System.out.println("3 : \tJean");
-            System.out.println("4 : \tShort");
-            System.out.println("5 : \tChaussures");
-            System.out.println("6 : \tOn s'arrête ici");
-            System.out.println("\nVotre choix : ");
-            int choixFringues = scannerFringues.nextInt();
-
-        }
-    }
-
-    //TODO Va créer le vetement et le renvoyer
-
-//    public Vetement creationVetement(TypeVetement type){
-//        return vetement;
-//    }
-
-    /**
-     * Méthode qui récupère un pseudo pour notre joueur
-     * @return Retourne le nom entré par l'utilisateur
-     */
-    public static String prendrePseudo(){
-        Scanner scannerNomJoueur = new Scanner(System.in);
-        System.out.println("Veuillez entrer votre pseudo !");
-        return scannerNomJoueur.nextLine();
-    }
-
-    /**
-     * Méthode pour récupérer une taille de cheveux
-     * @return Retourne une coupe longue, courte ou chauve
-     */
-    public static int tailleCheveux(){
-        System.out.println("Voulez-vous des cheveux :");
-        System.out.println("1 : \tCourts");
-        System.out.println("2 : \tLongs");
-        Scanner scannerCheveux = new Scanner(System.in);
-        int longueurCheveux = scannerCheveux.nextInt();
-        switch (longueurCheveux) {
-            case 1:
-                System.out.println("Vous avez choisi Cheveux Courts");
-                return 5;
-            case 2:
-                System.out.println("Vous avez choisi Cheveux Longs");
-                return 30;
-            default:
-                System.out.println("Eh ba tu seras chauve gg\n");
-        }
-        return 0;
-    }
-
-    /**
-     * Méthode pour récupérer la taille du joueur
-     * @return Retourne une taille de 1.55m, 1.80m ou moins
-     */
-    public static int tailleJoueur(){
-        System.out.println("Êtes-vous plutôt :");
-        System.out.println("1 : \tPetit");
-        System.out.println("2 : \tGrand");
-
-        Scanner scannerTaille = new Scanner(System.in);
-        int tailleJoueur = scannerTaille.nextInt();
-        switch (tailleJoueur) {
-            case 1:
-                return 155;
-            case 2:
-                return 180;
-            default:
-                System.out.println("Tu veux donc pas choisir, tant mieux\n");
-        }
-        return 69;
-    }
-
-    /**
-     * Méthode pour déterminer le genre du joueur
-     * @return Retourne le genre choisi
-     */
-    public static String genreJoueur(){
-        System.out.println("Voulez-vous être :");
-        System.out.println("1 : \tUn Homme");
-        System.out.println("2 : \tUne Femme");
-        Scanner scannerGenre = new Scanner(System.in);
-        int genreJoueur = scannerGenre.nextInt();
-        switch (genreJoueur) {
-            case 1:
-                return "Homme";
-            case 2:
-                return "Femme";
-            default:
-                System.out.println("À bats la binarité woop woop\n");
-        }
-        return "Non-Binaire";
     }
 
     /**
