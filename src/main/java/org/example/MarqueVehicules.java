@@ -9,9 +9,10 @@ public enum MarqueVehicules {
     AIRBUS,
     GUIMBAL,
     SOCATA,
-    TRAINS_NE_PAS_UTILISER,
-    ALSTOM,
-    HITACHI,
+    CAMIONS_NE_PAS_UTILISER,
+    MAN,
+    IVECO,
+    SCANIA,
     BATEAUX_NE_PAS_UTILISER,
     ACM,
     OCEA,
@@ -19,5 +20,6 @@ public enum MarqueVehicules {
     MOTOS_NE_PAS_UTILISER,
     HARLEY,
     YAMAHA,
-    DUCATI;
+    DUCATI,
+    TITANIC;
 }
