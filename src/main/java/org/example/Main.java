@@ -41,7 +41,8 @@ public class Main {
                     else {
                         tshirt = creationVetement(TypeVetement.T_SHIRT);
                         joueur.vetements.add(tshirt);
-                        compteVetements++;}
+                        compteVetements++;
+                        break;}
                 case 2:
                     if(joueur.vetements.contains(pull)){
                         System.out.println("Vous portez déjà un pull");
@@ -51,6 +52,7 @@ public class Main {
                         pull = creationVetement(TypeVetement.PULL);
                         joueur.vetements.add(pull);
                         compteVetements++;
+                        break;
                     }
                 case 3:
                     if(joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)){
@@ -61,6 +63,7 @@ public class Main {
                         jean = creationVetement(TypeVetement.JEAN);
                         joueur.vetements.add(jean);
                         compteVetements++;
+                        break;
                     }
                 case 4:
                     if(joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)){
@@ -71,6 +74,7 @@ public class Main {
                         shorts = creationVetement(TypeVetement.SHORT);
                         joueur.vetements.add(shorts);
                         compteVetements++;
+                        break;
                     }
                 case 5:
                     if(joueur.vetements.contains(chaussures)){
@@ -81,10 +85,12 @@ public class Main {
                         chaussures = creationVetement(TypeVetement.CHAUSSURE);
                         joueur.vetements.add(chaussures);
                         compteVetements++;
+                        break;
                     }
                 case 6:
                     System.out.println("Très bien, au revoir :)");
                     compteVetements = 3;
+                    break;
                 default:
                     System.out.println("Il faut choisir une bonne option SVP !");
             }
@@ -214,6 +220,7 @@ public class Main {
 
         System.out.println("Bienvenue sur notre SUPER GTA WOW :emoji rigolo ici: \n");
         Personnage joueur = creerPersonnage();
+        habillerPersonnage(joueur);
         Personnage conducteur = new Personnage("Jim", 0,0,"homme");
         Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", conducteur);
         voiture.conduire(conducteur);
