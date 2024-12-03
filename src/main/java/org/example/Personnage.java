@@ -13,7 +13,7 @@ public class Personnage {
     private int degatsPhysiques;
     private int pointsVie;
     protected List<Vetement> vetements = new ArrayList<>();
-    private List<Vehicules> vehicules = new ArrayList<>();
+    protected List<Vehicules> vehicules = new ArrayList<>();
 
     /**
      * Constructeur de nos personnages (joueurs et/ou PNJs)
