@@ -6,5 +6,13 @@ public enum ModeleVehicules {
     SLPKNT,
     IC9KLS,
     IRNMADN,
-    OPTH;
+    OPTH,
+    LECTRCCLLBY,
+    TITANIC,
+    BBMTL,
+    WAKEUPSAMURAI,
+    BLTFRMVLTN,
+    DRMTHTR,
+    FLLOTBY,
+    NTHSMMNT;
 }
