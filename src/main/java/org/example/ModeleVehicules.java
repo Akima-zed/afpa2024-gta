@@ -10,9 +10,5 @@ public enum ModeleVehicules {
     LECTRCCLLBY,
     TITANIC,
     BBMTL,
-    WAKEUPSAMURAI,
-    BLTFRMVLTN,
-    DRMTHTR,
-    FLLOTBY,
-    NTHSMMNT;
+    DRMTHTR;
 }
