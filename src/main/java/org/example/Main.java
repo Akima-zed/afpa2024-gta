@@ -2,6 +2,7 @@ package org.example;
 
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -14,55 +15,66 @@ public class Main {
         System.out.println("*****************************");
         System.out.println("* Bienvenue dans notre jeu *");
         System.out.println("\n" +
-                "  ________________________    __________________   ________    \n" +
-                " /  _____/\\__    ___/  _  \\   \\______   \\_____  \\  \\_____  \\   \n" +
-                "/   \\  ___  |    | /  /_\\  \\   |     ___//   |   \\  /   |   \\  \n" +
-                "\\    \\_\\  \\ |    |/    |    \\  |    |   /    |    \\/    |    \\ \n" +
-                " \\______  / |____|\\____|__  /  |____|   \\_______  /\\_______  / \n" +
-                "        \\/                \\/                    \\/         \\/  \n");
+                " ██████╗████████╗ █████╗     ██████╗  ██████╗  ██████╗ \n" +
+                "██╔════╝╚══██╔══╝██╔══██╗    ██╔══██╗██╔═══██╗██╔═══██╗\n" +
+                "██║  ███╗  ██║   ███████║    ██████╔╝██║   ██║██║   ██║\n" +
+                "██║   ██║  ██║   ██╔══██║    ██╔═══╝ ██║   ██║██║   ██║\n" +
+                "╚██████╔╝  ██║   ██║  ██║    ██║     ╚██████╔╝╚██████╔╝\n" +
+                " ╚═════╝   ╚═╝   ╚═╝  ╚═╝    ╚═╝      ╚═════╝  ╚═════╝ ");
         System.out.println("*****************************");
 
-        while (true) {
-            System.out.println("Qu'est-ce que vous voulez faire: \n" +
-                    "1. New Game\n" +
-                    "2. Quitter");
-            System.out.print("Votre choix: ");
-            int choisir = scanner.nextInt();
+        try {
+            while (true) {
+                System.out.println("Qu'est-ce que vous voulez faire: \n" +
+                        "1. New Game\n" +
+                        "2. Quitter");
+                System.out.print("Votre choix: ");
+                int choisir = scanner.nextInt();
 
-            switch (choisir) {
-                case 1:
-                    newGame();
-                    break;
-                case 2:
-                    return;
-                default:
-                    System.out.println("Option invalide. Essayez encore.");
+                switch (choisir) {
+                    case 1:
+                        newGame();
+                        break;
+                    case 2:
+                        return;
+                    default:
+                        System.out.println("Option invalide. Essayez encore.");
+                }
             }
+        } catch (InputMismatchException e) {
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            scanner.nextLine();
         }
     }
 
     private static void newGame() {
         Scanner scanner = new Scanner(System.in);
         Personnage personnage = null;
-        while (true) {
-            System.out.println("Bienvenue dans le menu New Game" +
-                    "Qu'est-ce que vous voulez faire: \n" +
-                    "1. Create Character\n" +
-                    "2. Back");
-            System.out.print("Votre choix: ");
-            int choisir = scanner.nextInt();
-            switch (choisir) {
-                case 1:
-                    personnage = creerPersonnage();
-                    habillerPersonnage(personnage);
-                    createEnvironment(personnage);
-                    menuJoueur(personnage);
-                    return ;
-                case 2:
-                    return ;
-                default:
-                    System.out.println("Option invalide. Essayez encore.");
+
+        try {
+            while (true) {
+                System.out.println("Bienvenue dans le menu New Game.\n" +
+                        "Qu'est-ce que vous voulez faire: \n" +
+                        "1. Create Character\n" +
+                        "2. Back");
+                System.out.print("Votre choix: ");
+                int choisir = scanner.nextInt();
+                switch (choisir) {
+                    case 1:
+                        personnage = creerPersonnage();
+                        habillerPersonnage(personnage);
+                        createEnvironment(personnage);
+                        menuJoueur(personnage);
+                        return;
+                    case 2:
+                        return;
+                    default:
+                        System.out.println("Option invalide. Essayez encore.");
+                }
             }
+        } catch (InputMismatchException e) {
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            scanner.nextLine();
         }
     }
 
@@ -73,41 +85,46 @@ public class Main {
         personnage.getVehicules().add(new Moto(MarqueVehicules.HARLEY, ModeleVehicules.DRMTHTR, "noir", personnage));
     }
 
-    public static void menuJoueur(Personnage personnage){
+    public static void menuJoueur(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
         Coiffeur coiffeur = new Coiffeur("Maria", 60, 160, "Femme");
         Garagiste garagiste = new Garagiste("Toto", 0, 170, "Homme");
         Voiture voiture = null;
 
-        for (Vehicules vehicule: personnage.getVehicules()) {
-            if (vehicule instanceof Voiture){
+        for (Vehicules vehicule : personnage.getVehicules()) {
+            if (vehicule instanceof Voiture) {
                 voiture = (Voiture) vehicule;
             }
         }
 
-        while (true) {
-            System.out.println("Bienvenue dans le Menu de Joueur" +
-                    "Qu'est-ce que vous voulez faire: \n" +
-                    "1. Aller Menu Vehicules\n" +
-                    "2. Aller chez Coiffeur\n" +
-                    "3. Aller chez Garagiste\n" +
-                    "4. Back");
-            System.out.print("Votre choix: ");
-            int choisir = scanner.nextInt();
-            switch (choisir) {
-                case 1:
-                    break;
-                case 2:
-                    coiffeur.listerCompetence(personnage);
-                    break;
-                case 3:
-                    garagiste.menu(personnage,voiture);
-                    break;
-                case 4:
-                    return;
-                default:
-                    System.out.println("Option invalide. Essayez encore.");
+        try{
+            while (true) {
+                System.out.println("Bienvenue dans le Menu de Joueur.\n" +
+                        "Qu'est-ce que vous voulez faire:\n" +
+                        "1. Aller Menu Vehicules\n" +
+                        "2. Aller chez Coiffeur\n" +
+                        "3. Aller chez Garagiste\n" +
+                        "4. Back");
+                System.out.print("Votre choix: ");
+                int choisir = scanner.nextInt();
+                switch (choisir) {
+                    case 1:
+                        break;
+                    case 2:
+                        coiffeur.listerCompetence(personnage);
+                        break;
+                    case 3:
+                        garagiste.menu(personnage, voiture);
+                        break;
+                    case 4:
+                        return;
+                    default:
+                        System.out.println("Option invalide. Essayez encore.");
+                }
             }
+        } catch (InputMismatchException e){
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            scanner.nextLine();
         }
     }
 
@@ -122,6 +139,7 @@ public class Main {
     public static void habillerPersonnage(Personnage joueur) {
         // On initialise un compteur de vêtements créés
         int compteVetements = 0;
+        Scanner scannerFringues = new Scanner(System.in);
         // ON initialise des vêtements "null" pour pouvoir les vérifier plus bas
         Vetement tshirt = new Vetement(null, null, null);
         Vetement pull = new Vetement(null, null, null);
@@ -129,76 +147,80 @@ public class Main {
         Vetement shorts = new Vetement(null, null, null);
         Vetement chaussures = new Vetement(null, null, null);
         System.out.println("Vous devez maintenant vous habiller !");
-        while (compteVetements < 3) {
-            System.out.println("Quel type de vetement voulez-vous mettre ?");
-            Scanner scannerFringues = new Scanner(System.in);
-            System.out.println("Voici les vêtements disponibles :");
-            System.out.println("1 : \tT-Shirt");
-            System.out.println("2 : \tPull");
-            System.out.println("3 : \tJean");
-            System.out.println("4 : \tShort");
-            System.out.println("5 : \tChaussures");
-            System.out.println("6 : \tOn s'arrête ici");
-            System.out.println("\nVotre choix : ");
-            int choixFringues = scannerFringues.nextInt();
-            switch (choixFringues) {
-                case 1:
-                    if (joueur.vetements.contains(tshirt)) {
-                        System.out.println("Vous portez déjà un t-shirt");
+        try {
+            while (compteVetements < 3) {
+                System.out.println("Quel type de vetement voulez-vous mettre ?");
+                System.out.println("Voici les vêtements disponibles :");
+                System.out.println("1 : \tT-Shirt");
+                System.out.println("2 : \tPull");
+                System.out.println("3 : \tJean");
+                System.out.println("4 : \tShort");
+                System.out.println("5 : \tChaussures");
+                System.out.println("6 : \tOn s'arrête ici");
+                System.out.println("\nVotre choix : ");
+                int choixFringues = scannerFringues.nextInt();
+                switch (choixFringues) {
+                    case 1:
+                        if (joueur.vetements.contains(tshirt)) {
+                            System.out.println("Vous portez déjà un t-shirt");
+                            break;
+                        } else {
+                            tshirt = creationVetement(TypeVetement.T_SHIRT);
+                            joueur.vetements.add(tshirt);
+                            compteVetements++;
+                            break;
+                        }
+                    case 2:
+                        if (joueur.vetements.contains(pull)) {
+                            System.out.println("Vous portez déjà un pull");
+                            break;
+                        } else {
+                            pull = creationVetement(TypeVetement.PULL);
+                            joueur.vetements.add(pull);
+                            compteVetements++;
+                            break;
+                        }
+                    case 3:
+                        if (joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)) {
+                            System.out.println("Vous portez déjà un pantalon");
+                            break;
+                        } else {
+                            jean = creationVetement(TypeVetement.JEAN);
+                            joueur.vetements.add(jean);
+                            compteVetements++;
+                            break;
+                        }
+                    case 4:
+                        if (joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)) {
+                            System.out.println("Vous portez déjà un pantalon");
+                            break;
+                        } else {
+                            shorts = creationVetement(TypeVetement.SHORT);
+                            joueur.vetements.add(shorts);
+                            compteVetements++;
+                            break;
+                        }
+                    case 5:
+                        if (joueur.vetements.contains(chaussures)) {
+                            System.out.println("Vous portez déjà des chaussures");
+                            break;
+                        } else {
+                            chaussures = creationVetement(TypeVetement.CHAUSSURE);
+                            joueur.vetements.add(chaussures);
+                            compteVetements++;
+                            break;
+                        }
+                    case 6:
+                        System.out.println("Très bien, au revoir :)");
+                        compteVetements = 3;
                         break;
-                    } else {
-                        tshirt = creationVetement(TypeVetement.T_SHIRT);
-                        joueur.vetements.add(tshirt);
-                        compteVetements++;
-                        break;
-                    }
-                case 2:
-                    if (joueur.vetements.contains(pull)) {
-                        System.out.println("Vous portez déjà un pull");
-                        break;
-                    } else {
-                        pull = creationVetement(TypeVetement.PULL);
-                        joueur.vetements.add(pull);
-                        compteVetements++;
-                        break;
-                    }
-                case 3:
-                    if (joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)) {
-                        System.out.println("Vous portez déjà un pantalon");
-                        break;
-                    } else {
-                        jean = creationVetement(TypeVetement.JEAN);
-                        joueur.vetements.add(jean);
-                        compteVetements++;
-                        break;
-                    }
-                case 4:
-                    if (joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)) {
-                        System.out.println("Vous portez déjà un pantalon");
-                        break;
-                    } else {
-                        shorts = creationVetement(TypeVetement.SHORT);
-                        joueur.vetements.add(shorts);
-                        compteVetements++;
-                        break;
-                    }
-                case 5:
-                    if (joueur.vetements.contains(chaussures)) {
-                        System.out.println("Vous portez déjà des chaussures");
-                        break;
-                    } else {
-                        chaussures = creationVetement(TypeVetement.CHAUSSURE);
-                        joueur.vetements.add(chaussures);
-                        compteVetements++;
-                        break;
-                    }
-                case 6:
-                    System.out.println("Très bien, au revoir :)");
-                    compteVetements = 3;
-                    break;
-                default:
-                    System.out.println("Il faut choisir une bonne option SVP !");
+                    default:
+                        System.out.println("Il faut choisir une bonne option SVP !");
+                }
             }
+        } catch (InputMismatchException e){
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            scannerFringues.nextLine();
         }
     }
 
