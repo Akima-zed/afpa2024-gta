@@ -8,11 +8,10 @@ public class Garagiste extends Personnage implements Metiers {
 
     // Attributs
     private String[] competence; // Liste des compétences disponibles
-    private Voiture voitureEnCours; // Voiture en cours de réparation
+    Voiture voitureEnCours; // Voiture en cours de réparation
     private int idCompetenceEnCours; // Compétence en cours
     private List<String> detailReparations; // Liste des détails des réparations effectuées
-    private int totalFacture; // Montant total de la facture
-
+    int totalFacture; // Montant total de la facture
 
     // Constructeur
     public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe) {
@@ -84,7 +83,7 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
-    private void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) {
+    void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) {
         System.out.println("\nSouhaitez-vous effectuer une autre réparation ou voir la facture ?");
         System.out.println("1 : Faire une autre réparation ? ");
         System.out.println("2 : Voir la facture et quitter le garage .");
@@ -156,7 +155,7 @@ public class Garagiste extends Personnage implements Metiers {
             System.out.print("Entrez la nouvelle couleur de votre véhicule : ");
             String nouvelleCouleur = scanner.nextLine().trim();
 
-            if (nouvelleCouleur.matches("[a-zA-Z]+")) {
+            if (nouvelleCouleur != null && !nouvelleCouleur.isEmpty() && nouvelleCouleur.matches("^[a-zA-Z]+$")){
                 if (client.payer(client, this, coutPeinture)) {
                     voiture.setCouleur(nouvelleCouleur);
                     totalFacture += coutPeinture;
@@ -195,5 +194,45 @@ public class Garagiste extends Personnage implements Metiers {
         idCompetenceEnCours = -1;
         detailReparations.clear(); // Réinitialiser les détails des réparations
         totalFacture = 0; // Réinitialiser la facture
+    }
+
+    public String[] getCompetence() {
+        return competence;
+    }
+
+    public void setCompetence(String[] competence) {
+        this.competence = competence;
+    }
+
+    public Voiture getVoitureEnCours() {
+        return voitureEnCours;
+    }
+
+    public void setVoitureEnCours(Voiture voitureEnCours) {
+        this.voitureEnCours = voitureEnCours;
+    }
+
+    public int getIdCompetenceEnCours() {
+        return idCompetenceEnCours;
+    }
+
+    public void setIdCompetenceEnCours(int idCompetenceEnCours) {
+        this.idCompetenceEnCours = idCompetenceEnCours;
+    }
+
+    public List<String> getDetailReparations() {
+        return detailReparations;
+    }
+
+    public void setDetailReparations(List<String> detailReparations) {
+        this.detailReparations = detailReparations;
+    }
+
+    public int getTotalFacture() {
+        return totalFacture;
+    }
+
+    public void setTotalFacture(int totalFacture) {
+        this.totalFacture = totalFacture;
     }
 }
