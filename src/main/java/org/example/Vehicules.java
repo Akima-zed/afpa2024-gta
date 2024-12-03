@@ -15,6 +15,13 @@ public abstract class Vehicules {
     protected List<Personnage> conducteur = new ArrayList<>(1);
 
 
+    /**
+     * Constructeur de notre véhicule
+     * @param marque Quelle est la marque
+     * @param modele Quel est le modèle
+     * @param couleur Quelle couleur
+     * @param proprietaire Qui l'a
+     */
     public Vehicules(MarqueVehicules marque, ModeleVehicules modele, String couleur, Personnage proprietaire){
         this.marque = marque.toString();
         this.modele = modele.toString();
@@ -24,12 +31,20 @@ public abstract class Vehicules {
         this.proprietaire = proprietaire;
     }
 
+    /**
+     * Méthode pour conduire un véhicule (appelé par les voitures)
+     * @param joueur Le joueur qui veut conduire
+     */
     public void conduire(Personnage joueur) {
+        // On vérifie si le véhicule ou le moteur est mort avant d'autoriser la conduite
         if (this.getPointsDegats() <= 0 || this.moteur.getPointDegats() <=0) {
             System.out.println("Impossible de conduire, ce véhicule est kaput");
-        } else if (!this.getConducteur().isEmpty()) {
+        }
+        //On vérifie si quelqu'un conduit déjà la voiture
+        else if (!this.getConducteur().isEmpty()) {
             System.out.println("Quelqu'un conduit déjà ce véhicule womp womp");
             Scanner scanner = new Scanner(System.in);
+            // Ça s'appelle pas Grand Theft Auto pour rien
             System.out.println("Voulez-vous voler le véhicule ? O/N");
             String choix = scanner.nextLine();
             choix = choix.toUpperCase();
@@ -38,24 +53,36 @@ public abstract class Vehicules {
                 this.conducteur.add(joueur);
                 System.out.println("Fuyez avant de vous faire attraper");
             }
+            // Martine est effectivement une bonne personne
             else{
                 System.out.println("T'es une bonne personne Martine !");
             }
-        } else {
+        }
+        // Si la voiture est OK et que personne la conduit, insert funny GIF here
+        else {
             this.conducteur.add(joueur);
             System.out.println(joueur.getPseudo() + " fait vroum vroum sur son véhicule heheCat");
         }
     }
 
+    /**
+     * Méthode qui fait prendre des dégâts au véhicule
+     * @param degats Le nombre de dégâts reçus
+     */
     public void prendreDegats(int degats){
         this.setPointsDegats(this.getPointsDegats()-degats);
         this.moteur.setPointDegats(this.moteur.getPointDegats()-degats);
+        // Si le véhicule ou le moteur atteint 0HP, on sort le conducteur
         if(this.getPointsDegats()<=0 || this.moteur.getPointDegats() <=0){
             this.conducteur.clear();
             System.out.println("Le véhicule n'est plus utilisable");
         }
     }
 
+    /**
+     * Méthode pour sortir de sa voiture. Voilà. C'est tout.
+     * @param joueur
+     */
     public void sortirVehicule(Personnage joueur){
         if(!this.conducteur.contains(joueur)){
             System.out.println("Vous ne conduisez pas la voiture wtf");

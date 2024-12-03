@@ -10,24 +10,38 @@ public class Coiffeur extends Personnage implements Metiers {
         super(pseudo, longueurCheveux, taille, sexe);
     }
 
+    private void afficherMenuPrincipal() {
+        System.out.println("*****************************");
+        System.out.println("* Bienvenue dans notre Salon *");
+        System.out.println("*****************************");
+        System.out.println("Qu'est-ce que vous voulez faire: \n" +
+                "1. Une Coupe\n" +
+                "2. Une Extension\n" +
+                "3. Quitter");
+        System.out.print("Votre choix: ");
+    }
+
+    private void afficherMenuCoupe() {
+        System.out.println("Type de coupe disponible dans notre boutique:\n" +
+                "1. A la Zidane (0cm)\n" +
+                "2. Militaire (3cm)\n" +
+                "3. Courts (9cm)\n" +
+                "4. Mi-longs (22cm)\n" +
+                "5. Longs (40cm)\n" +
+                "6. Back");
+        System.out.print("Choisissez le type de coupe: ");
+    }
+
     @Override
     public void listerCompetence(Personnage personnage) {
-        int choisir = 0;
+        int choisir;
         Scanner s = new Scanner(System.in);
 
         while (true) {
             try {
-                System.out.println("Bienvenue dans notre Salon: \n" +
-                        "Qu'est-ce que vous voulez faire: \n" +
-                        "1. Une Coupe\n" +
-                        "2. Une Extension\n" +
-                        "3. Quitter\n" +
-                        "Votre choix: ");
+                afficherMenuPrincipal();
 
-                System.out.println(personnage);
-                System.out.println(this);
                 choisir = s.nextInt();
-
 
                 if (choisir < 1 || choisir > 3) {
                     System.out.println("Veuillez entrer un numéro entre 1 et 3!");
@@ -36,11 +50,8 @@ public class Coiffeur extends Personnage implements Metiers {
 
                 switch (choisir) {
                     case 1:
-                        System.out.println("Vous avez choisi -> Une Coupe");
-                        effectuerLeTravail(choisir, personnage, null);
-                        break;
                     case 2:
-                        System.out.println("Vous avez choisi -> Une Extension");
+                        System.out.println("Vous avez choisi -> " + ((choisir == 1) ? "Une Coupe" : "Une Extension"));
                         effectuerLeTravail(choisir, personnage, null);
                         break;
                     case 3:
@@ -56,133 +67,42 @@ public class Coiffeur extends Personnage implements Metiers {
     }
 
     @Override
-    public void listerCompetence() {
-        System.out.println("Error! You need to use another method!");
-    }
-
-    @Override
     public void effectuerLeTravail(int idCompetence, Personnage personnage, Voiture voiture) {
-        Scanner scanner = new Scanner(System.in);
-        int choisir = 0;
-        String besoin = "";
-
         if (idCompetence == 1) {
-            while (true) {
-                try {
-                    System.out.println("Type de coupe présent dans notre boutique:\n" +
-                            "1. A la Zidane (0cm)\n" +
-                            "2. Militaire (3cm)\n" +
-                            "3. Courts (9cm)\n" +
-                            "4. Mi-longs (22cm)\n" +
-                            "5. Longs(40cm)\n" +
-                            "6. Back");
-
-                    choisir = scanner.nextInt();
-
-                    Type_Coupe coupeType = null;
-                    switch (choisir) {
-                        case 1:
-                            coupeType = Type_Coupe.ZIDANE;
-                            faireUneCoupe(coupeType, personnage);
-                            if (payer(personnage, this, 5)) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + 5);
-                                facturerClient();
-                            }
-                            System.out.println(personnage);
-                            return;
-                        case 2:
-                            coupeType = Type_Coupe.MILITAIRE;
-                            faireUneCoupe(coupeType, personnage);
-                            if (payer(personnage, this, (3 * 2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (3 * 2));
-                                facturerClient();
-                            }
-                            System.out.println(personnage);
-                            return;
-                        case 3:
-                            coupeType = Type_Coupe.COURT;
-                            faireUneCoupe(coupeType, personnage);
-                            if (payer(personnage, this, (9 * 2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (9 * 2));
-                                facturerClient();
-                            }
-
-                            System.out.println(personnage);
-                            return;
-                        case 4:
-                            coupeType = Type_Coupe.MI_LONGS;
-                            faireUneCoupe(coupeType, personnage);
-                            if (payer(personnage, this, (22 * 2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (22 * 2));
-                                facturerClient();
-                            }
-                            System.out.println(personnage);
-                            return;
-                        case 5:
-                            coupeType = Type_Coupe.LONGS;
-                            faireUneCoupe(coupeType, personnage);
-                            if (payer(personnage, this, (40 * 2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (40 * 2));
-                                facturerClient();
-                            }
-                            System.out.println(personnage);
-                            return;
-                        case 6:
-                            return;
-                        default:
-                            System.out.println("Choix invalide pour le type de coupe.");
-                            break;
-                    }
-                } catch (InputMismatchException e) {
-                    System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                    scanner.nextLine();
-                }
-            }
+            choisirTypeDeCoupe(personnage);
         } else if (idCompetence == 2) {
-            while (true) {
-                try {
-                    if (personnage.getLongueurCheveux() >= 60) {
-                        System.out.println("Your hair are long enough. You need to cut them first!");
-                        return;
-                    } else if (personnage.getLongueurCheveux() == 59) {
-                        System.out.println("You can only get 1 centimeter of hair extensions.");
-                        personnage.setLongueurCheveux(personnage.getLongueurCheveux() + 1);
-                        if (payer(personnage, this, (1*2))) {
-                            System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + (1*2));
-                            facturerClient();
-                        }
-                        return;
-                    } else {
-                        System.out.println("Quelle est la longueur d'extension que vous voulez ?\n" +
-                                "Choisissez un nombre de 1 à " + (60 - personnage.getLongueurCheveux()));
-                        choisir = scanner.nextInt();
-                        if (choisir > 0 && choisir <= 60) {
-                            poserExtesions(choisir, personnage);
-                            if (payer(personnage, this, ((60 - personnage.getLongueurCheveux())*2))) {
-                                System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + ((60 - personnage.getLongueurCheveux())*2));
-                                facturerClient();
-                            }
-                            return;
-                        } else {
-                            System.out.println("Inserir un numéro de 1 à " + (60 - personnage.getLongueurCheveux()));
-                            System.out.println("Vous avez choisi une extension de " + choisir + " cm.");
-                            continue;
-                        }
-                    }
-                } catch (InputMismatchException e) {
-                    System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                    scanner.nextLine();
-                }
-            }
+            poserExtensions(personnage);
         }
     }
 
+    private void choisirTypeDeCoupe(Personnage personnage) {
+        Scanner scanner = new Scanner(System.in);
 
-    @Override
-    public void facturerClient() {
-        System.out.println("See you soon!");
+        int choisir;
+        while (true) {
+            try {
+                afficherMenuCoupe();
+
+                choisir = scanner.nextInt();
+                Type_Coupe coupeType = getTypeCoupe(choisir);
+
+                if (coupeType != null) {
+                    faireUneCoupe(coupeType, personnage);
+                    facturer(personnage, coupeType);
+                    return;
+                } else if (choisir == 6) {
+                    return;
+                } else {
+                    System.out.println("Choix invalide pour le type de coupe.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                scanner.nextLine();
+
+            }
+
+        }
     }
-
 
     public void faireUneCoupe(Type_Coupe typeCoupe, Personnage personnage) {
         switch (typeCoupe) {
@@ -194,12 +114,105 @@ public class Coiffeur extends Personnage implements Metiers {
         }
     }
 
-    public void poserExtesions(int longueur, Personnage personnage) {
-
-        personnage.setLongueurCheveux(personnage.getLongueurCheveux() + longueur);
-
-        if (personnage.getLongueurCheveux() > 60) {
-            personnage.setLongueurCheveux(60);
+    private Type_Coupe getTypeCoupe(int choisir) {
+        switch (choisir) {
+            case 1:
+                return Type_Coupe.ZIDANE;
+            case 2:
+                return Type_Coupe.MILITAIRE;
+            case 3:
+                return Type_Coupe.COURT;
+            case 4:
+                return Type_Coupe.MI_LONGS;
+            case 5:
+                return Type_Coupe.LONGS;
+            default:
+                return null;
         }
+    }
+
+    private int getCostForCoupe(Type_Coupe coupeType) {
+        switch (coupeType) {
+            case ZIDANE:
+                return 5;
+            case MILITAIRE:
+                return 6;
+            case COURT:
+                return 18;
+            case MI_LONGS:
+                return 44;
+            case LONGS:
+                return 80;
+            default:
+                return 0;
+        }
+    }
+
+    private void poserExtensions(Personnage personnage) {
+        Scanner scanner = new Scanner(System.in);
+        int longueur;
+        Type_Coupe coupeType = null;
+        while (true) {
+            try {
+                if (personnage.getLongueurCheveux() >= 60) {
+                    System.out.println("Vos cheveux sont déjà assez longs. Vous devez les couper avant d'ajouter des extensions.");
+                    return;
+                } else if (personnage.getLongueurCheveux() == 59) {
+                    System.out.println("Vous pouvez seulement ajouter 1 cm d'extensions.");
+                    personnage.setLongueurCheveux(personnage.getLongueurCheveux() + 1);
+                    facturer(personnage, Type_Coupe.ZIDANE);
+                    return;
+                } else {
+
+                    System.out.println("Quelle longueur d'extension souhaitez-vous ? (1 à 40 cm)");
+                    longueur = scanner.nextInt();
+
+
+                    if (longueur >= 30){
+                        coupeType = Type_Coupe.MI_LONGS;
+                    } else if (longueur >= 20){
+                        coupeType = Type_Coupe.COURT;
+                    } else if (longueur >= 1){
+                        coupeType = Type_Coupe.MILITAIRE;
+                    }
+
+                    if (longueur > 0 && longueur <= 40) {
+                        if (personnage.getLongueurCheveux() + longueur <= 60) {
+                            personnage.setLongueurCheveux(personnage.getLongueurCheveux() + longueur);
+                            facturer(personnage, coupeType);
+                        } else {
+                            System.out.println("La longueur totale des cheveux, extensions comprises, ne peut pas dépasser 60 cm.");
+                            System.out.println("La longueur actuel est " + personnage.getLongueurCheveux());
+                            continue;
+                        }
+                        return;
+                    } else {
+                        System.out.println("Veuillez entrer un nombre entre 1 et 40.");
+                    }
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    private void facturer(Personnage personnage, Type_Coupe coupeType) {
+        int cost = getCostForCoupe(coupeType);
+        if (payer(personnage, this, cost)) {
+            System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + cost);
+            facturerClient();
+        }
+    }
+
+
+    @Override
+    public void facturerClient() {
+        System.out.println("See you soon!");
+    }
+
+    @Override
+    public void listerCompetence() {
+        System.out.println("Error! You need to use another method!");
     }
 }
