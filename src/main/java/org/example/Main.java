@@ -89,8 +89,8 @@ public class Main {
             System.out.println("Bienvenue dans le Menu de Joueur" +
                     "Qu'est-ce que vous voulez faire: \n" +
                     "1. Aller Menu Vehicules\n" +
-                    "2. Aller chez Coiffeur" +
-                    "3. Aller chez Garagiste" +
+                    "2. Aller chez Coiffeur\n" +
+                    "3. Aller chez Garagiste\n" +
                     "4. Back");
             System.out.print("Votre choix: ");
             int choisir = scanner.nextInt();
