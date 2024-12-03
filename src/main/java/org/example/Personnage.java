@@ -163,4 +163,20 @@ public class Personnage {
     public void setPointsVie(int pointsVie) {
         this.pointsVie = pointsVie;
     }
+
+    public List<Vetement> getVetements() {
+        return vetements;
+    }
+
+    public void setVetements(List<Vetement> vetements) {
+        this.vetements = vetements;
+    }
+
+    public List<Vehicules> getVehicules() {
+        return vehicules;
+    }
+
+    public void setVehicules(List<Vehicules> vehicules) {
+        this.vehicules = vehicules;
+    }
 }
