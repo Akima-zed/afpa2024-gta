@@ -32,6 +32,19 @@ public class Personnage {
         this.pointsVie = 150;
     }
 
+    public void afficherPersonnage(){
+        System.out.println("Résumé de "+ this.getPseudo() +" : ");
+        System.out.println("\nLongueur de cheveux : "+ this.getLongueurCheveux()+"cm;");
+        System.out.println("Taille : "+ this.getTaille()+"cm;");
+        System.out.println("Genre : "+ this.getSexe()+";");
+        System.out.println("Argent disponible : "+this.getArgent()+"€;");
+        System.out.println("Points de vie : "+this.getPointsVie()+";");
+        System.out.println("\nAppuyez sur Entrée pour retourner au menu !");
+        Scanner scanner = new Scanner(System.in);
+        String retourMenu = scanner.nextLine();
+    }
+
+
     /**
      * Méthode pour payer quelque chose à quelqu'un
      * @param crediteur Le personnage qui va payer
