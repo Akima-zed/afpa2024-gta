@@ -13,7 +13,9 @@ public class Main {
     }
 
     public static void habillerPersonnage(Personnage joueur){
+        // On initialise un compteur de vêtements créés
         int compteVetements = 0;
+        // ON initialise des vêtements "null" pour pouvoir les vérifier plus bas
         Vetement tshirt = new Vetement(null,null,null);
         Vetement pull = new Vetement(null, null,null);
         Vetement jean = new Vetement(null,null,null);
@@ -97,7 +99,6 @@ public class Main {
         }
     }
 
-    //TODO Va créer le vetement et le renvoyer
 
     public static Vetement creationVetement(TypeVetement type){
         Scanner scannerCouleur = new Scanner(System.in);
@@ -221,6 +222,7 @@ public class Main {
         System.out.println("Bienvenue sur notre SUPER GTA WOW :emoji rigolo ici: \n");
         Personnage joueur = creerPersonnage();
         habillerPersonnage(joueur);
+        joueur.afficherPersonnage();
         Personnage conducteur = new Personnage("Jim", 0,0,"homme");
         Voiture voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "grise", conducteur);
         voiture.conduire(conducteur);
