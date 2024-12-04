@@ -4,10 +4,13 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.awt.*;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 class GaragisteTest {
@@ -15,12 +18,18 @@ class GaragisteTest {
     private Garagiste garagiste;
     private Voiture voiture;
     private Personnage joueur;
+    private MarqueVehicules marque;
+    private ModeleVehicules modele;
+    private int prix;
 
     @BeforeEach
     void setUp() {  // Initialisation d'un garagiste, d'un propriétaire et d'une voiture pour les tests
         joueur = new Personnage("Julie", 10, 160, "Femme");
         garagiste = new Garagiste("MécanoMax", 15, 175, "Homme");
         voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "gris", joueur);
+        MarqueVehicules marque = MarqueVehicules.AUDI;
+        ModeleVehicules modele = ModeleVehicules.SLPKNT;
+        prix = 50;
     }
 
     @Test
@@ -114,4 +123,27 @@ class GaragisteTest {
                 " la facturation.");
 
     }
+
+    @Test
+    void testAcheterVehicule() {
+        // cas valide
+        garagiste.acheterVehicule(joueur, marque, modele, prix); // achat effectuer
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit avoir un véhicule.");
+        assertEquals(100, joueur.getArgent(), "Le joueur doit avoir 100 € après l'achat.");
+        // cas pas assez d'argent*
+        assertEquals(0, joueur.getVehicules().size(), "Le joueur ne doit avoir aucun véhicule.");
+        assertEquals(40, joueur.getArgent(), "Le joueur doit toujours avoir 40 €.");
+
+    }
+
+    @Test
+    void testVendreVehicule() {
+        garagiste.vendreVehicule(joueur);
+        assertEquals(250,joueur.getArgent(),"Le joueur devrait etre créditer");
+        assertEquals(1,joueur.getVehicules().size(),"le joueur possède 1 véhicule");
+    }
+
+
+
+
 }

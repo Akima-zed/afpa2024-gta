@@ -14,7 +14,7 @@ public class Garagiste extends Personnage implements Metiers {
     private List<String> detailReparations; // Liste des détails des réparations effectuées
     private int totalFacture; // Montant total de la facture
     private List<Voiture> vehiculesEnVente ; // Liste des véhicules disponibles à la vente
-    private List<Voiture> stockVehicule = new ArrayList<>();// véhicules disponibles chez le garagiste
+    private List<Voiture> stockVehiculeOccasion = new ArrayList<>();// véhicules disponibles chez le garagiste
 
     public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe, List<Voiture> vehiculesEnVente) {
         super(pseudo, longueurCheveux, taille, sexe);
@@ -36,7 +36,7 @@ public class Garagiste extends Personnage implements Metiers {
          detailReparations = new ArrayList<>(); // Initialisation de la liste
          totalFacture = 0; // Initialisation du total de la facture
          vehiculesEnVente = new ArrayList<>();
-         stockVehicule = new ArrayList<>();
+         stockVehiculeOccasion = new ArrayList<>();
     }
 
     // Méthodes
@@ -214,7 +214,8 @@ public class Garagiste extends Personnage implements Metiers {
             System.out.println("\n\t\t=== MENU TRANSACTION VÉHICULES ===\n");
             System.out.println("1 : Acheter un véhicule");
             System.out.println("2 : Vendre un véhicule");
-            System.out.println("3 : Retourner au menu principal");
+            System.out.println("3 : Acheter un véhicule d'occasion");
+            System.out.println("4 : Retourner au menu principal");
             System.out.print("\nFaites votre choix : ");
             String input = scanner.nextLine();
             int choixTransaction;
@@ -236,6 +237,10 @@ public class Garagiste extends Personnage implements Metiers {
                     break;
 
                 case 3:
+                    acheterVehiculeOccasion(joueur);
+                    break;
+
+                case 4:
                     System.out.println("Retour au menu principal.");
                     continuer = false; // sort de la boucle et retour menu
                     break;
@@ -388,122 +393,140 @@ public class Garagiste extends Personnage implements Metiers {
         System.out.print("\nVoulez-vous acheter ce véhicule ? (O/N) : ");
         String choixAchat = scanner.next();
         if (choixAchat.equalsIgnoreCase("O") || choixAchat.equalsIgnoreCase("OUI")) {
-            acheterVehicule(joueur, marqueChoisie, modeleChoisi, prix);
+            acheterVehicule(joueur);
         } else {
             System.out.println("Retour au menu principal.");
         }
     }
 
-    public void acheterVehicule(Personnage joueur, MarqueVehicules marque, ModeleVehicules modele, int prix) {
-        // Processus d'achat avec le prix
-        if (joueur.payer(joueur, this, prix)) {
-            System.out.println("\nFélicitations ! Vous avez acheté le véhicule " + marque + " " + modele +
-                    " pour " + prix + " €.");
-            // Ajouter le véhicule à la liste du joueur (en créant une instance du véhicule)
-            // Ajouter une logique de création de véhicule selon la marque et le modèle
-            Vehicules vehiculeAchete = new Voiture(marque, modele, "Rouge", joueur);  //Exemple pour une voiture
-            joueur.getVehicules().add(vehiculeAchete);  // Ajouter le véhicule à la liste du joueur
-        } else {
-            System.out.println("Vous n'avez pas assez de fonds pour acheter ce véhicule.");
-        }
-    }
-
-
-    // Méthode pour afficher les véhicules du joueur
-    public void afficherVehiculesASelectionner(Personnage joueur) {
-        if (joueur.getVehicules().isEmpty()) {
-            System.out.println("\nVous n'avez aucun véhicule à vendre.");
-            return;
-        }
-
-        System.out.println("\n=== VENDRE VOTRE VÉHICULE ===");
-        System.out.println("\nSélectionnez un de vos véhicules à vendre :");
-
-        // Filtrer les véhicules pour ne traiter que les voitures
-        int indexAffiche = 1;
-        for (Object vehicule : joueur.getVehicules()) {
-            if (vehicule instanceof Voiture) { // Vérifie si c'est une Voiture
-                Voiture voiture = (Voiture) vehicule;
-                System.out.println(indexAffiche + ": " + voiture.getMarque() + " " + voiture.getModele() +
-                        " - État : " + voiture.getPointsDegats() + " %");
-                indexAffiche++;
-            }
-        }
-
-        if (indexAffiche == 1) {
-            System.out.println("\nAucune voiture disponible à vendre.");
-        }
-    }
-
-    // Méthode pour vendre un véhicule
     public void vendreVehicule(Personnage joueur) {
         Scanner scanner = new Scanner(System.in);
 
-        afficherVehiculesASelectionner(joueur); // Afficher uniquement les voitures
-
-        // Filtrer les voitures uniquement
-        List<Voiture> voituresDuJoueur = new ArrayList<>();
-        for (Object vehicule : joueur.getVehicules()) {
-            if (vehicule instanceof Voiture) {
-                voituresDuJoueur.add((Voiture) vehicule);
-            }
+        // Vérifier si le joueur possède déjà un véhicule
+        if (joueur.getVehicules().isEmpty()) {
+            System.out.println("Vous n'avez pas de véhicule à vendre.");
+            return; // Si aucun véhicule n'est en possession, retourner ici
         }
 
-        if (voituresDuJoueur.isEmpty()) {
-            return; // Si aucune voiture disponible, arrêter ici
-        }
+        // Afficher le véhicule du joueur à vendre
+        Voiture vehicule = (Voiture) joueur.getVehicules().getFirst(); // Le joueur ne possède qu'un seul véhicule
+        System.out.println("Vous avez un véhicule à vendre : " + vehicule.getMarque() + " " + vehicule.getModele());
 
-        System.out.print("\nChoisissez le véhicule à vendre : ");
+        // Calcul du prix de vente selon les dégâts du véhicule
+        int prixVente = vehicule.getPointsDegats() > 90 ? 100 : 50;
+        System.out.println("Prix proposé pour la vente : " + prixVente + " €.");
+
+        // Demander si le joueur veut vendre ou revenir au menu
+        System.out.print("Voulez-vous vendre ce véhicule ? (O/N) : ");
+        String reponse = scanner.nextLine().toUpperCase();
+
+        if (reponse.equals("O")) {
+            joueur.crediter(prixVente); // Ajouter le montant de la vente au joueur
+            joueur.getVehicules().clear(); // Retirer le véhicule de la liste du joueur
+            // Ajouter le véhicule au stock du garagiste
+            ajouterVehiculeAuGarageOccasion(vehicule);
+            System.out.println("Vente effectuée ! Votre solde est maintenant de : " + joueur.getArgent() + " €.");
+        } else if (reponse.equals("N")) {
+            System.out.println("Retour au menu principal.");
+            menuAchatVente(joueur);
+        } else {
+            System.out.println("Réponse invalide. Aucune action effectuée.");
+        }
+    }
+
+    private void ajouterVehiculeAuGarageOccasion(Voiture vehicule) {
+        stockVehiculeOccasion.add(vehicule); // Ajouter le véhicule au stock d'occasion du garagiste
+        System.out.println("Le véhicule " + vehicule.getMarque() + " " + vehicule.getModele() + " est maintenant dans le stock d'occasion du garagiste.");
+    }
+
+    public void acheterVehiculeOccasion(Personnage joueur) {
+        Scanner scanner = new Scanner(System.in);
+
+        afficherVehiculesEnStock();
+        System.out.println(" \n Choisissez le véhicule d'occasion que vous voulez acheter : ");
         int choixVehicule = scanner.nextInt() - 1;
 
-        // Vérification de la validité du choix
-        if (choixVehicule >= 0 && choixVehicule < voituresDuJoueur.size()) {
-            Voiture vehiculeChoisi = voituresDuJoueur.get(choixVehicule);
+        if (choixVehicule >= 0 && choixVehicule < stockVehiculeOccasion.size()) {
+            Voiture vehiculeChoisi = stockVehiculeOccasion.get(choixVehicule);
+            // Calculer le prix d'occasion (peut être basé sur un prix fixe ou dynamique)
+            int prixOccasion = vehiculeChoisi.getPointsDegats() > 90 ? 100 : 50;
 
-            // Calcul du prix de vente en fonction de l'état du véhicule
-            int prixVente = vehiculeChoisi.getPointsDegats() > 90 ? 100 : 50;
+            if (joueur.getArgent() >= prixOccasion) {
+                // Le joueur a assez d'argent, procéder à l'achat
+                joueur.getVehicules().add(vehiculeChoisi);  // Ajouter le véhicule à la liste du joueur
+                joueur.payer(joueur, this, prixOccasion);  // Débiter le montant de l'achat
+                stockVehiculeOccasion.remove(choixVehicule);  // Retirer le véhicule du stock du garagiste
 
-            System.out.println("\nVous avez choisi de vendre le véhicule " + vehiculeChoisi.getMarque() +
-                    " " + vehiculeChoisi.getModele() + ".");
-            System.out.println("Prix proposé : " + prixVente + " €.");
-
-            // Processus de vente
-            joueur.crediter(prixVente); // Ajouter l'argent au joueur
-            joueur.getVehicules().remove(vehiculeChoisi); // Retirer le véhicule du joueur
-
-            // Ajouter le véhicule au stock du garagiste
-            ajouterVehiculeAuGarage(vehiculeChoisi);
-
-            System.out.println("\nVente effectuée avec succès ! Votre solde est maintenant de : " +
-                    joueur.getArgent() + " €.");
-
+                System.out.println("Félicitations ! Vous venez d'acheter la voiture " + vehiculeChoisi.getMarque() +
+                        " " + vehiculeChoisi.getModele() + ". Vous avez payé " + prixOccasion + " €.");
+                System.out.println("Votre solde actuel est de : " + joueur.getArgent() + " €.");
+            } else {
+                System.out.println("Vous n'avez pas assez d'argent pour acheter ce véhicule.");
+            }
         } else {
-            System.out.println("Choix invalide. Aucune action effectuée.");
+            System.out.println("Choix invalide. Aucun véhicule acheté.");
         }
     }
 
-    // Méthode pour gérer les véhicules appartenant au garagiste
-    private void ajouterVehiculeAuGarage(Voiture vehicule) {
-        stockVehicule.add(vehicule); // Ajouter le véhicule à la liste de stock
-        System.out.println("Le véhicule " + vehicule.getMarque() + " " + vehicule.getModele() +
-                " est maintenant dans le stock du garagiste.");
+    public void acheterVehicule(Personnage joueur) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Vérification si le joueur possède déjà un véhicule
+        if (!joueur.getVehicules().isEmpty()) {
+            System.out.println("Vous possédez déjà un véhicule. Vous devez vendre votre véhicule actuel avant d'en acheter un nouveau.");
+            vendreVehicule(joueur);  // Appel à la méthode de vente avant l'achat
+            return; // Arrêter le processus d'achat après la vente
+        }
+
+        afficherVehiculesEnStock(); // Afficher les véhicules disponibles en stock
+
+        // Demander au joueur de choisir un véhicule à acheter
+        System.out.print("\nChoisissez le véhicule à acheter : ");
+        int choixVehicule = scanner.nextInt() - 1;
+
+        if (choixVehicule >= 0 && choixVehicule < stockVehiculeOccasion.size()) {
+            Voiture vehiculeChoisi = stockVehiculeOccasion.get(choixVehicule);
+            int prix = vehiculeChoisi.getPointsDegats() > 90 ? 100 : 50; // Exemple de prix basé sur l'état du véhicule
+
+            if (joueur.getArgent() >= prix) {
+                // Le joueur a assez d'argent, procéder à l'achat
+                joueur.getVehicules().add(vehiculeChoisi);  // Ajouter le véhicule à la liste du joueur
+                joueur.payer(joueur, this, prix);  // Débiter le montant de l'achat
+                stockVehiculeOccasion.remove(choixVehicule);  // Retirer le véhicule du stock du garagiste
+
+                System.out.println("Félicitations ! Vous venez d'acheter la voiture " + vehiculeChoisi.getMarque() +
+                        " " + vehiculeChoisi.getModele() + ". Vous avez payé " + prix + " €.");
+                System.out.println("Votre solde actuel est de : " + joueur.getArgent() + " €.");
+            } else {
+                System.out.println("Vous n'avez pas assez d'argent pour acheter ce véhicule.");
+            }
+        } else {
+            System.out.println("Choix invalide. Aucun véhicule acheté.");
+        }
     }
 
-    // Méthode pour afficher les véhicules disponibles chez le garagiste
     public void afficherVehiculesEnStock() {
-        if (stockVehicule.isEmpty()) {
-            System.out.println("\nAucun véhicule disponible chez le garagiste.");
+        if (stockVehiculeOccasion.isEmpty()) {
+            System.out.println("Le stock du garagiste est vide.");
             return;
         }
-
-        System.out.println("\n=== VÉHICULES DISPONIBLES CHEZ LE GARAGISTE ===");
-        for (int i = 0; i < stockVehicule.size(); i++) {
-            Voiture vehicule = stockVehicule.get(i);
-            System.out.println((i + 1) + ": " + vehicule.getMarque() + " " + vehicule.getModele() +
-                    " - État : " + vehicule.getPointsDegats() + " %");
+        System.out.println("=== VEHICULES DISPONIBLES EN STOCK ===");
+        for (int i = 0; i < stockVehiculeOccasion.size(); i++) {
+            Voiture vehicule = stockVehiculeOccasion.get(i);
+            int prixOccasion = vehicule.getPointsDegats() > 90 ? 100 : 50;
+            System.out.println((i + 1) + " : Marque: " + vehicule.getMarque() +
+                    " | Modèle: " + vehicule.getModele() +
+                    " | Prix: " + prixOccasion + " €");
         }
     }
 
+    public List<Voiture> getStockVehiculeOccasion() {
+        return stockVehiculeOccasion;
+    }
+
+    public void setStockVehiculeOccasion(List<Voiture> stockVehiculeOccasion) {
+        this.stockVehiculeOccasion = stockVehiculeOccasion;
+    }
 
     public String[] getCompetence() {
         return competence;
