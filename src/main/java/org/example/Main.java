@@ -109,6 +109,7 @@ public class Main {
                 int choisir = scanner.nextInt();
                 switch (choisir) {
                     case 1:
+                        menuincroyablewow.menuVehicules(personnage);
                         break;
                     case 2:
                         coiffeur.listerCompetence(personnage);

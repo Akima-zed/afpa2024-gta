@@ -81,6 +81,12 @@ public abstract class Vehicules {
         }
     }
 
+    public void afficherVoiture(){
+        System.out.println("Ce super " +this.getMarque()+ " - "+this.getModele()+" - "+this.getCouleur()+" appartient" +
+                "à " +this.proprietaire.getPseudo());
+
+    }
+
     /**
      * Méthode pour sortir de sa voiture. Voilà. C'est tout.
      * @param joueur
