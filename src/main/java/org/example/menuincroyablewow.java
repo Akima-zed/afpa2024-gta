@@ -41,12 +41,30 @@ public class menuincroyablewow {
                 int i=1;
                 System.out.print(i+" \t");
                 vehicules.afficherInfosVehicule();
+                System.out.println("\nAppuyez sur Entrée pour retourner au menu !");
+                Scanner scanner = new Scanner(System.in);
+                String retourMenu = scanner.nextLine();
+                System.out.println("Souhaitez-vous :");
+                System.out.println("1 - \tSélectionner un véhicule");
+                System.out.println("2 - \tRetourner au menu principal");
+                Scanner scannerChoixVoiture = new Scanner(System.in);
+                int choixMenuVehicules = scannerChoixVoiture.nextInt();
+                switch (choixMenuVehicules){
+                    case 1:
+                        menuVehiculesAvance();
+                        break;
+                    case 2:
+                        return;
+                }
             }
         }
-        System.out.println("\nAppuyez sur Entrée pour retourner au menu !");
-        Scanner scanner = new Scanner(System.in);
-        String retourMenu = scanner.nextLine();
     }
+
+    public static void menuVehiculesAvance(){
+
+    }
+
+
 
     public static void creerVehicule(Personnage joueur){
         System.out.println("Bienvenue dans notre menu de création de véhicules !");
