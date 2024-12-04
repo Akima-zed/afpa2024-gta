@@ -81,10 +81,13 @@ public abstract class Vehicules {
         }
     }
 
-    public void afficherVoiture(){
+    public void afficherVehicule(){
         System.out.println("Ce super " +this.getMarque()+ " - "+this.getModele()+" - "+this.getCouleur()+" appartient" +
-                "à " +this.proprietaire.getPseudo());
+                " à " +this.proprietaire.getPseudo());
+    }
 
+    public void afficherInfosVehicule(){
+        System.out.println(this.getMarque() + " - "+this.getModele()+" - "+this.getCouleur());
     }
 
     /**

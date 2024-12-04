@@ -5,15 +5,16 @@ import java.util.Scanner;
 public class menuincroyablewow {
 
     public static void menuVehicules(Personnage joueur){
-        System.out.println("Bienvenue dans notre menu des véhicules !");
-        System.out.println("Que voulez-vous faire aujourd'hui ?");
-        System.out.println("1 : \tVoir la liste des véhicules disponibles pour vous");
-        System.out.println("2 : \tCréer un nouveau véhicule");
-        System.out.print("3 : \tQuitter");
-        Scanner scannerVehicules = new Scanner(System.in);
-        int choixScanner = scannerVehicules.nextInt();
         while (true)
         {
+            System.out.println("Bienvenue dans notre menu des véhicules !");
+            System.out.println("Que voulez-vous faire aujourd'hui ?");
+            System.out.println("1 : \tVoir la liste des véhicules disponibles pour vous");
+            System.out.println("2 : \tCréer un nouveau véhicule");
+            System.out.print("3 : \tQuitter");
+            Scanner scannerVehicules = new Scanner(System.in);
+            int choixScanner = scannerVehicules.nextInt();
+
             switch(choixScanner) {
                 case 1:
                     afficherVehicules(joueur);
@@ -37,7 +38,9 @@ public class menuincroyablewow {
         }
         else{
             for(Vehicules vehicules : joueur.getVehicules()){
-                vehicules.afficherVoiture();
+                int i=1;
+                System.out.print(i+" \t");
+                vehicules.afficherInfosVehicule();
             }
         }
         System.out.println("\nAppuyez sur Entrée pour retourner au menu !");
