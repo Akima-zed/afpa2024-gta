@@ -1,28 +1,40 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class menuincroyablewow {
 
-    public static void menuVehicules(Personnage joueur){
-        while (true)
-        {
+    public static void menuVehicules(Personnage joueur) {
+        while (true) {
             System.out.println("Bienvenue dans notre menu des véhicules !");
             System.out.println("Que voulez-vous faire aujourd'hui ?");
-            System.out.println("1 : \tVoir la liste des véhicules disponibles pour vous");
-            System.out.println("2 : \tCréer un nouveau véhicule");
-            System.out.print("3 : \tQuitter");
+            System.out.println("1 : \tChoisir Une Voiture");
+            System.out.println("2 : \tChoisir Une Avion");
+            System.out.println("3 : \tChoisir Une Bateau");
+            System.out.println("4 : \tChoisir Une Moto");
+            System.out.println("5 : \tChoisir Une Camion");
+            System.out.println("6 : \tListe des véhicules disponibles");
+            System.out.println("7 : \tCréer un nouveau véhicule");
+            System.out.print("8 : \tQuitter");
             Scanner scannerVehicules = new Scanner(System.in);
+
             int choixScanner = scannerVehicules.nextInt();
 
-            switch(choixScanner) {
+            switch (choixScanner) {
                 case 1:
-                    afficherVehicules(joueur);
-                    break;
                 case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                    afficherVehicules(joueur, choixScanner);
+                    break;
+                case 7:
                     creerVehicule(joueur);
                     break;
-                case 3:
+                case 8:
                     return;
                 default:
                     System.out.println("Veuillez choisir un nombre valide svp !");
@@ -31,42 +43,113 @@ public class menuincroyablewow {
         }
     }
 
-    public static void afficherVehicules(Personnage joueur){
-        System.out.println("Liste des véhicules disponibles pour "+joueur.getPseudo()+" : ");
-        if(joueur.getVehicules().isEmpty()){
+    public static void afficherVehicules(Personnage joueur, int information) {
+        int compt = 1;
+        List<Vehicules> vehiculesList = new ArrayList<>();
+
+        if (joueur.getVehicules().isEmpty()) {
             System.out.println("Vous n'avez aucun véhicule en votre possession.");
-        }
-        else{
-            for(Vehicules vehicules : joueur.getVehicules()){
-                int i=1;
-                System.out.print(i+" \t");
-                vehicules.afficherInfosVehicule();
-                System.out.println("\nAppuyez sur Entrée pour retourner au menu !");
-                Scanner scanner = new Scanner(System.in);
-                String retourMenu = scanner.nextLine();
-                System.out.println("Souhaitez-vous :");
-                System.out.println("1 - \tSélectionner un véhicule");
-                System.out.println("2 - \tRetourner au menu principal");
-                Scanner scannerChoixVoiture = new Scanner(System.in);
-                int choixMenuVehicules = scannerChoixVoiture.nextInt();
-                switch (choixMenuVehicules){
+        } else {
+            if (information == 1) {System.out.println("Menu Voiture");}
+            else if (information == 2) {System.out.println("Menu Avion");}
+            else if (information == 3) {System.out.println("Menu Bateau");}
+            else if (information == 4) {System.out.println("Menu Moto");}
+            else if (information == 5) {System.out.println("Menu Moto");}
+            else if (information == 6) {System.out.println("Liste des véhicules disponibles pour "+joueur.getPseudo()+" : ");}
+
+            for (Vehicules vehicules : joueur.getVehicules()) {
+                switch (information) {
                     case 1:
-                        menuVehiculesAvance();
+                        if (vehicules instanceof Voiture) {
+                            System.out.print(compt + " \t");
+                            vehicules.afficherInfosVehicule();
+                            vehiculesList.add(vehicules);
+                            compt++;
+                        }
                         break;
                     case 2:
-                        return;
+                        if (vehicules instanceof Avion) {
+                            System.out.print(compt + " \t");
+                            vehicules.afficherInfosVehicule();
+                            vehiculesList.add(vehicules);
+                            compt++;
+                        }
+                        break;
+                    case 3:
+                        if (vehicules instanceof Bateau) {
+                            System.out.print(compt + " \t");
+                            vehicules.afficherInfosVehicule();
+                            vehiculesList.add(vehicules);
+                            compt++;
+                        }
+                        break;
+                    case 4:
+                        if (vehicules instanceof Moto) {
+                            System.out.print(compt + " \t");
+                            vehicules.afficherInfosVehicule();
+                            vehiculesList.add(vehicules);
+                            compt++;
+                        }
+                        break;
+                    case 5:
+                        if (vehicules instanceof Camion) {
+                            System.out.print(compt + " \t ");
+                            vehicules.afficherInfosVehicule();
+                            vehiculesList.add(vehicules);
+                            compt++;
+                        }
+                        break;
+                    case 6:
+                        System.out.print(compt + "\t" + vehicules.getClass().getSimpleName() + ":\t");
+                        vehicules.afficherInfosVehicule();
+                        compt++;
+                        break;
+
                 }
+            }
+        }
+
+        if (information == 6){
+            System.out.println("\nPress any button to return to the main vehicle menu!");
+            Scanner scanner = new Scanner(System.in);
+            scanner.nextLine();
+            return;
+        } else {
+            System.out.println("Souhaitez-vous :");
+            System.out.println("1 - \tSélectionner un véhicule");
+            System.out.println("2 - \tRetourner au menu principal");
+            Scanner scannerChoixVoiture = new Scanner(System.in);
+            int choixMenuVehicules = scannerChoixVoiture.nextInt();
+            switch (choixMenuVehicules){
+                case 1:
+                    Scanner scanner = new Scanner(System.in);
+                    System.out.println("Select the car:");
+                    int selection = scanner.nextInt();
+                    menuVehiculesAvance(vehiculesList, selection);
+                    break;
+                case 2:
+                    return;
             }
         }
     }
 
-    public static void menuVehiculesAvance(){
+    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position) {
 
+        int positionVoiture = position - 1;
+        if (vehiculesList.get(positionVoiture) == null){
+            System.out.println("This car dont exist!");
+        } else{
+            System.out.println("this car exist");
+            System.out.println(vehiculesList.get(positionVoiture));
+        }
+    }
+
+    public static void menuVoiture(Voiture voiture){
+//        System.out.println("Votre Choix: " + );
     }
 
 
-
-    public static void creerVehicule(Personnage joueur){
+    public static void creerVehicule(Personnage joueur) {
         System.out.println("Bienvenue dans notre menu de création de véhicules !");
         System.out.println("\nIci, vous pouvez créer :");
         System.out.println("1 : \tUne Voiture");
@@ -78,46 +161,46 @@ public class menuincroyablewow {
         Scanner scannerCreaVehicules = new Scanner(System.in);
         System.out.print("\nQue choisissez-vous ?");
         int choixCreaVehicules = scannerCreaVehicules.nextInt();
-        switch(choixCreaVehicules){
+        switch (choixCreaVehicules) {
             case 1:
                 MarqueVehicules marqueVoiture = creerVoiture();
                 String couleurVoiture = choixCouleurVehicule();
                 ModeleVehicules modeleVoiture = choixModele();
                 joueur.getVehicules().add(new Voiture(marqueVoiture, modeleVoiture, couleurVoiture, joueur));
-                System.out.println(joueur.getPseudo() +" possède maintenant une " + marqueVoiture.toString() + " "
-                + modeleVoiture.toString() +" de couleur "+couleurVoiture+" !");
+                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueVoiture.toString() + " "
+                        + modeleVoiture.toString() + " de couleur " + couleurVoiture + " !");
                 break;
             case 2:
                 MarqueVehicules marqueAvion = creerAvion();
                 String couleurAvion = choixCouleurVehicule();
                 ModeleVehicules modeleAvion = choixModele();
                 joueur.getVehicules().add(new Avion(marqueAvion, modeleAvion, couleurAvion, joueur));
-                System.out.println(joueur.getPseudo() +" possède maintenant une " + marqueAvion.toString() + " "
-                        + modeleAvion.toString() +" de couleur "+couleurAvion+" !");
+                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueAvion.toString() + " "
+                        + modeleAvion.toString() + " de couleur " + couleurAvion + " !");
                 break;
             case 3:
                 MarqueVehicules marqueBateau = creerBateau();
                 String couleurBateau = choixCouleurVehicule();
                 ModeleVehicules modeleBateau = choixModele();
                 joueur.getVehicules().add(new Bateau(marqueBateau, modeleBateau, couleurBateau, joueur));
-                System.out.println(joueur.getPseudo() +" possède maintenant une " + marqueBateau.toString() + " "
-                        + modeleBateau.toString() +" de couleur "+couleurBateau+" !");
+                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueBateau.toString() + " "
+                        + modeleBateau.toString() + " de couleur " + couleurBateau + " !");
                 break;
             case 4:
                 MarqueVehicules marqueCamion = creerCamion();
                 String couleurCamion = choixCouleurVehicule();
                 ModeleVehicules modeleCamion = choixModele();
                 joueur.getVehicules().add(new Camion(marqueCamion, modeleCamion, couleurCamion, joueur));
-                System.out.println(joueur.getPseudo() +" possède maintenant une " + marqueCamion.toString() + " "
-                        + modeleCamion.toString() +" de couleur "+couleurCamion+" !");
+                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueCamion.toString() + " "
+                        + modeleCamion.toString() + " de couleur " + couleurCamion + " !");
                 break;
             case 5:
                 MarqueVehicules marqueMoto = creerMoto();
                 String couleurMoto = choixCouleurVehicule();
                 ModeleVehicules modeleMoto = choixModele();
                 joueur.getVehicules().add(new Moto(marqueMoto, modeleMoto, couleurMoto, joueur));
-                System.out.println(joueur.getPseudo() +" possède maintenant une " + marqueMoto.toString() + " "
-                        + modeleMoto.toString() +" de couleur "+couleurMoto+" !");
+                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueMoto.toString() + " "
+                        + modeleMoto.toString() + " de couleur " + couleurMoto + " !");
                 break;
             case 6:
 //                quitter jsp comment vous voulez faire ça;
@@ -127,7 +210,7 @@ public class menuincroyablewow {
         }
     }
 
-    public static MarqueVehicules creerVoiture(){
+    public static MarqueVehicules creerVoiture() {
         System.out.println("Vous avez donc décidé de créer une voiture, félicitations !");
         System.out.println("Vous pouvez créer ces voitures : ");
         System.out.println("1 : \tAUDI");
@@ -135,7 +218,7 @@ public class menuincroyablewow {
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
-        switch(choixCreaVoiture){
+        switch (choixCreaVoiture) {
             case 1:
                 return MarqueVehicules.AUDI;
             case 2:
@@ -148,7 +231,7 @@ public class menuincroyablewow {
         }
     }
 
-    public static MarqueVehicules creerAvion(){
+    public static MarqueVehicules creerAvion() {
         System.out.println("Vous avez donc décidé de créer un avion, félicitations !");
         System.out.println("Vous pouvez créer ces avions : ");
         System.out.println("1 : \tAIRBUS");
@@ -157,7 +240,7 @@ public class menuincroyablewow {
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
-        switch(choixCreaVoiture){
+        switch (choixCreaVoiture) {
             case 1:
                 return MarqueVehicules.AIRBUS;
             case 2:
@@ -170,7 +253,7 @@ public class menuincroyablewow {
         }
     }
 
-    public static MarqueVehicules creerBateau(){
+    public static MarqueVehicules creerBateau() {
         System.out.println("Vous avez donc décidé de créer un bateau, félicitations !");
         System.out.println("Vous pouvez créer ces bateaux : ");
         System.out.println("1 : \tACM");
@@ -179,7 +262,7 @@ public class menuincroyablewow {
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
-        switch(choixCreaVoiture){
+        switch (choixCreaVoiture) {
             case 1:
                 return MarqueVehicules.ACM;
             case 2:
@@ -192,7 +275,7 @@ public class menuincroyablewow {
         }
     }
 
-    public static MarqueVehicules creerCamion(){
+    public static MarqueVehicules creerCamion() {
         System.out.println("Vous avez donc décidé de créer un camion, félicitations !");
         System.out.println("Vous pouvez créer ces camions : ");
         System.out.println("1 : \tMAN");
@@ -201,7 +284,7 @@ public class menuincroyablewow {
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
-        switch(choixCreaVoiture){
+        switch (choixCreaVoiture) {
             case 1:
                 return MarqueVehicules.MAN;
             case 2:
@@ -214,7 +297,7 @@ public class menuincroyablewow {
         }
     }
 
-    public static MarqueVehicules creerMoto(){
+    public static MarqueVehicules creerMoto() {
         System.out.println("Vous avez donc décidé de créer une moto, félicitations !");
         System.out.println("Vous pouvez créer ces motos : ");
         System.out.println("1 : \tHARLEY");
@@ -223,7 +306,7 @@ public class menuincroyablewow {
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
-        switch(choixCreaVoiture){
+        switch (choixCreaVoiture) {
             case 1:
                 return MarqueVehicules.HARLEY;
             case 2:
@@ -236,15 +319,15 @@ public class menuincroyablewow {
         }
     }
 
-    public static String choixCouleurVehicule(){
+    public static String choixCouleurVehicule() {
         System.out.println("Veuillez choisir votre couleur :");
         Scanner scannerCouleur = new Scanner(System.in);
         String choixCouleur = scannerCouleur.nextLine();
-        System.out.println("Votre véhicule sera donc de couleur "+choixCouleur+"\n");
+        System.out.println("Votre véhicule sera donc de couleur " + choixCouleur + "\n");
         return choixCouleur;
     }
 
-    public static ModeleVehicules choixModele(){
+    public static ModeleVehicules choixModele() {
         System.out.println("Vous devez maintenant choisir votre modèle, voici les choix :\n");
         System.out.println("1 : \tMTLCA");
         System.out.println("2 : \tSLPKNT");
@@ -257,7 +340,7 @@ public class menuincroyablewow {
         System.out.print("Quel modèle voulez-vous ? ");
         Scanner scannerChoixModele = new Scanner(System.in);
         int choixModele = scannerChoixModele.nextInt();
-        switch(choixModele){
+        switch (choixModele) {
             case 1:
                 return ModeleVehicules.MTLCA;
             case 2:
