@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Scanner;
 
 
+
 public class Main {
 
     public static void menuPrincipal() {
@@ -23,12 +24,15 @@ public class Main {
                 " ╚═════╝   ╚═╝   ╚═╝  ╚═╝    ╚═╝      ╚═════╝  ╚═════╝ ");
         System.out.println("*****************************");
 
-        try {
-            while (true) {
+
+        while (true) {
+            try {
                 System.out.println("Qu'est-ce que vous voulez faire: \n" +
                         "1. New Game\n" +
                         "2. Quitter");
                 System.out.print("Votre choix: ");
+
+
                 int choisir = scanner.nextInt();
 
                 switch (choisir) {
@@ -36,25 +40,33 @@ public class Main {
                         newGame();
                         break;
                     case 2:
+                        System.out.println("-------------------------------------------");
                         return;
                     default:
+                        System.out.println("-------------------------------------------");
                         System.out.println("Option invalide. Essayez encore.");
+                        System.out.println("-------------------------------------------");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scanner.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            scanner.nextLine();
         }
     }
 
     private static void newGame() {
         Scanner scanner = new Scanner(System.in);
         Personnage personnage = null;
+        System.out.println("-------------------------------------------");
+        System.out.println("\t\t\t\tNew Game");
+        System.out.println("-------------------------------------------");
 
-        try {
-            while (true) {
-                System.out.println("Bienvenue dans le menu New Game.\n" +
-                        "Qu'est-ce que vous voulez faire: \n" +
+        while (true) {
+            try {
+
+                System.out.println("Qu'est-ce que vous voulez faire: \n" +
                         "1. Create Character\n" +
                         "2. Back");
                 System.out.print("Votre choix: ");
@@ -67,15 +79,21 @@ public class Main {
                         menuJoueur(personnage);
                         return;
                     case 2:
+                        System.out.println("-------------------------------------------");
                         return;
                     default:
+                        System.out.println("-------------------------------------------");
                         System.out.println("Option invalide. Essayez encore.");
+                        System.out.println("-------------------------------------------");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scanner.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            scanner.nextLine();
         }
+
     }
 
     public static void createEnvironment(Personnage personnage) {
@@ -87,7 +105,7 @@ public class Main {
 
     public static void menuJoueur(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
-        Coiffeur coiffeur = new Coiffeur("Maria", 60, 160, "Femme");
+        org.example.Coiffeur coiffeur = new org.example.Coiffeur("Maria", 60, 160, "Femme");
         Garagiste garagiste = new Garagiste("Toto", 0, 170, "Homme");
         Voiture voiture = null;
 
@@ -97,8 +115,9 @@ public class Main {
             }
         }
 
-        try{
-            while (true) {
+
+        while (true) {
+            try {
                 System.out.println("Bienvenue dans le Menu de Joueur.\n" +
                         "Qu'est-ce que vous voulez faire:\n" +
                         "1. Aller Menu Vehicules\n" +
@@ -109,6 +128,7 @@ public class Main {
                 int choisir = scanner.nextInt();
                 switch (choisir) {
                     case 1:
+//                        menuVehicules(personnage);
                         break;
                     case 2:
                         coiffeur.listerCompetence(personnage);
@@ -119,13 +139,18 @@ public class Main {
                     case 4:
                         return;
                     default:
+                        System.out.println("-------------------------------------------");
                         System.out.println("Option invalide. Essayez encore.");
+                        System.out.println("-------------------------------------------");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scanner.nextLine();
             }
-        } catch (InputMismatchException e){
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            scanner.nextLine();
         }
+
     }
 
     public static Personnage creerPersonnage() {
@@ -147,8 +172,9 @@ public class Main {
         Vetement shorts = new Vetement(null, null, null);
         Vetement chaussures = new Vetement(null, null, null);
         System.out.println("Vous devez maintenant vous habiller !");
-        try {
-            while (compteVetements < 3) {
+
+        while (compteVetements < 3) {
+            try {
                 System.out.println("Quel type de vetement voulez-vous mettre ?");
                 System.out.println("Voici les vêtements disponibles :");
                 System.out.println("1 : \tT-Shirt");
@@ -157,7 +183,7 @@ public class Main {
                 System.out.println("4 : \tShort");
                 System.out.println("5 : \tChaussures");
                 System.out.println("6 : \tOn s'arrête ici");
-                System.out.println("\nVotre choix : ");
+                System.out.print("Votre choix : ");
                 int choixFringues = scannerFringues.nextInt();
                 switch (choixFringues) {
                     case 1:
@@ -217,11 +243,14 @@ public class Main {
                     default:
                         System.out.println("Il faut choisir une bonne option SVP !");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerFringues.nextLine();
             }
-        } catch (InputMismatchException e){
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            scannerFringues.nextLine();
         }
+
     }
 
 
@@ -244,23 +273,30 @@ public class Main {
         System.out.println("5 : \tXXL");
         System.out.println("6 : \tXXXL");
         while (!choixValide) {
-            System.out.println("\nVotre choix : ");
-            int choixTaille = scannerTaille.nextInt();
-            switch (choixTaille) {
-                case 1:
-                    return TailleVetement.S;
-                case 2:
-                    return TailleVetement.M;
-                case 3:
-                    return TailleVetement.L;
-                case 4:
-                    return TailleVetement.XL;
-                case 5:
-                    return TailleVetement.XXL;
-                case 6:
-                    return TailleVetement.XXXL;
-                default:
-                    System.out.println("Veuillez choisir une taille correcte");
+            try {
+                System.out.print("\nVotre choix : ");
+                int choixTaille = scannerTaille.nextInt();
+                switch (choixTaille) {
+                    case 1:
+                        return TailleVetement.S;
+                    case 2:
+                        return TailleVetement.M;
+                    case 3:
+                        return TailleVetement.L;
+                    case 4:
+                        return TailleVetement.XL;
+                    case 5:
+                        return TailleVetement.XXL;
+                    case 6:
+                        return TailleVetement.XXXL;
+                    default:
+                        System.out.println("Veuillez choisir une taille correcte");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerTaille.nextLine();
             }
         }
         return TailleVetement.XXXL;
@@ -273,7 +309,10 @@ public class Main {
      */
     public static String prendrePseudo() {
         Scanner scannerNomJoueur = new Scanner(System.in);
-        System.out.println("Veuillez entrer votre pseudo !");
+        System.out.println("-------------------------------------------");
+        System.out.println("\t\t\tCreate Character");
+        System.out.println("-------------------------------------------");
+        System.out.print("Veuillez entrer votre pseudo: ");
         return scannerNomJoueur.nextLine();
     }
 
@@ -283,22 +322,37 @@ public class Main {
      * @return Retourne une coupe longue, courte ou chauve
      */
     public static int tailleCheveux() {
-        System.out.println("Voulez-vous des cheveux :");
-        System.out.println("1 : \tCourts");
-        System.out.println("2 : \tLongs");
+
         Scanner scannerCheveux = new Scanner(System.in);
-        int longueurCheveux = scannerCheveux.nextInt();
-        switch (longueurCheveux) {
-            case 1:
-                System.out.println("Vous avez choisi Cheveux Courts");
-                return 5;
-            case 2:
-                System.out.println("Vous avez choisi Cheveux Longs");
-                return 30;
-            default:
-                System.out.println("Eh ba tu seras chauve gg\n");
+
+        while (true) {
+            try {
+                System.out.println("Voulez-vous des cheveux :");
+                System.out.println("1 : \tCourts");
+                System.out.println("2 : \tLongs");
+                System.out.print("Votre choix: ");
+                int longueurCheveux = scannerCheveux.nextInt();
+                switch (longueurCheveux) {
+                    case 1:
+                        System.out.println("Vous avez choisi Cheveux Courts");
+                        System.out.println("-------------------------------------------");
+                        return 5;
+                    case 2:
+                        System.out.println("Vous avez choisi Cheveux Longs");
+                        System.out.println("-------------------------------------------");
+                        return 30;
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("Il faut choisir une bonne option SVP !");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerCheveux.nextLine();
+            }
         }
-        return 0;
     }
 
     /**
@@ -307,21 +361,36 @@ public class Main {
      * @return Retourne une taille de 1.55m, 1.80m ou moins
      */
     public static int tailleJoueur() {
-        System.out.println("Êtes-vous plutôt :");
-        System.out.println("1 : \tPetit");
-        System.out.println("2 : \tGrand");
-
         Scanner scannerTaille = new Scanner(System.in);
-        int tailleJoueur = scannerTaille.nextInt();
-        switch (tailleJoueur) {
-            case 1:
-                return 155;
-            case 2:
-                return 180;
-            default:
-                System.out.println("Tu veux donc pas choisir, tant mieux\n");
+
+        while (true) {
+            try {
+                System.out.println("Êtes-vous plutôt :");
+                System.out.println("1 : \tPetit");
+                System.out.println("2 : \tGrand");
+                System.out.print("Votre choix: ");
+                int tailleJoueur = scannerTaille.nextInt();
+                switch (tailleJoueur) {
+                    case 1:
+                        System.out.println("Vous avez choisi l'option Petit");
+                        System.out.println("-------------------------------------------");
+                        return 155;
+                    case 2:
+                        System.out.println("Vous avez choisi l'option Grand");
+                        System.out.println("-------------------------------------------");
+                        return 180;
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("Il faut choisir une bonne option SVP !");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerTaille.nextLine();
+            }
         }
-        return 69;
     }
 
     /**
@@ -330,20 +399,35 @@ public class Main {
      * @return Retourne le genre choisi
      */
     public static String genreJoueur() {
-        System.out.println("Voulez-vous être :");
-        System.out.println("1 : \tUn Homme");
-        System.out.println("2 : \tUne Femme");
         Scanner scannerGenre = new Scanner(System.in);
-        int genreJoueur = scannerGenre.nextInt();
-        switch (genreJoueur) {
-            case 1:
-                return "Homme";
-            case 2:
-                return "Femme";
-            default:
-                System.out.println("À bats la binarité woop woop\n");
+
+        while (true) {
+            try {
+                System.out.println("Voulez-vous être :");
+                System.out.println("1 : \tUn Homme");
+                System.out.println("2 : \tUne Femme");
+
+                int genreJoueur = scannerGenre.nextInt();
+                switch (genreJoueur) {
+                    case 1:
+                        System.out.println("Vous avez choisi Homme");
+                        System.out.println("-------------------------------------------");
+                        return "Homme";
+                    case 2:
+                        System.out.println("Vous avez choisi Femme");
+                        System.out.println("-------------------------------------------");
+                        return "Femme";
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("À bats la binarité woop woop");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+            }
         }
-        return "Non-Binaire";
     }
 
     public static void main(String[] args) {
