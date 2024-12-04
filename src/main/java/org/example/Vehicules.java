@@ -51,6 +51,7 @@ public abstract class Vehicules {
             if(choix.equals("O") || choix.equals("OUI")){
                 this.conducteur.clear();
                 this.conducteur.add(joueur);
+                joueur.setEnConduite(true);
                 System.out.println("Fuyez avant de vous faire attraper");
             }
             // Martine est effectivement une bonne personne
@@ -62,6 +63,7 @@ public abstract class Vehicules {
         else {
             this.conducteur.add(joueur);
             System.out.println(joueur.getPseudo() + " fait vroum vroum sur son véhicule heheCat");
+            joueur.setEnConduite(true);
         }
     }
 
@@ -79,6 +81,15 @@ public abstract class Vehicules {
         }
     }
 
+    public void afficherVehicule(){
+        System.out.println("Ce super " +this.getMarque()+ " - "+this.getModele()+" - "+this.getCouleur()+" appartient" +
+                " à " +this.proprietaire.getPseudo());
+    }
+
+    public void afficherInfosVehicule(){
+        System.out.println(this.getMarque() + " - "+this.getModele()+" - "+this.getCouleur());
+    }
+
     /**
      * Méthode pour sortir de sa voiture. Voilà. C'est tout.
      * @param joueur
@@ -90,6 +101,7 @@ public abstract class Vehicules {
         else  {
             this.conducteur.remove(joueur);
             System.out.println("Vous êtes maintenant à pied, sac de bidoche !");
+            joueur.setEnConduite(false);
         }
     }
 
