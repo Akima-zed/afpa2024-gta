@@ -109,7 +109,7 @@ public class Coiffeur extends Personnage implements Metiers {
      * La coupe de cheveux est appliquée au personnage.
      * @param personnage Le personnage dont la coupe de cheveux sera modifiée.
      */
-    private void choisirTypeDeCoupe(Personnage personnage) {
+    public void choisirTypeDeCoupe(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
 
         int choisir;
@@ -159,7 +159,7 @@ public class Coiffeur extends Personnage implements Metiers {
      * @param choisir Le numéro de l'option choisie par le joueur.
      * @return Le type de coupe correspondant ou null si l'option est invalide.
      */
-    private Type_Coupe getTypeCoupe(int choisir) {
+    public Type_Coupe getTypeCoupe(int choisir) {
         switch (choisir) {
             case 1:
                 return Type_Coupe.ZIDANE;
@@ -182,7 +182,7 @@ public class Coiffeur extends Personnage implements Metiers {
      * @param coupeType Le type de coupe choisi.
      * @return Le coût associé à ce type de coupe.
      */
-    private int getCostForCoupe(Type_Coupe coupeType) {
+    public int getCostForCoupe(Type_Coupe coupeType) {
         switch (coupeType) {
             case ZIDANE:
                 return 5;
@@ -205,7 +205,7 @@ public class Coiffeur extends Personnage implements Metiers {
      * Le joueur choisit la longueur des extensions.
      * @param personnage Le personnage auquel les extensions seront ajoutées.
      */
-    private void poserExtensions(Personnage personnage) {
+    public void poserExtensions(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
         int longueur;
         Type_Coupe coupeType = null;
@@ -260,7 +260,7 @@ public class Coiffeur extends Personnage implements Metiers {
      * @param personnage Le personnage qui paie pour la coupe ou l'extension.
      * @param coupeType Le type de coupe effectué.
      */
-    private void facturer(Personnage personnage, Type_Coupe coupeType) {
+    public void facturer(Personnage personnage, Type_Coupe coupeType) {
         int cost = getCostForCoupe(coupeType);
         if (payer(personnage, this, cost)) {
             System.out.println(this.getPseudo() + " made this client " + personnage.getPseudo() + " pay " + cost);
