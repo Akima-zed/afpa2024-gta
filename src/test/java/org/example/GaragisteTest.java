@@ -127,7 +127,7 @@ class GaragisteTest {
     @Test
     void testAcheterVehicule() {
         // cas valide
-        garagiste.acheterVehicule(joueur, marque, modele, prix); // achat effectuer
+        garagiste.acheterVehicule(joueur); // achat effectuer
         assertEquals(1, joueur.getVehicules().size(), "Le joueur doit avoir un véhicule.");
         assertEquals(100, joueur.getArgent(), "Le joueur doit avoir 100 € après l'achat.");
         // cas pas assez d'argent*
