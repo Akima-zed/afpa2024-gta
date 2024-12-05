@@ -1,9 +1,7 @@
 package org.example;
 
 
-import java.util.ArrayList;
 import java.util.InputMismatchException;
-import java.util.List;
 import java.util.Scanner;
 
 
@@ -153,6 +151,10 @@ public class Main {
 
     }
 
+    /**
+     * Une méthode qui en regroupe plusieurs pour créer le personnage
+     * @return Renvoie le personnage créé
+     */
     public static Personnage creerPersonnage() {
         String pseudoJoueur = prendrePseudo();
         int longueurCheveuxJoueur = tailleCheveux();
@@ -163,18 +165,94 @@ public class Main {
 
     public static void habillerPersonnage(Personnage joueur) {
         // On initialise un compteur de vêtements créés
+        // On initialise des vêtements "null" pour pouvoir les vérifier plus bas
+        System.out.println("Vous devez maintenant vous habiller !");
+        System.out.println("Nous allons d'abord déterminer votre taille de vêtements !");
+        TailleVetement tailleVetement = choixTailleVetement();
+        try {
+            System.out.println("\nVoulez-vous :");
+            System.out.println("1. Créer vos vêtements");
+            System.out.println("2. Choisir un outfit défini");
+            Scanner scannerVetements = new Scanner(System.in);
+            System.out.print("Votre choix : ");
+            int choixHabillage = scannerVetements.nextInt();
+            switch (choixHabillage) {
+                case 1:
+                    choixHabits(tailleVetement, joueur);
+                    break;
+                case 2:
+                    outfitsSlayyy(tailleVetement, joueur);
+                    break;
+                default:
+                    System.out.println("Veuillez choisir un bon numéro SVP !");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("-------------------------------------------");
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            System.out.println("-------------------------------------------");
+        }
+    }
+
+    public static void outfitsSlayyy(TailleVetement tailleVetement, Personnage joueur){
+        System.out.println("Vous avez choisi des outfits définis, slayyyy queen");
+
+        try {
+            System.out.println("Vous avez le choix entre :");
+            System.out.println("1. Outfit classique");
+            System.out.println("2. Outfit décontracté");
+            System.out.println("3. Outfit Festif");
+            System.out.print("Votre choix : ");
+            Scanner scannerOutfit = new Scanner(System.in);
+            int choixOutfit = scannerOutfit.nextInt();
+            switch (choixOutfit) {
+                case 1:
+                    Vetement tshirtSobre = new Vetement(TypeVetement.T_SHIRT, "noir", tailleVetement);
+                    Vetement jeanSobre = new Vetement(TypeVetement.JEAN, "noir", tailleVetement);
+                    Vetement chaussuresSobre = new Vetement(TypeVetement.CHAUSSURE, "noir", tailleVetement);
+                    joueur.vetements.add(tshirtSobre);
+                    joueur.vetements.add(jeanSobre);
+                    joueur.vetements.add(chaussuresSobre);
+                    System.out.println("Vous portez maintenant un outfit classique, go au bureau Michel");
+                    break;
+                case 2:
+                    Vetement tshirtDecontracte = new Vetement(TypeVetement.T_SHIRT, "bleu", tailleVetement);
+                    Vetement shortDecontracte = new Vetement(TypeVetement.SHORT, "bleu", tailleVetement);
+                    Vetement tongs = new Vetement(TypeVetement.CHAUSSURE, "bleu", tailleVetement);
+                    joueur.vetements.add(tshirtDecontracte);
+                    joueur.vetements.add(shortDecontracte);
+                    joueur.vetements.add(tongs);
+                    System.out.println("On préfère le surf au bureau ? Felt my man, felt.");
+                    break;
+                case 3:
+                    Vetement pullNoel = new Vetement(TypeVetement.PULL, "rouge", tailleVetement);
+                    Vetement jeanNoel = new Vetement(TypeVetement.JEAN, "rouge", tailleVetement);
+                    Vetement chaussuresNoel = new Vetement(TypeVetement.CHAUSSURE, "rouge", tailleVetement);
+                    joueur.vetements.add(pullNoel);
+                    joueur.vetements.add(jeanNoel);
+                    joueur.vetements.add(chaussuresNoel);
+                    System.out.println("Now, I have a machine gun, ho ho ho");
+                    break;
+                default:
+                    System.out.println("Vous devez choisir un outfit. Svp. C'est mon travail.....");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("-------------------------------------------");
+            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+            System.out.println("-------------------------------------------");
+        }
+    }
+
+    public static void choixHabits(TailleVetement tailleVetement, Personnage joueur){
         int compteVetements = 0;
         Scanner scannerFringues = new Scanner(System.in);
-        // ON initialise des vêtements "null" pour pouvoir les vérifier plus bas
         Vetement tshirt = new Vetement(null, null, null);
         Vetement pull = new Vetement(null, null, null);
         Vetement jean = new Vetement(null, null, null);
         Vetement shorts = new Vetement(null, null, null);
         Vetement chaussures = new Vetement(null, null, null);
-        System.out.println("Vous devez maintenant vous habiller !");
-
         while (compteVetements < 3) {
             try {
+                System.out.println("Vous pouvez porter 3 vêtements maximum, vous en avez déjà "+compteVetements);
                 System.out.println("Quel type de vetement voulez-vous mettre ?");
                 System.out.println("Voici les vêtements disponibles :");
                 System.out.println("1. T-Shirt");
@@ -182,7 +260,7 @@ public class Main {
                 System.out.println("3. Jean");
                 System.out.println("4. Short");
                 System.out.println("5. Chaussures");
-                System.out.println("6. On s'arrête ici");
+                System.out.println("6. Quitter");
                 System.out.print("Votre choix : ");
                 int choixFringues = scannerFringues.nextInt();
                 switch (choixFringues) {
@@ -191,7 +269,7 @@ public class Main {
                             System.out.println("Vous portez déjà un t-shirt");
                             break;
                         } else {
-                            tshirt = creationVetement(TypeVetement.T_SHIRT);
+                            tshirt = creationVetement(TypeVetement.T_SHIRT, tailleVetement);
                             joueur.vetements.add(tshirt);
                             compteVetements++;
                             break;
@@ -201,7 +279,7 @@ public class Main {
                             System.out.println("Vous portez déjà un pull");
                             break;
                         } else {
-                            pull = creationVetement(TypeVetement.PULL);
+                            pull = creationVetement(TypeVetement.PULL, tailleVetement);
                             joueur.vetements.add(pull);
                             compteVetements++;
                             break;
@@ -211,7 +289,7 @@ public class Main {
                             System.out.println("Vous portez déjà un pantalon");
                             break;
                         } else {
-                            jean = creationVetement(TypeVetement.JEAN);
+                            jean = creationVetement(TypeVetement.JEAN, tailleVetement);
                             joueur.vetements.add(jean);
                             compteVetements++;
                             break;
@@ -221,7 +299,7 @@ public class Main {
                             System.out.println("Vous portez déjà un pantalon");
                             break;
                         } else {
-                            shorts = creationVetement(TypeVetement.SHORT);
+                            shorts = creationVetement(TypeVetement.SHORT, tailleVetement);
                             joueur.vetements.add(shorts);
                             compteVetements++;
                             break;
@@ -231,7 +309,7 @@ public class Main {
                             System.out.println("Vous portez déjà des chaussures");
                             break;
                         } else {
-                            chaussures = creationVetement(TypeVetement.CHAUSSURE);
+                            chaussures = creationVetement(TypeVetement.CHAUSSURE, tailleVetement);
                             joueur.vetements.add(chaussures);
                             compteVetements++;
                             break;
@@ -250,15 +328,13 @@ public class Main {
                 scannerFringues.nextLine();
             }
         }
-
     }
 
 
-    public static Vetement creationVetement(TypeVetement type) {
+    public static Vetement creationVetement(TypeVetement type, TailleVetement tailleVetement) {
         Scanner scannerCouleur = new Scanner(System.in);
         System.out.println("Quelle couleur doit avoir ce vêtement ?");
         String choixCouleur = scannerCouleur.nextLine();
-        TailleVetement tailleVetement = choixTailleVetement();
         return new Vetement(type, choixCouleur, tailleVetement);
     }
 
@@ -299,7 +375,7 @@ public class Main {
                 scannerTaille.nextLine();
             }
         }
-        return TailleVetement.XXXL;
+        return TailleVetement.L;
     }
 
     /**
