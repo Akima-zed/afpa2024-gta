@@ -6,18 +6,22 @@ import java.util.Scanner;
 
 public class menuincroyablewow {
 
+    /**
+     * Méthode qui affiche notre menu de sélection de quoi faire avec les véhicules
+     * @param joueur Joueur qui sera passé dans les autres méthodes plus bas
+     */
     public static void menuVehicules(Personnage joueur) {
         while (true) {
             System.out.println("Bienvenue dans notre menu des véhicules !");
             System.out.println("Que voulez-vous faire aujourd'hui ?");
-            System.out.println("1 : \tChoisir Une Voiture");
-            System.out.println("2 : \tChoisir Une Avion");
-            System.out.println("3 : \tChoisir Une Bateau");
-            System.out.println("4 : \tChoisir Une Moto");
-            System.out.println("5 : \tChoisir Une Camion");
-            System.out.println("6 : \tListe des véhicules disponibles");
-            System.out.println("7 : \tCréer un nouveau véhicule");
-            System.out.print("8 : \tQuitter");
+            System.out.println("1. Choisir Une Voiture");
+            System.out.println("2. Choisir Une Avion");
+            System.out.println("3. Choisir Une Bateau");
+            System.out.println("4. Choisir Une Moto");
+            System.out.println("5. Choisir Une Camion");
+            System.out.println("6. Liste des véhicules disponibles");
+            System.out.println("7. Créer un nouveau véhicule");
+            System.out.print("8. Quitter");
             Scanner scannerVehicules = new Scanner(System.in);
 
             int choixScanner = scannerVehicules.nextInt();
@@ -43,6 +47,11 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Méthode pour afficher les véhicules disponibles par type et ensuite pouvoir les choisir
+     * @param joueur Le joueur qui possède ces véhicules
+     * @param information Aucune idée
+     */
     public static void afficherVehicules(Personnage joueur, int information) {
         int compt = 1;
         List<Vehicules> vehiculesList = new ArrayList<>();
@@ -125,7 +134,7 @@ public class menuincroyablewow {
                     Scanner scanner = new Scanner(System.in);
                     System.out.println("Select the car:");
                     int selection = scanner.nextInt();
-                    menuVehiculesAvance(vehiculesList, selection);
+                    menuVehiculesAvance(vehiculesList, selection, joueur);
                     break;
                 case 2:
                     return;
@@ -133,31 +142,69 @@ public class menuincroyablewow {
         }
     }
 
-    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position) {
+    /**
+     * Nous permet de pouvoir choisir un véhicule
+     * @param vehiculesList La liste des véhicules disponibles à choisir
+     * @param position Aucune idée
+     * @param joueur Le joueur qui possède ces véhicules qu'on va passer aux autres méthodes
+     */
+    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position, Personnage joueur) {
 
         int positionVoiture = position - 1;
         if (vehiculesList.get(positionVoiture) == null){
             System.out.println("This car dont exist!");
         } else{
-            System.out.println("this car exist");
-            System.out.println(vehiculesList.get(positionVoiture));
+            menuVehicules(vehiculesList.get(positionVoiture), joueur);
         }
     }
 
-    public static void menuVoiture(Voiture voiture){
-//        System.out.println("Votre Choix: " + );
+    /**
+     * Affiche les méthodes disponibles pour un véhicule
+     * @param vehicule Le véhicule qu'on va utiliser
+     * @param joueur Le joueur qui va le faire
+     */
+    public static void menuVehicules(Vehicules vehicule, Personnage joueur){
+        System.out.println("Que voulez-vous faire avec votre "+vehicule.getMarque()+" - "+vehicule.getModele()+" ?");
+        while (true) {
+            vehicule.afficherMethodes();
+            System.out.print("Que voulez-vous faire ? ");
+            Scanner scannerVehicule = new Scanner(System.in);
+            int choixMenuVehicules = scannerVehicule.nextInt();
+            switch (choixMenuVehicules){
+                case 1:
+                    vehicule.afficherVehicule();
+                    break;
+                case 2:
+                    vehicule.conduire(joueur);
+                    break;
+                case 3:
+                    vehicule.sortirVehicule(joueur);
+                    break;
+                case 4:
+                    vehicule.tomberEau();
+                    break;
+                case 5:
+                    return;
+                default:
+                    System.out.println("Choisissez un bon numéro par pitié");
+            }
+        }
     }
 
 
+    /**
+     * Permet juste de créer un véhicule et l'ajouter à l'inventaire du joueur
+     * @param joueur Le joueur qui va recevoir le véhicule
+     */
     public static void creerVehicule(Personnage joueur) {
         System.out.println("Bienvenue dans notre menu de création de véhicules !");
         System.out.println("\nIci, vous pouvez créer :");
-        System.out.println("1 : \tUne Voiture");
-        System.out.println("2 : \tUn Avion");
-        System.out.println("3 : \tUn Bateau");
-        System.out.println("4 : \tUn Camion");
-        System.out.println("5 : \tUne Moto");
-        System.out.println("6 : \tQuitter");
+        System.out.println("1. Une Voiture");
+        System.out.println("2. Un Avion");
+        System.out.println("3. Un Bateau");
+        System.out.println("4. Un Camion");
+        System.out.println("5. Une Moto");
+        System.out.println("6. Quitter");
         Scanner scannerCreaVehicules = new Scanner(System.in);
         System.out.print("\nQue choisissez-vous ?");
         int choixCreaVehicules = scannerCreaVehicules.nextInt();
@@ -171,6 +218,7 @@ public class menuincroyablewow {
                         + modeleVoiture.toString() + " de couleur " + couleurVoiture + " !");
                 break;
             case 2:
+                // Taper ça 5 fois et juste modifier un mot ça m'a rendu fou sachez-le
                 MarqueVehicules marqueAvion = creerAvion();
                 String couleurAvion = choixCouleurVehicule();
                 ModeleVehicules modeleAvion = choixModele();
@@ -203,18 +251,23 @@ public class menuincroyablewow {
                         + modeleMoto.toString() + " de couleur " + couleurMoto + " !");
                 break;
             case 6:
-//                quitter jsp comment vous voulez faire ça;
-                break;
+                return;
             default:
                 System.out.println("Non mais faut arrêter de tout stress test par pitié...");
         }
     }
 
+    /**
+     * Créé la voiture avec les infos voulues
+     * @return renvoie la marque, TITANIC si l'input est mauvais
+     */
     public static MarqueVehicules creerVoiture() {
+        // On aurait pu faire une seule fonction, mais je (Morgan) voulait qu'il y ait des marques
+        // Différentes selon l'engin. Bonus point si vous trouvez l'easter egg dans regarder le code
         System.out.println("Vous avez donc décidé de créer une voiture, félicitations !");
         System.out.println("Vous pouvez créer ces voitures : ");
-        System.out.println("1 : \tAUDI");
-        System.out.println("2 : \tFERRARI");
+        System.out.println("1. AUDI");
+        System.out.println("2. FERRARI");
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
@@ -231,12 +284,16 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Créé l'avion avec les infos voulues
+     * @return renvoie la marque, TITANIC si l'input est mauvais
+     */
     public static MarqueVehicules creerAvion() {
         System.out.println("Vous avez donc décidé de créer un avion, félicitations !");
         System.out.println("Vous pouvez créer ces avions : ");
-        System.out.println("1 : \tAIRBUS");
-        System.out.println("2 : \tGUIMBAL");
-        System.out.println("3 : \tSOCATA");
+        System.out.println("1. AIRBUS");
+        System.out.println("2. GUIMBAL");
+        System.out.println("3. SOCATA");
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
@@ -253,12 +310,16 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Créé le bateau avec les infos voulues
+     * @return renvoie la marque, TITANIC si l'input est mauvais
+     */
     public static MarqueVehicules creerBateau() {
         System.out.println("Vous avez donc décidé de créer un bateau, félicitations !");
         System.out.println("Vous pouvez créer ces bateaux : ");
-        System.out.println("1 : \tACM");
-        System.out.println("2 : \tOCEA");
-        System.out.println("3 : \tPRESTIGE");
+        System.out.println("1. ACM");
+        System.out.println("2. OCEA");
+        System.out.println("3. PRESTIGE");
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
@@ -275,12 +336,16 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Créé le camion avec les infos voulues
+     * @return renvoie la marque, TITANIC si l'input est mauvais
+     */
     public static MarqueVehicules creerCamion() {
         System.out.println("Vous avez donc décidé de créer un camion, félicitations !");
         System.out.println("Vous pouvez créer ces camions : ");
-        System.out.println("1 : \tMAN");
-        System.out.println("2 : \tIVECO");
-        System.out.println("3 : \tSCANIA");
+        System.out.println("1. MAN");
+        System.out.println("2. IVECO");
+        System.out.println("3. SCANIA");
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
@@ -297,12 +362,16 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Créé la moto avec les infos voulues
+     * @return renvoie la marque, TITANIC si l'input est mauvais
+     */
     public static MarqueVehicules creerMoto() {
         System.out.println("Vous avez donc décidé de créer une moto, félicitations !");
         System.out.println("Vous pouvez créer ces motos : ");
-        System.out.println("1 : \tHARLEY");
-        System.out.println("2 : \tYAMAHA");
-        System.out.println("3 : \tDUCATI");
+        System.out.println("1. HARLEY");
+        System.out.println("2. YAMAHA");
+        System.out.println("3. DUCATI");
         Scanner scannerCreaVoiture = new Scanner(System.in);
         System.out.print("Que choisissez-vous ?");
         int choixCreaVoiture = scannerCreaVoiture.nextInt();
@@ -319,6 +388,10 @@ public class menuincroyablewow {
         }
     }
 
+    /**
+     * Permet de choisir la couleur de sa voiture
+     * @return Renvoie un string qui correspong à la couleur
+     */
     public static String choixCouleurVehicule() {
         System.out.println("Veuillez choisir votre couleur :");
         Scanner scannerCouleur = new Scanner(System.in);
@@ -327,16 +400,20 @@ public class menuincroyablewow {
         return choixCouleur;
     }
 
+    /**
+     * Permet de choisir un modèle pour notre véhicule. Comme il n'y a pas de modèle spécifique par véhicule osef
+     * @return renvoie le Modèle choisi
+     */
     public static ModeleVehicules choixModele() {
         System.out.println("Vous devez maintenant choisir votre modèle, voici les choix :\n");
-        System.out.println("1 : \tMTLCA");
-        System.out.println("2 : \tSLPKNT");
-        System.out.println("3 : \tIC9KLS");
-        System.out.println("4 : \tIRNMADN");
-        System.out.println("5 : \tOPTH");
-        System.out.println("6 : \tLECTRCCLLBY");
-        System.out.println("7 : \tBBMTL");
-        System.out.println("8 : \tDRMTHTR");
+        System.out.println("1. MTLCA");
+        System.out.println("2. SLPKNT");
+        System.out.println("3. IC9KLS");
+        System.out.println("4. IRNMADN");
+        System.out.println("5. OPTH");
+        System.out.println("6. LECTRCCLLBY");
+        System.out.println("7. BBMTL");
+        System.out.println("8. DRMTHTR");
         System.out.print("Quel modèle voulez-vous ? ");
         Scanner scannerChoixModele = new Scanner(System.in);
         int choixModele = scannerChoixModele.nextInt();
@@ -364,5 +441,4 @@ public class menuincroyablewow {
                 return ModeleVehicules.TITANIC;
         }
     }
-
 }
