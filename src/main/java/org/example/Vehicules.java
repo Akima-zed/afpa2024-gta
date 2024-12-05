@@ -45,7 +45,7 @@ public abstract class Vehicules {
         System.out.println("1. Afficher les informations du véhicule");
         System.out.println("2. Conduire");
         System.out.println("3. Sortir du véhicule");
-        System.out.println("5. Quitter");
+        System.out.println("4. Back");
     }
 
     /**
@@ -70,16 +70,20 @@ public abstract class Vehicules {
                 this.conducteur.add(joueur);
                 joueur.setEnConduite(true);
                 System.out.println("Fuyez avant de vous faire attraper");
+                System.out.println("-------------------------------------------");
+
             }
             // Martine est effectivement une bonne personne
             else{
                 System.out.println("T'es une bonne personne Martine !");
+                System.out.println("-------------------------------------------");
             }
         }
         // Si la voiture est OK et que personne la conduit, insert funny GIF here
         else {
             this.conducteur.add(joueur);
             System.out.println(joueur.getPseudo() + " fait vroum vroum sur son véhicule heheCat");
+            System.out.println("-------------------------------------------");
             joueur.setEnConduite(true);
         }
     }
@@ -95,6 +99,8 @@ public abstract class Vehicules {
         if(this.getPointsDegats()<=0 || this.moteur.getPointDegats() <=0){
             this.conducteur.clear();
             System.out.println("Le véhicule n'est plus utilisable");
+            System.out.println("-------------------------------------------");
+
         }
     }
 
@@ -104,6 +110,7 @@ public abstract class Vehicules {
     public void afficherVehicule(){
         System.out.println("Ce super " +this.getMarque()+ " - "+this.getModele()+" - "+this.getCouleur()+" appartient" +
                 " à " +this.proprietaire.getPseudo());
+        System.out.println("-------------------------------------------");
     }
 
     /**
@@ -120,10 +127,12 @@ public abstract class Vehicules {
     public void sortirVehicule(Personnage joueur){
         if(!this.conducteur.contains(joueur)){
             System.out.println("Vous ne conduisez pas la voiture wtf");
+            System.out.println("-------------------------------------------");
         }
         else  {
             this.conducteur.remove(joueur);
             System.out.println("Vous êtes maintenant à pied, sac de bidoche !");
+            System.out.println("-------------------------------------------");
             joueur.setEnConduite(false);
         }
     }

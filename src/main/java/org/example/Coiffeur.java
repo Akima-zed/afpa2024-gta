@@ -40,7 +40,7 @@ public class Coiffeur extends Personnage implements Metiers {
         System.out.println("Qu'est-ce que vous voulez faire:\n" +
                 "1. Une Coupe\n" +
                 "2. Une Extension\n" +
-                "3. Quitter");
+                "3. Back");
         System.out.print("Votre choix: ");
     }
 
