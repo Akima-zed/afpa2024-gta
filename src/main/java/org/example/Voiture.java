@@ -13,6 +13,9 @@ public class Voiture extends Vehicules{
         super(marque, modele, couleur, proprietaire);
     }
 
+    /**
+     * Méthode polymorphée depuis Vehicules qui affiche aussi la fonction de tomber dans l'eau
+     */
     public void afficherMethodes(){
         System.out.println("1. Afficher les informations du véhicule");
         System.out.println("2. Conduire");
