@@ -9,26 +9,35 @@ import java.util.Scanner;
  */
 public class Coiffeur extends Personnage implements Metiers {
 
+    private Scanner scanner;
 
     /**
      * Constructeur de class coiffeur
+     *
      * @param pseudo
      * @param longueurCheveux
      * @param taille
      * @param sexe
      */
-    public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe) {
+    public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe, Scanner scanner) {
         super(pseudo, longueurCheveux, taille, sexe);
+        this.scanner = scanner != null ? scanner : new Scanner(System.in);
+    }
+
+    public Coiffeur(String pseudo, int longueurCheveux, int taille, String sexe) {
+        this(pseudo, longueurCheveux, taille, sexe, new Scanner(System.in));
     }
 
     /**
      * Affiche le menu principal du salon de coiffure.
      */
-    private void afficherMenuPrincipal() {
+    private void afficherMenuPrincipal(Personnage personnage) {
         System.out.println("*****************************");
         System.out.println("* Bienvenue dans notre Salon *");
         System.out.println("*****************************");
-        System.out.println("Qu'est-ce que vous voulez faire: \n" +
+        System.out.println("Pseudo: " + personnage.getPseudo() + " | Longueur Cheveux:" + personnage.getLongueurCheveux() + " | Argent: " + personnage.getArgent());
+
+        System.out.println("Qu'est-ce que vous voulez faire:\n" +
                 "1. Une Coupe\n" +
                 "2. Une Extension\n" +
                 "3. Quitter");
@@ -52,18 +61,18 @@ public class Coiffeur extends Personnage implements Metiers {
     /**
      * Méthode principale permettant au joueur d'interagir avec le coiffeur.
      * Elle permet de choisir entre une coupe, des extensions, ou de quitter.
+     *
      * @param personnage Le personnage qui interagit avec le coiffeur.
      */
     @Override
     public void listerCompetence(Personnage personnage) {
         int choisir;
-        Scanner s = new Scanner(System.in);
 
         while (true) {
             try {
-                afficherMenuPrincipal();
+                afficherMenuPrincipal(personnage);
+                choisir = scanner.nextInt();
 
-                choisir = s.nextInt();
 
                 if (choisir < 1 || choisir > 3) {
                     System.out.println("Veuillez entrer un numéro entre 1 et 3!");
@@ -73,6 +82,7 @@ public class Coiffeur extends Personnage implements Metiers {
                 switch (choisir) {
                     case 1:
                     case 2:
+
                         System.out.println("Vous avez choisi -> " + ((choisir == 1) ? "Une Coupe" : "Une Extension"));
                         effectuerLeTravail(choisir, personnage, null);
                         break;
@@ -83,16 +93,17 @@ public class Coiffeur extends Personnage implements Metiers {
 
             } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-                s.nextLine();   // Consomme l'entree incorrecte.
+                scanner.nextLine();   // Consomme l'entree incorrecte.
             }
         }
     }
 
     /**
      * Effectue l'action correspondant à l'option choisie par le joueur (coupe ou extension).
+     *
      * @param idCompetence L'identifiant de la compétence (1 pour coupe, 2 pour extension).
-     * @param personnage Le personnage auquel la compétence est appliquée.
-     * @param voiture Non utilisé dans cette classe.
+     * @param personnage   Le personnage auquel la compétence est appliquée.
+     * @param voiture      Non utilisé dans cette classe.
      */
     @Override
     public void effectuerLeTravail(int idCompetence, Personnage personnage, Voiture voiture) {
@@ -107,10 +118,10 @@ public class Coiffeur extends Personnage implements Metiers {
     /**
      * Permet au joueur de choisir le type de coupe de cheveux.
      * La coupe de cheveux est appliquée au personnage.
+     *
      * @param personnage Le personnage dont la coupe de cheveux sera modifiée.
      */
     public void choisirTypeDeCoupe(Personnage personnage) {
-        Scanner scanner = new Scanner(System.in);
 
         int choisir;
         while (true) {
@@ -134,14 +145,14 @@ public class Coiffeur extends Personnage implements Metiers {
                 scanner.nextLine();     // Consomme l'entrée incorrecte.
 
             }
-
         }
     }
 
 
     /**
      * Applique la coupe de cheveux choisie au personnage.
-     * @param typeCoupe Le type de coupe choisi.
+     *
+     * @param typeCoupe  Le type de coupe choisi.
      * @param personnage Le personnage dont la coupe de cheveux sera modifiée.
      */
     public void faireUneCoupe(Type_Coupe typeCoupe, Personnage personnage) {
@@ -156,6 +167,7 @@ public class Coiffeur extends Personnage implements Metiers {
 
     /**
      * Retourne l'énumération Type_Coupe correspondant à l'option choisie par le joueur.
+     *
      * @param choisir Le numéro de l'option choisie par le joueur.
      * @return Le type de coupe correspondant ou null si l'option est invalide.
      */
@@ -179,6 +191,7 @@ public class Coiffeur extends Personnage implements Metiers {
 
     /**
      * Retourne le coût d'une coupe de cheveux en fonction du type choisi.
+     *
      * @param coupeType Le type de coupe choisi.
      * @return Le coût associé à ce type de coupe.
      */
@@ -203,10 +216,10 @@ public class Coiffeur extends Personnage implements Metiers {
     /**
      * Permet d'ajouter des extensions de cheveux au personnage.
      * Le joueur choisit la longueur des extensions.
+     *
      * @param personnage Le personnage auquel les extensions seront ajoutées.
      */
     public void poserExtensions(Personnage personnage) {
-        Scanner scanner = new Scanner(System.in);
         int longueur;
         Type_Coupe coupeType = null;
         while (true) {
@@ -225,11 +238,11 @@ public class Coiffeur extends Personnage implements Metiers {
                     longueur = scanner.nextInt();
 
 
-                    if (longueur >= 30){
+                    if (longueur >= 30) {
                         coupeType = Type_Coupe.MI_LONGS;
-                    } else if (longueur >= 20){
+                    } else if (longueur >= 20) {
                         coupeType = Type_Coupe.COURT;
-                    } else if (longueur >= 1){
+                    } else if (longueur >= 1) {
                         coupeType = Type_Coupe.MILITAIRE;
                     }
 
@@ -257,8 +270,9 @@ public class Coiffeur extends Personnage implements Metiers {
 
     /**
      * Effectue la facturation d'une coupe ou extension.
+     *
      * @param personnage Le personnage qui paie pour la coupe ou l'extension.
-     * @param coupeType Le type de coupe effectué.
+     * @param coupeType  Le type de coupe effectué.
      */
     public void facturer(Personnage personnage, Type_Coupe coupeType) {
         int cost = getCostForCoupe(coupeType);
