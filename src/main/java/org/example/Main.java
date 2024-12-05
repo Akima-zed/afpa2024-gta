@@ -163,11 +163,14 @@ public class Main {
         return new Personnage(pseudoJoueur, longueurCheveuxJoueur, tailleJoueur, genreJoueur);
     }
 
+    /**
+     * FOnction pour déterminer quels vêtements notre personnage va porter
+     * @param joueur Le personnage sur lequel on va mettre nos vêtements
+     */
     public static void habillerPersonnage(Personnage joueur) {
-        // On initialise un compteur de vêtements créés
-        // On initialise des vêtements "null" pour pouvoir les vérifier plus bas
         System.out.println("Vous devez maintenant vous habiller !");
         System.out.println("Nous allons d'abord déterminer votre taille de vêtements !");
+        // On récupère la taille des vêtements pour l'envoyer aux autres fonctions plus tard
         TailleVetement tailleVetement = choixTailleVetement();
         try {
             System.out.println("\nVoulez-vous :");
@@ -193,6 +196,11 @@ public class Main {
         }
     }
 
+    /**
+     * Fonction qui donne nos outfits définis
+     * @param tailleVetement La taille récupérée plus haut
+     * @param joueur Toujours le même joueur
+     */
     public static void outfitsSlayyy(TailleVetement tailleVetement, Personnage joueur){
         System.out.println("Vous avez choisi des outfits définis, slayyyy queen");
 
@@ -230,6 +238,7 @@ public class Main {
                     joueur.vetements.add(pullNoel);
                     joueur.vetements.add(jeanNoel);
                     joueur.vetements.add(chaussuresNoel);
+                    // Hashtag talaref
                     System.out.println("Now, I have a machine gun, ho ho ho");
                     break;
                 default:
@@ -242,6 +251,11 @@ public class Main {
         }
     }
 
+    /**
+     * Notre fonction qui permet de créer notre propre style
+     * @param tailleVetement Toujours la même taille
+     * @param joueur En fait là c'est Billy on a changé de joueur (non)
+     */
     public static void choixHabits(TailleVetement tailleVetement, Personnage joueur){
         int compteVetements = 0;
         Scanner scannerFringues = new Scanner(System.in);
@@ -265,6 +279,7 @@ public class Main {
                 int choixFringues = scannerFringues.nextInt();
                 switch (choixFringues) {
                     case 1:
+                        // A chaque cas on vérifie si l'élément ou un similaire est déjà dans la liste
                         if (joueur.vetements.contains(tshirt)) {
                             System.out.println("Vous portez déjà un t-shirt");
                             break;
@@ -285,6 +300,7 @@ public class Main {
                             break;
                         }
                     case 3:
+                        // Particularité ici, jean et short sont 2 pantalons donc on les vérifie en même temps
                         if (joueur.vetements.contains(jean) || joueur.vetements.contains(shorts)) {
                             System.out.println("Vous portez déjà un pantalon");
                             break;
@@ -331,6 +347,12 @@ public class Main {
     }
 
 
+    /**
+     * Fonction qui récupère la couleur du vêtement désiré
+     * @param type Le type de vêtement
+     * @param tailleVetement La taille (le retour de la vengeance)
+     * @return Retourne le vêtement créé avec toutes les bonnes infos dedans
+     */
     public static Vetement creationVetement(TypeVetement type, TailleVetement tailleVetement) {
         Scanner scannerCouleur = new Scanner(System.in);
         System.out.println("Quelle couleur doit avoir ce vêtement ?");
@@ -338,6 +360,10 @@ public class Main {
         return new Vetement(type, choixCouleur, tailleVetement);
     }
 
+    /**
+     * Fonction qui nous permet de chopper quelle taille utiliser sur tous les vêtements
+     * @return Retourne la taille choisie par l'utilisateur
+     */
     public static TailleVetement choixTailleVetement() {
         boolean choixValide = false;
         Scanner scannerTaille = new Scanner(System.in);

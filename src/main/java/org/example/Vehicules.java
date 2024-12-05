@@ -31,10 +31,16 @@ public abstract class Vehicules {
         this.proprietaire = proprietaire;
     }
 
+    /**
+     * FOnction vide qui sert pour le menu plus tard, polymorphée dans Voiture
+     */
     public void tomberEau(){
 
     }
 
+    /**
+     * Méthode qui affiche les méthodes disponibles pour les véhicules
+     */
     public void afficherMethodes(){
         System.out.println("1. Afficher les informations du véhicule");
         System.out.println("2. Conduire");
@@ -92,11 +98,17 @@ public abstract class Vehicules {
         }
     }
 
+    /**
+     * Méthode qui affiche la marque, modèle, couleur et propriétaire du véhicule (pas le conducteur)
+     */
     public void afficherVehicule(){
         System.out.println("Ce super " +this.getMarque()+ " - "+this.getModele()+" - "+this.getCouleur()+" appartient" +
                 " à " +this.proprietaire.getPseudo());
     }
 
+    /**
+     * Pareil que Afficher Véhicule mais nous donne juste les infos dans flavor text
+     */
     public void afficherInfosVehicule(){
         System.out.println(this.getMarque() + " - "+this.getModele()+" - "+this.getCouleur());
     }

@@ -34,6 +34,9 @@ public class Personnage {
         this.enConduite = false;
     }
 
+    /**
+     * Menu pour afficher les infos de notre personnage
+     */
     public void afficherPersonnage(){
         System.out.println("Résumé de "+ this.getPseudo() +" : ");
         System.out.println("\nLongueur de cheveux : "+ this.getLongueurCheveux()+"cm;");
