@@ -96,7 +96,7 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
-    void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) {
+    void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) { //test scanner en parametre
         System.out.println("\nSouhaitez-vous effectuer une autre réparation ou voir la facture ?");
         System.out.println("1 : Revenir au menu garage. ");
         System.out.println("2 : Voir la facture et quitter le garage .");
@@ -469,7 +469,7 @@ public class Garagiste extends Personnage implements Metiers {
                 joueur.getVehicules().remove(choixVehicule);
 
                 // Ajouter le véhicule au stock d'occasion
-                ajouterVehiculeAuGarageOccasion(voitureEnCours);
+                ajouterVehiculeAuGarageOccasion(vehiculeChoisi);
 
                 System.out.println("\nVente effectuée ! Votre solde est maintenant de : " + joueur.getArgent() + " €.");
             } else if (reponse.equals("N")) {
@@ -482,8 +482,8 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
-    private void ajouterVehiculeAuGarageOccasion(Voiture vehicule) {
-        stockVehiculeOccasion.add(vehicule); // Ajouter le véhicule au stock d'occasion du garagiste
+    void ajouterVehiculeAuGarageOccasion(Vehicules vehicule) {
+        stockVehiculeOccasion.add((Voiture) vehicule); // Ajouter le véhicule au stock d'occasion du garagiste
         System.out.println("Le véhicule " + vehicule.getMarque() + " " + vehicule.getModele() + " est maintenant dans" +
                 " le stock d'occasion du garagiste.");
     }
@@ -510,7 +510,17 @@ public class Garagiste extends Personnage implements Metiers {
                 return;
             }
 
-            int prixOccasion = vehiculeChoisi.getPointsDegats() > 90 ? 100 : 50;
+            // Calculer le prix en fonction du pourcentage de dégâts
+            int prixOccasion;
+            int pointsDegats = vehiculeChoisi.getPointsDegats();
+
+            if (pointsDegats > 90) {
+                prixOccasion = 100; // Très dégradé
+            } else if (pointsDegats > 50) {
+                prixOccasion = 75; // Moyennement dégradé
+            } else {
+                prixOccasion = 50; // Peu dégradé
+            }
 
             // Vérifier si le joueur a assez d'argent
             if (joueur.getArgent() >= prixOccasion) {
@@ -588,7 +598,6 @@ public class Garagiste extends Personnage implements Metiers {
                     " | État: " + etatProprietaire);
         }
     }
-
 
     public List<Voiture> getStockVehiculeOccasion() {
         return stockVehiculeOccasion;
