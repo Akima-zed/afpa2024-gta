@@ -125,7 +125,7 @@ public class menuincroyablewow {
                     Scanner scanner = new Scanner(System.in);
                     System.out.println("Select the car:");
                     int selection = scanner.nextInt();
-                    menuVehiculesAvance(vehiculesList, selection);
+                    menuVehiculesAvance(vehiculesList, selection, joueur);
                     break;
                 case 2:
                     return;
@@ -133,19 +133,42 @@ public class menuincroyablewow {
         }
     }
 
-    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position) {
+    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position, Personnage joueur) {
 
         int positionVoiture = position - 1;
         if (vehiculesList.get(positionVoiture) == null){
             System.out.println("This car dont exist!");
         } else{
-            System.out.println("this car exist");
-            System.out.println(vehiculesList.get(positionVoiture));
+            menuVehicules(vehiculesList.get(positionVoiture), joueur);
         }
     }
 
-    public static void menuVoiture(Voiture voiture){
-//        System.out.println("Votre Choix: " + );
+    public static void menuVehicules(Vehicules vehicule, Personnage joueur){
+        System.out.println("Que voulez-vous faire avec votre "+vehicule.getMarque()+" - "+vehicule.getModele()+" ?");
+        while (true) {
+            vehicule.afficherMethodes();
+            System.out.print("Que voulez-vous faire ? ");
+            Scanner scannerVehicule = new Scanner(System.in);
+            int choixMenuVehicules = scannerVehicule.nextInt();
+            switch (choixMenuVehicules){
+                case 1:
+                    vehicule.afficherVehicule();
+                    break;
+                case 2:
+                    vehicule.conduire(joueur);
+                    break;
+                case 3:
+                    vehicule.sortirVehicule(joueur);
+                    break;
+                case 4:
+                    vehicule.tomberEau();
+                    break;
+                case 5:
+                    return;
+                default:
+                    System.out.println("Choisissez un bon numéro par pitié");
+            }
+        }
     }
 
 

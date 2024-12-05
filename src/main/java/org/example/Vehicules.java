@@ -31,6 +31,17 @@ public abstract class Vehicules {
         this.proprietaire = proprietaire;
     }
 
+    public void tomberEau(){
+
+    }
+
+    public void afficherMethodes(){
+        System.out.println("1. Afficher les informations du véhicule");
+        System.out.println("2. Conduire");
+        System.out.println("3. Sortir du véhicule");
+        System.out.println("5. Quitter");
+    }
+
     /**
      * Méthode pour conduire un véhicule (appelé par les voitures)
      * @param joueur Le joueur qui veut conduire

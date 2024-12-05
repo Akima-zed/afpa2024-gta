@@ -13,10 +13,19 @@ public class Voiture extends Vehicules{
         super(marque, modele, couleur, proprietaire);
     }
 
+    public void afficherMethodes(){
+        System.out.println("1. Afficher les informations du véhicule");
+        System.out.println("2. Conduire");
+        System.out.println("3. Sortir du véhicule");
+        System.out.println("4. Foncer dans un lac");
+        System.out.println("5. Quitter");
+    }
+
     /**
      * Méthode uniquement pour tuer le moteur si la voiture tomber à l'eau
      */
     public void tomberEau(){
+        System.out.println("On ba non Micheline, t'as noyé le moteur...");
         this.moteur.setPointDegats(0);
     }
 
@@ -26,7 +35,7 @@ public class Voiture extends Vehicules{
      */
     public void conduire(Personnage joueur){
         if(this.moteur.getPointDegats() <= 0) {
-            System.out.println("Vous ne pouvez pas conduire ce véhicule car le moteur est noyé womp womp");
+            System.out.println("Vous ne pouvez pas conduire ce véhicule car le moteur est noyé womp womp :(");
         }
         else {
             super.conduire(joueur);
