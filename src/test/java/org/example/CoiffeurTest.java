@@ -10,76 +10,39 @@ import java.util.Scanner;
 
 class CoiffeurTest {
 
-//    @Test
-//    @DisplayName("choisirTypeDeCoupe - Valid input for 'Courts' haircut")
-//    void testChoisirTypeDeCoupeValid() {
-//        // Simulate user input for choosing the "Courts" haircut (option 3)
-//        String input = "3\n";  // Simulate selecting "Courts"
-//        Scanner scanner = new Scanner(input);
-//
-//        // Create a real Personnage object and Coiffeur with our custom scanner
-//        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-//        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
-//
-//        // Call the method to perform the haircut
-//        coiffeur.choisirTypeDeCoupe(personnage);
-//
-//        // Verify that the hair length is updated to 9 (for "Courts")
-//        assertEquals(9, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
-//    }
-
-//    @Test
-//    @DisplayName("choisirTypeDeCoupe - Invalid input for haircut")
-//    void testChoisirTypeDeCoupeInvalidInput() {
-//        // Simulate invalid user input for selecting a haircut type (e.g., 7)
-//        String input = "7\n3\n";  // Invalid option first, followed by a valid option "Courts"
-//        Scanner scanner = new Scanner(input);
-//
-//        // Create a real Personnage object and Coiffeur with our custom scanner
-//        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-//        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
-//
-//        // Call the method to perform the haircut
-//        coiffeur.choisirTypeDeCoupe(personnage);
-//
-//        // Verify that the hair length is updated to 9 (for "Courts") after retrying the valid option
-//        assertEquals(9, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after selecting 'Courts' after an invalid input.");
-//    }
 
     @Test
     @DisplayName("faireUneCoupe - Test for 'Zidane' haircut")
     void testFaireUneCoupeZidane() {
-        // Simulate user input for choosing the "Courts" haircut (option 3)
-        String input = "1";  // Simulate selecting "Courts"
+        // Simulate user input for choosing the "Zidane" haircut (option 1)
+        String input = "1";  // Simulate selecting "Zidane"
         Scanner scanner = new Scanner(input);
 
-        // Create a real Personnage object
-        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
+        Personnage personnage = new Personnage("Player1", 15, 180, "Homme");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Homme", scanner);
 
         // Call the method to perform the haircut
         coiffeur.choisirTypeDeCoupe(personnage);
 
-        // Verify that the hair length is updated to 9 (for "Courts")
-        assertEquals(0, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
+        // Verify that the hair length is updated to 0 (for "Zidane")
+        assertEquals(0, personnage.getLongueurCheveux(), "The hair length should be updated to 0 after the 'Zidane' haircut.");
     }
 
     @Test
     @DisplayName("faireUneCoupe - Test for 'Militaire' haircut")
     void testFaireUneCoupeMilitaire() {
-        // Simulate user input for choosing the "Courts" haircut (option 3)
-        String input = "2";  // Simulate selecting "Courts"
+        // Simulate user input for choosing the "Militaire" haircut (option 2)
+        String input = "2";  // Simulate selecting "Militaire"
         Scanner scanner = new Scanner(input);
 
-        // Create a real Personnage object
-        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
+        Personnage personnage = new Personnage("Player1", 15, 180, "Homme");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Homme", scanner);
 
         // Call the method to perform the haircut
         coiffeur.choisirTypeDeCoupe(personnage);
 
-        // Verify that the hair length is updated to 9 (for "Courts")
-        assertEquals(3, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
+        // Verify that the hair length is updated to 3 (for "Militaire")
+        assertEquals(3, personnage.getLongueurCheveux(), "The hair length should be updated to 3 after the 'Militaire' haircut.");
     }
 
     @Test
@@ -89,15 +52,48 @@ class CoiffeurTest {
         String input = "3";  // Simulate selecting "Courts"
         Scanner scanner = new Scanner(input);
 
-        // Create a real Personnage object
-        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
+        Personnage personnage = new Personnage("Player1", 15, 180, "Homme");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Homme", scanner);
 
         // Call the method to perform the haircut
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 9 (for "Courts")
         assertEquals(9, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
+    }
+
+    @Test
+    @DisplayName("faireUneCoupe - Test for 'Mi_Longs' haircut")
+    void testFaireUneCoupeMiLongs() {
+        // Simulate user input for choosing the "Mi_Longs" haircut (option 4)
+        String input = "4\n";  // Simulate selecting "Mi_Longs"
+        Scanner scanner = new Scanner(input);
+
+        Personnage personnage = new Personnage("Player1", 15, 180, "Homme");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Homme", scanner);
+
+        // Call the method to perform the haircut
+        coiffeur.choisirTypeDeCoupe(personnage);
+
+        // Verify that the hair length is updated to 22 (for "Mi_Longs")
+        assertEquals(22, personnage.getLongueurCheveux(), "The hair length should be updated to 22 after the 'Mi_Longs' haircut.");
+    }
+
+    @Test
+    @DisplayName("faireUneCoupe - Test for 'Longs' haircut")
+    void testFaireUneCoupeLongs() {
+        // Simulate user input for choosing the "Longs" haircut (option 3)
+        String input = "5\n";  // Simulate selecting "Longs"
+        Scanner scanner = new Scanner(input);
+
+        Personnage personnage = new Personnage("Player1", 15, 180, "Homme");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Homme", scanner);
+
+        // Call the method to perform the haircut
+        coiffeur.choisirTypeDeCoupe(personnage);
+
+        // Verify that the hair length is updated to 40 (for "Longs")
+        assertEquals(40, personnage.getLongueurCheveux(), "The hair length should be updated to 40 after the 'Longs' haircut.");
     }
 
     @Test
@@ -116,42 +112,6 @@ class CoiffeurTest {
 
         // Verify that the hair length is still 60 (no extension added)
         assertEquals(60, personnage.getLongueurCheveux(), "The hair length should remain at 60 because extensions cannot be added.");
-    }
-
-    @Test
-    @DisplayName("faireUneCoupe - Test for 'Mi_Longs' haircut")
-    void testFaireUneCoupeMiLongs() {
-        // Simulate user input for choosing the "Courts" haircut (option 3)
-        String input = "4\n";  // Simulate selecting "Courts"
-        Scanner scanner = new Scanner(input);
-
-        // Create a real Personnage object
-        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
-
-        // Call the method to perform the haircut
-        coiffeur.choisirTypeDeCoupe(personnage);
-
-        // Verify that the hair length is updated to 9 (for "Courts")
-        assertEquals(22, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
-    }
-
-    @Test
-    @DisplayName("faireUneCoupe - Test for 'Longs' haircut")
-    void testFaireUneCoupeLongs() {
-        // Simulate user input for choosing the "Courts" haircut (option 3)
-        String input = "5\n";  // Simulate selecting "Courts"
-        Scanner scanner = new Scanner(input);
-
-        // Create a real Personnage object
-        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
-        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male", scanner);
-
-        // Call the method to perform the haircut
-        coiffeur.choisirTypeDeCoupe(personnage);
-
-        // Verify that the hair length is updated to 9 (for "Courts")
-        assertEquals(40, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
     }
 
     @Test
@@ -215,4 +175,11 @@ class CoiffeurTest {
         // Verify that the player's money has been deducted accordingly
         assertEquals(initialMoney - haircutCost, personnage.getArgent(), "The player's money should be deducted by the haircut cost.");
     }
+
+    @Test
+    void payerTest() {
+        Personnage personnage = new Personnage("Player1", 15, 180, "Male");
+        Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male");
+    }
+
 }
