@@ -12,6 +12,7 @@ public class Personnage {
     private int argent;
     private int degatsPhysiques;
     private int pointsVie;
+    protected boolean enConduite;
     protected List<Vetement> vetements = new ArrayList<>();
     protected List<Vehicules> vehicules = new ArrayList<>();
 
@@ -30,8 +31,12 @@ public class Personnage {
         this.argent = 200;
         this.degatsPhysiques = 10;
         this.pointsVie = 150;
+        this.enConduite = false;
     }
 
+    /**
+     * Menu pour afficher les infos de notre personnage
+     */
     public void afficherPersonnage(){
         System.out.println("Résumé de "+ this.getPseudo() +" : ");
         System.out.println("\nLongueur de cheveux : "+ this.getLongueurCheveux()+"cm;");
@@ -178,5 +183,14 @@ public class Personnage {
 
     public void setVehicules(List<Vehicules> vehicules) {
         this.vehicules = vehicules;
+
+    }
+
+    public boolean isEnConduite() {
+        return enConduite;
+    }
+
+    public void setEnConduite(boolean enConduite) {
+        this.enConduite = enConduite;
     }
 }
