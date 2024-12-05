@@ -118,9 +118,9 @@ public class Main {
 
         while (true) {
             try {
-                System.out.println("Bienvenue dans le Menu de Joueur.\n" +
+                System.out.println("Bienvenue dans le Menu du Joueur.\n" +
                         "Qu'est-ce que vous voulez faire:\n" +
-                        "1. Aller Menu Vehicules\n" +
+                        "1. Menu Vehicules\n" +
                         "2. Aller chez Coiffeur\n" +
                         "3. Aller chez Garagiste\n" +
                         "4. Back");
@@ -177,12 +177,12 @@ public class Main {
             try {
                 System.out.println("Quel type de vetement voulez-vous mettre ?");
                 System.out.println("Voici les vêtements disponibles :");
-                System.out.println("1 : \tT-Shirt");
-                System.out.println("2 : \tPull");
-                System.out.println("3 : \tJean");
-                System.out.println("4 : \tShort");
-                System.out.println("5 : \tChaussures");
-                System.out.println("6 : \tOn s'arrête ici");
+                System.out.println("1. T-Shirt");
+                System.out.println("2. Pull");
+                System.out.println("3. Jean");
+                System.out.println("4. Short");
+                System.out.println("5. Chaussures");
+                System.out.println("6. On s'arrête ici");
                 System.out.print("Votre choix : ");
                 int choixFringues = scannerFringues.nextInt();
                 switch (choixFringues) {
@@ -266,12 +266,12 @@ public class Main {
         boolean choixValide = false;
         Scanner scannerTaille = new Scanner(System.in);
         System.out.println("Voici les tailles disponibles :");
-        System.out.println("1 : \tS");
-        System.out.println("2 : \tM");
-        System.out.println("3 : \tL");
-        System.out.println("4 : \tXL");
-        System.out.println("5 : \tXXL");
-        System.out.println("6 : \tXXXL");
+        System.out.println("1. S");
+        System.out.println("2. M");
+        System.out.println("3. L");
+        System.out.println("4. XL");
+        System.out.println("5. XXL");
+        System.out.println("6. XXXL");
         while (!choixValide) {
             try {
                 System.out.print("\nVotre choix : ");
@@ -328,8 +328,8 @@ public class Main {
         while (true) {
             try {
                 System.out.println("Voulez-vous des cheveux :");
-                System.out.println("1 : \tCourts");
-                System.out.println("2 : \tLongs");
+                System.out.println("1. Courts");
+                System.out.println("2. Longs");
                 System.out.print("Votre choix: ");
                 int longueurCheveux = scannerCheveux.nextInt();
                 switch (longueurCheveux) {
@@ -366,8 +366,8 @@ public class Main {
         while (true) {
             try {
                 System.out.println("Êtes-vous plutôt :");
-                System.out.println("1 : \tPetit");
-                System.out.println("2 : \tGrand");
+                System.out.println("1. Petit");
+                System.out.println("2. Grand");
                 System.out.print("Votre choix: ");
                 int tailleJoueur = scannerTaille.nextInt();
                 switch (tailleJoueur) {
@@ -404,8 +404,8 @@ public class Main {
         while (true) {
             try {
                 System.out.println("Voulez-vous être :");
-                System.out.println("1 : \tUn Homme");
-                System.out.println("2 : \tUne Femme");
+                System.out.println("1. Un Homme");
+                System.out.println("2. Une Femme");
 
                 int genreJoueur = scannerGenre.nextInt();
                 switch (genreJoueur) {
