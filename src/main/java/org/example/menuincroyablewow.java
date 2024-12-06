@@ -82,8 +82,6 @@ public class menuincroyablewow {
                     case 1:
                         personnage = creerPersonnage();
                         habillerPersonnage(personnage);
-                        createEnvironment(personnage);
-                        menuJoueur(personnage);
                         return;
                     case 2:
                         System.out.println("-------------------------------------------");
@@ -135,7 +133,7 @@ public class menuincroyablewow {
                     case 1:
                         System.out.println("Vous avez choisi -> Menu Vehicules");
                         System.out.println("-------------------------------------------");
-                        menuincroyablewow.menuVehicules(personnage);
+                        menuVehicules(personnage);
                         break;
                     case 2:
                         System.out.println("Vous avez choisi -> Aller chez Coiffeur");
@@ -172,36 +170,44 @@ public class menuincroyablewow {
     public static void menuVehicules(Personnage joueur) {
         Scanner scannerVehicules = new Scanner(System.in);
         while (true) {
-            System.out.println("\t\t\tMenu Vehicules !");
-            System.out.println("-------------------------------------------");
-            System.out.println("Que voulez-vous faire aujourd'hui ?");
-            System.out.println("1. Choisir Une Voiture");
-            System.out.println("2. Choisir Une Avion");
-            System.out.println("3. Choisir Une Bateau");
-            System.out.println("4. Choisir Une Moto");
-            System.out.println("5. Choisir Une Camion");
-            System.out.println("6. Liste des véhicules disponibles");
-            System.out.println("7. Créer un nouveau véhicule");
-            System.out.print("8. Back\n");
-            System.out.print("Votre choix: ");
-            int choixScanner = scannerVehicules.nextInt();
-
-            if (choixScanner >= 1 && choixScanner <= 6) {
-                System.out.println("Vous avez choisi -> " + (choixScanner == 1 ? "Une Voiture" :
-                        (choixScanner == 2 ? "Une Avion" :
-                                (choixScanner == 3 ? "Une Bateau" :
-                                        (choixScanner == 4 ? "Une Moto ?" :
-                                                (choixScanner == 5 ? "Une Camion" : "Liste des véhicules disponibles"))))));
+            try {
+                System.out.println("\t\t\tMenu Vehicules !");
                 System.out.println("-------------------------------------------");
-                afficherVehicules(joueur, choixScanner);
-            } else if (choixScanner == 7) {
-                creerVehicule(joueur);
-                break;
-            } else if (choixScanner == 8) {
-                return;
-            } else {
-                System.out.println("Veuillez choisir un nombre valide svp !");
-                break;
+                System.out.println("Que voulez-vous faire aujourd'hui ?");
+                System.out.println("1. Choisir Une Voiture");
+                System.out.println("2. Choisir Un Avion");
+                System.out.println("3. Choisir Un Bateau");
+                System.out.println("4. Choisir Une Moto");
+                System.out.println("5. Choisir Un Camion");
+                System.out.println("6. Liste des véhicules disponibles");
+                System.out.println("7. Créer un nouveau véhicule");
+                System.out.println("8. Back");
+                System.out.print("Votre choix: ");
+                int choixScanner = scannerVehicules.nextInt();
+
+                if (choixScanner >= 1 && choixScanner <= 6) {
+                    System.out.println("Vous avez choisi -> " + (choixScanner == 1 ? "Une Voiture" :
+                            (choixScanner == 2 ? "Une Avion" :
+                                    (choixScanner == 3 ? "Une Bateau" :
+                                            (choixScanner == 4 ? "Une Moto ?" :
+                                                    (choixScanner == 5 ? "Une Camion" : "Liste des véhicules disponibles"))))));
+                    System.out.println("-------------------------------------------");
+                    afficherVehicules(joueur, choixScanner);
+                    break;
+                } else if (choixScanner == 7) {
+                    creerVehicule(joueur);
+                    break;
+                } else if (choixScanner == 8) {
+                    break;
+                } else {
+                    System.out.println("Veuillez choisir un nombre valide svp !");
+                    System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerVehicules.nextLine();
             }
         }
     }
@@ -215,6 +221,7 @@ public class menuincroyablewow {
     public static void afficherVehicules(Personnage joueur, int information) {
         int compt = 1;
         List<Vehicules> vehiculesList = new ArrayList<>();
+        Scanner scanner = new Scanner(System.in);
 
         if (joueur.getVehicules().isEmpty()) {
             System.out.println("Vous n'avez aucun véhicule en votre possession.");
@@ -292,31 +299,36 @@ public class menuincroyablewow {
 
         if (information == 6) {
             System.out.println("\nPress any button to return to the main vehicle menu!");
-            Scanner scanner = new Scanner(System.in);
             scanner.nextLine();
             System.out.println("-------------------------------------------");
             return;
         } else {
-            System.out.println("-------------------------------------------");
-            System.out.println("Souhaitez-vous :");
-            System.out.println("1 - \tSélectionner un véhicule");
-            System.out.println("2 - \tBack");
-            Scanner scannerChoixVoiture = new Scanner(System.in);
-            System.out.print("Votre choix: ");
-            int choixMenuVehicules = scannerChoixVoiture.nextInt();
-            switch (choixMenuVehicules) {
-                case 1:
-                    System.out.println("Vous avez choisi -> Sélectionner un véhicule");
+            while (true) {
+                try {
                     System.out.println("-------------------------------------------");
-                    Scanner scanner = new Scanner(System.in);
-                    System.out.print("Select the car: ");
-                    int selection = scanner.nextInt();
-                    menuVehiculesAvance(vehiculesList, selection, joueur);
-                    break;
-                case 2:
-                    System.out.println("Vous avez choisi -> Retourner au menu principal");
+                    System.out.println("Souhaitez-vous :");
+                    System.out.println("1 - \tSélectionner un véhicule");
+                    System.out.println("2 - \tBack");
+                    Scanner scannerChoixVoiture = new Scanner(System.in);
+                    System.out.print("Votre choix: ");
+                    int choixMenuVehicules = scannerChoixVoiture.nextInt();
+                    switch (choixMenuVehicules) {
+                        case 1:
+                            System.out.println("Vous avez choisi -> Sélectionner un véhicule");
+                            System.out.println("-------------------------------------------");
+                            menuVehiculesAvance(vehiculesList, joueur);
+                            break;
+                        case 2:
+                            System.out.println("Vous avez choisi -> Retourner au menu principal");
+                            System.out.println("-------------------------------------------");
+                            return;
+                        default:
+                            System.out.println("Veuillez choisir un nombre valide svp !");
+                    }
+                } catch (InputMismatchException | IndexOutOfBoundsException e) {
                     System.out.println("-------------------------------------------");
-                    return;
+                    System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                }
             }
         }
     }
@@ -325,12 +337,13 @@ public class menuincroyablewow {
      * Nous permet de pouvoir choisir un véhicule
      *
      * @param vehiculesList La liste des véhicules disponibles à choisir
-     * @param position      Aucune idée
      * @param joueur        Le joueur qui possède ces véhicules qu'on va passer aux autres méthodes
      */
-    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position, Personnage joueur) {
-
-        int positionVoiture = position - 1;
+    public static void menuVehiculesAvance(List<Vehicules> vehiculesList, Personnage joueur) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Select the car: ");
+        int selection = scanner.nextInt();
+        int positionVoiture = selection - 1;
         if (vehiculesList.get(positionVoiture) == null) {
             System.out.println("This car dont exist!");
         } else {
@@ -345,41 +358,46 @@ public class menuincroyablewow {
      * @param joueur   Le joueur qui va le faire
      */
     public static void menuVehicules(Vehicules vehicule, Personnage joueur) {
+        Scanner scannerVehicule = new Scanner(System.in);
         System.out.println("-------------------------------------------");
         System.out.println("Que voulez-vous faire avec votre " + vehicule.getMarque() + " - " + vehicule.getModele() + " ?");
         while (true) {
-            vehicule.afficherMethodes();
-            Scanner scannerVehicule = new Scanner(System.in);
-            System.out.print("Que voulez-vous faire ? ");
-            int choixMenuVehicules = scannerVehicule.nextInt();
-            switch (choixMenuVehicules) {
-                case 1:
-                    System.out.println("Vous avez choisi -> Afficher les informations du vehicule");
-                    System.out.println("-------------------------------------------");
-                    vehicule.afficherVehicule();
-                    break;
-                case 2:
-                    System.out.println("Vous avez choisi -> Conduire");
-                    System.out.println("-------------------------------------------");
-                    vehicule.conduire(joueur);
-                    break;
-                case 3:
-                    System.out.println("Vous avez choisi -> Sortir du vehicule");
-                    System.out.println("-------------------------------------------");
-                    vehicule.sortirVehicule(joueur);
-                    break;
-                case 4:
-                    System.out.println("Vous avez choisi -> Foncer dans un lac");
-                    System.out.println("-------------------------------------------");
-                    vehicule.tomberEau();
-                    break;
-                case 5:
-                    System.out.println("-------------------------------------------");
-                    return;
-                default:
-                    System.out.println("-------------------------------------------");
-                    System.out.println("Choisissez un bon numéro par pitié");
-                    System.out.println("-------------------------------------------");
+            try {
+                vehicule.afficherMethodes();
+                System.out.print("Que voulez-vous faire ? ");
+                int choixMenuVehicules = scannerVehicule.nextInt();
+                switch (choixMenuVehicules) {
+                    case 1:
+                        System.out.println("Vous avez choisi -> Afficher les informations du vehicule");
+                        System.out.println("-------------------------------------------");
+                        vehicule.afficherVehicule();
+                        break;
+                    case 2:
+                        System.out.println("Vous avez choisi -> Conduire");
+                        System.out.println("-------------------------------------------");
+                        vehicule.conduire(joueur);
+                        break;
+                    case 3:
+                        System.out.println("Vous avez choisi -> Sortir du vehicule");
+                        System.out.println("-------------------------------------------");
+                        vehicule.sortirVehicule(joueur);
+                        break;
+                    case 4:
+                        System.out.println("Vous avez choisi -> Foncer dans un lac");
+                        System.out.println("-------------------------------------------");
+                        vehicule.tomberEau();
+                        break;
+                    case 5:
+                        return;
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("Choisissez un bon numéro par pitié");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException | IndexOutOfBoundsException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
             }
         }
     }
@@ -390,74 +408,86 @@ public class menuincroyablewow {
      * @param joueur Le joueur qui va recevoir le véhicule
      */
     public static void creerVehicule(Personnage joueur) {
+
+        Scanner scannerCreaVehicules = new Scanner(System.in);
+
         System.out.println("-------------------------------------------");
         System.out.println("\t\t\tMenu Création Véhicules!");
         System.out.println("-------------------------------------------");
-        System.out.println("Ici, vous pouvez créer :");
-        System.out.println("1. Une Voiture");
-        System.out.println("2. Un Avion");
-        System.out.println("3. Un Bateau");
-        System.out.println("4. Un Camion");
-        System.out.println("5. Une Moto");
-        System.out.println("6. Back");
-        Scanner scannerCreaVehicules = new Scanner(System.in);
-        System.out.print("Que choisissez-vous ?");
-        int choixCreaVehicules = scannerCreaVehicules.nextInt();
-        System.out.println("-------------------------------------------");
-        switch (choixCreaVehicules) {
-            case 1:
-                MarqueVehicules marqueVoiture = creerVoiture();
-                String couleurVoiture = choixCouleurVehicule();
-                ModeleVehicules modeleVoiture = choixModele();
-                joueur.getVehicules().add(new Voiture(marqueVoiture, modeleVoiture, couleurVoiture, joueur));
-                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueVoiture.toString() + " "
-                        + modeleVoiture.toString() + " de couleur " + couleurVoiture + " !");
+
+        while (true) {
+            System.out.println("Ici, vous pouvez créer :");
+            System.out.println("1. Une Voiture");
+            System.out.println("2. Un Avion");
+            System.out.println("3. Un Bateau");
+            System.out.println("4. Un Camion");
+            System.out.println("5. Une Moto");
+            System.out.println("6. Back");
+            System.out.print("Que choisissez-vous ? ");
+            int choixCreaVehicules = scannerCreaVehicules.nextInt();
+            System.out.println("-------------------------------------------");
+            try {
+                switch (choixCreaVehicules) {
+                    case 1:
+                        MarqueVehicules marqueVoiture = creerVoiture();
+                        String couleurVoiture = choixCouleurVehicule();
+                        ModeleVehicules modeleVoiture = choixModele();
+                        joueur.getVehicules().add(new Voiture(marqueVoiture, modeleVoiture, couleurVoiture, joueur));
+                        System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueVoiture.toString() + " "
+                                + modeleVoiture.toString() + " de couleur " + couleurVoiture + " !");
+                        System.out.println("-------------------------------------------");
+                        break;
+                    case 2:
+                        // Taper ça 5 fois et juste modifier un mot ça m'a rendu fou sachez-le
+                        MarqueVehicules marqueAvion = creerAvion();
+                        String couleurAvion = choixCouleurVehicule();
+                        ModeleVehicules modeleAvion = choixModele();
+                        joueur.getVehicules().add(new Avion(marqueAvion, modeleAvion, couleurAvion, joueur));
+                        System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueAvion.toString() + " "
+                                + modeleAvion.toString() + " de couleur " + couleurAvion + " !");
+                        System.out.println("-------------------------------------------");
+                        break;
+                    case 3:
+                        MarqueVehicules marqueBateau = creerBateau();
+                        String couleurBateau = choixCouleurVehicule();
+                        ModeleVehicules modeleBateau = choixModele();
+                        joueur.getVehicules().add(new Bateau(marqueBateau, modeleBateau, couleurBateau, joueur));
+                        System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueBateau.toString() + " "
+                                + modeleBateau.toString() + " de couleur " + couleurBateau + " !");
+                        System.out.println("-------------------------------------------");
+                        break;
+                    case 4:
+                        MarqueVehicules marqueCamion = creerCamion();
+                        String couleurCamion = choixCouleurVehicule();
+                        ModeleVehicules modeleCamion = choixModele();
+                        joueur.getVehicules().add(new Camion(marqueCamion, modeleCamion, couleurCamion, joueur));
+                        System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueCamion.toString() + " "
+                                + modeleCamion.toString() + " de couleur " + couleurCamion + " !");
+                        System.out.println("-------------------------------------------");
+                        break;
+                    case 5:
+                        MarqueVehicules marqueMoto = creerMoto();
+                        String couleurMoto = choixCouleurVehicule();
+                        ModeleVehicules modeleMoto = choixModele();
+                        joueur.getVehicules().add(new Moto(marqueMoto, modeleMoto, couleurMoto, joueur));
+                        System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueMoto.toString() + " "
+                                + modeleMoto.toString() + " de couleur " + couleurMoto + " !");
+                        System.out.println("-------------------------------------------");
+                        break;
+                    case 6:
+                        return;
+                    default:
+                        System.out.println("Non mais faut arrêter de tout stress test par pitié...");
+                        System.out.println("-------------------------------------------");
+                        break;
+                }
+            } catch (InputMismatchException | IndexOutOfBoundsException e) {
                 System.out.println("-------------------------------------------");
-                break;
-            case 2:
-                // Taper ça 5 fois et juste modifier un mot ça m'a rendu fou sachez-le
-                MarqueVehicules marqueAvion = creerAvion();
-                String couleurAvion = choixCouleurVehicule();
-                ModeleVehicules modeleAvion = choixModele();
-                joueur.getVehicules().add(new Avion(marqueAvion, modeleAvion, couleurAvion, joueur));
-                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueAvion.toString() + " "
-                        + modeleAvion.toString() + " de couleur " + couleurAvion + " !");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
                 System.out.println("-------------------------------------------");
-                break;
-            case 3:
-                MarqueVehicules marqueBateau = creerBateau();
-                String couleurBateau = choixCouleurVehicule();
-                ModeleVehicules modeleBateau = choixModele();
-                joueur.getVehicules().add(new Bateau(marqueBateau, modeleBateau, couleurBateau, joueur));
-                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueBateau.toString() + " "
-                        + modeleBateau.toString() + " de couleur " + couleurBateau + " !");
-                System.out.println("-------------------------------------------");
-                break;
-            case 4:
-                MarqueVehicules marqueCamion = creerCamion();
-                String couleurCamion = choixCouleurVehicule();
-                ModeleVehicules modeleCamion = choixModele();
-                joueur.getVehicules().add(new Camion(marqueCamion, modeleCamion, couleurCamion, joueur));
-                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueCamion.toString() + " "
-                        + modeleCamion.toString() + " de couleur " + couleurCamion + " !");
-                System.out.println("-------------------------------------------");
-                break;
-            case 5:
-                MarqueVehicules marqueMoto = creerMoto();
-                String couleurMoto = choixCouleurVehicule();
-                ModeleVehicules modeleMoto = choixModele();
-                joueur.getVehicules().add(new Moto(marqueMoto, modeleMoto, couleurMoto, joueur));
-                System.out.println(joueur.getPseudo() + " possède maintenant une " + marqueMoto.toString() + " "
-                        + modeleMoto.toString() + " de couleur " + couleurMoto + " !");
-                System.out.println("-------------------------------------------");
-                break;
-            case 6:
-                System.out.println("-------------------------------------------");
-                return;
-            default:
-                System.out.println("-------------------------------------------");
-                System.out.println("Non mais faut arrêter de tout stress test par pitié...");
-                System.out.println("-------------------------------------------");
+                scannerCreaVehicules.nextLine();
+            }
+
         }
     }
 
@@ -697,37 +727,40 @@ public class menuincroyablewow {
      * @param joueur Le personnage sur lequel on va mettre nos vêtements
      */
     public static void habillerPersonnage(Personnage joueur) {
+        Scanner scannerVetements = new Scanner(System.in);
         System.out.println("Vous devez maintenant vous habiller !");
         System.out.println("Nous allons d'abord déterminer votre taille de vêtements !");
         // On récupère la taille des vêtements pour l'envoyer aux autres fonctions plus tard
         TailleVetement tailleVetement = choixTailleVetement();
-        try {
-            System.out.println("Voulez-vous :");
-            System.out.println("1. Créer vos vêtements");
-            System.out.println("2. Choisir un outfit défini");
-            Scanner scannerVetements = new Scanner(System.in);
-            System.out.print("Votre choix : ");
-            int choixHabillage = scannerVetements.nextInt();
-            switch (choixHabillage) {
-                case 1:
-                    System.out.println("Vous avez choisi -> Créer vos vêtements");
-                    System.out.println("-------------------------------------------");
-                    choixHabits(tailleVetement, joueur);
-                    break;
-                case 2:
-                    System.out.println("Vous avez choisi -> Choisir un outfit défini");
-                    System.out.println("-------------------------------------------");
-                    outfitsSlayyy(tailleVetement, joueur);
-                    break;
-                default:
-                    System.out.println("-------------------------------------------");
-                    System.out.println("Veuillez choisir un bon numéro SVP !");
-                    System.out.println("-------------------------------------------");
+        while (true) {
+            try {
+                System.out.println("Voulez-vous :");
+                System.out.println("1. Créer vos vêtements");
+                System.out.println("2. Choisir un outfit défini");
+                System.out.print("Votre choix : ");
+                int choixHabillage = scannerVetements.nextInt();
+                switch (choixHabillage) {
+                    case 1:
+                        System.out.println("Vous avez choisi -> Créer vos vêtements");
+                        System.out.println("-------------------------------------------");
+                        choixHabits(tailleVetement, joueur);
+                        break;
+                    case 2:
+                        System.out.println("Vous avez choisi -> Choisir un outfit défini");
+                        System.out.println("-------------------------------------------");
+                        outfitsSlayyy(tailleVetement, joueur);
+                        break;
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("Veuillez choisir un bon numéro SVP !");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerVetements.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.println("-------------------------------------------");
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            System.out.println("-------------------------------------------");
         }
     }
 
@@ -739,62 +772,69 @@ public class menuincroyablewow {
      */
     public static void outfitsSlayyy(TailleVetement tailleVetement, Personnage joueur) {
         System.out.println("Vous avez choisi des outfits définis, slayyyy queen");
-
-        try {
-            System.out.println("Vous avez le choix entre :");
-            System.out.println("1. Outfit classique");
-            System.out.println("2. Outfit décontracté");
-            System.out.println("3. Outfit Festif");
-            System.out.print("Votre choix : ");
-            Scanner scannerOutfit = new Scanner(System.in);
-            int choixOutfit = scannerOutfit.nextInt();
-            switch (choixOutfit) {
-                case 1:
-                    Vetement tshirtSobre = new Vetement(TypeVetement.T_SHIRT, "noir", tailleVetement);
-                    Vetement jeanSobre = new Vetement(TypeVetement.JEAN, "noir", tailleVetement);
-                    Vetement chaussuresSobre = new Vetement(TypeVetement.CHAUSSURE, "noir", tailleVetement);
-                    joueur.vetements.add(tshirtSobre);
-                    joueur.vetements.add(jeanSobre);
-                    joueur.vetements.add(chaussuresSobre);
-                    System.out.println("Vous avez choisi -> Outfit classique");
-                    System.out.println("Vous portez maintenant un outfit classique, go au bureau Michel");
-                    System.out.println("-------------------------------------------");
-                    break;
-                case 2:
-                    Vetement tshirtDecontracte = new Vetement(TypeVetement.T_SHIRT, "bleu", tailleVetement);
-                    Vetement shortDecontracte = new Vetement(TypeVetement.SHORT, "bleu", tailleVetement);
-                    Vetement tongs = new Vetement(TypeVetement.CHAUSSURE, "bleu", tailleVetement);
-                    joueur.vetements.add(tshirtDecontracte);
-                    joueur.vetements.add(shortDecontracte);
-                    joueur.vetements.add(tongs);
-                    System.out.println("Vous avez choisi -> Outfit décontracté");
-                    System.out.println("On préfère le surf au bureau ? Felt my man, felt.");
-                    System.out.println("-------------------------------------------");
-                    break;
-                case 3:
-                    Vetement pullNoel = new Vetement(TypeVetement.PULL, "rouge", tailleVetement);
-                    Vetement jeanNoel = new Vetement(TypeVetement.JEAN, "rouge", tailleVetement);
-                    Vetement chaussuresNoel = new Vetement(TypeVetement.CHAUSSURE, "rouge", tailleVetement);
-                    joueur.vetements.add(pullNoel);
-                    joueur.vetements.add(jeanNoel);
-                    joueur.vetements.add(chaussuresNoel);
-                    System.out.println("Vous avez choisi -> Outfit Festif");
-                    // Hashtag talaref
-                    System.out.println("Now, I have a machine gun, ho ho ho");
-                    System.out.println("-------------------------------------------");
-
-
-                    break;
-                default:
-                    System.out.println("-------------------------------------------");
-                    System.out.println("Vous devez choisir un outfit. Svp. C'est mon travail.....");
-                    System.out.println("-------------------------------------------");
+        Scanner scannerOutfit = new Scanner(System.in);
+        while (true) {
+            try {
+                System.out.println("Vous avez le choix entre :");
+                System.out.println("1. Outfit classique");
+                System.out.println("2. Outfit décontracté");
+                System.out.println("3. Outfit Festif");
+                System.out.print("Votre choix : ");
+                int choixOutfit = scannerOutfit.nextInt();
+                switch (choixOutfit) {
+                    case 1:
+                        Vetement tshirtSobre = new Vetement(TypeVetement.T_SHIRT, "noir", tailleVetement);
+                        Vetement jeanSobre = new Vetement(TypeVetement.JEAN, "noir", tailleVetement);
+                        Vetement chaussuresSobre = new Vetement(TypeVetement.CHAUSSURE, "noir", tailleVetement);
+                        joueur.vetements.add(tshirtSobre);
+                        joueur.vetements.add(jeanSobre);
+                        joueur.vetements.add(chaussuresSobre);
+                        System.out.println("Vous avez choisi -> Outfit classique");
+                        System.out.println("Vous portez maintenant un outfit classique, go au bureau Michel");
+                        System.out.println("-------------------------------------------");
+                        createEnvironment(joueur);
+                        menuJoueur(joueur);
+                        break;
+                    case 2:
+                        Vetement tshirtDecontracte = new Vetement(TypeVetement.T_SHIRT, "bleu", tailleVetement);
+                        Vetement shortDecontracte = new Vetement(TypeVetement.SHORT, "bleu", tailleVetement);
+                        Vetement tongs = new Vetement(TypeVetement.CHAUSSURE, "bleu", tailleVetement);
+                        joueur.vetements.add(tshirtDecontracte);
+                        joueur.vetements.add(shortDecontracte);
+                        joueur.vetements.add(tongs);
+                        System.out.println("Vous avez choisi -> Outfit décontracté");
+                        System.out.println("On préfère le surf au bureau ? Felt my man, felt.");
+                        System.out.println("-------------------------------------------");
+                        createEnvironment(joueur);
+                        menuJoueur(joueur);
+                        break;
+                    case 3:
+                        Vetement pullNoel = new Vetement(TypeVetement.PULL, "rouge", tailleVetement);
+                        Vetement jeanNoel = new Vetement(TypeVetement.JEAN, "rouge", tailleVetement);
+                        Vetement chaussuresNoel = new Vetement(TypeVetement.CHAUSSURE, "rouge", tailleVetement);
+                        joueur.vetements.add(pullNoel);
+                        joueur.vetements.add(jeanNoel);
+                        joueur.vetements.add(chaussuresNoel);
+                        System.out.println("Vous avez choisi -> Outfit Festif");
+                        // Hashtag talaref
+                        System.out.println("Now, I have a machine gun, ho ho ho");
+                        System.out.println("-------------------------------------------");
+                        createEnvironment(joueur);
+                        menuJoueur(joueur);
+                        break;
+                    default:
+                        System.out.println("-------------------------------------------");
+                        System.out.println("Vous devez choisir un outfit. Svp. C'est mon travail.....");
+                        System.out.println("-------------------------------------------");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
+                System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
+                scannerOutfit.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.println("-------------------------------------------");
-            System.out.println("Entrée invalide! Veuillez entrer un numéro.");
-            System.out.println("-------------------------------------------");
         }
+
     }
 
     /**
@@ -879,10 +919,12 @@ public class menuincroyablewow {
                         }
                     case 6:
                         System.out.println("Très bien, au revoir :)");
+                        System.out.println("-------------------------------------------");
                         compteVetements = 3;
                         break;
                     default:
                         System.out.println("Il faut choisir une bonne option SVP !");
+                        System.out.println("-------------------------------------------");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("-------------------------------------------");
@@ -1091,6 +1133,7 @@ public class menuincroyablewow {
                 System.out.println("-------------------------------------------");
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
                 System.out.println("-------------------------------------------");
+                scannerGenre.nextLine();
             }
         }
     }
