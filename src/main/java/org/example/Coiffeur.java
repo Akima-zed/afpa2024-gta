@@ -36,6 +36,7 @@ public class Coiffeur extends Personnage implements Metiers {
         System.out.println("* Bienvenue dans notre Salon *");
         System.out.println("*****************************");
         System.out.println("Pseudo: " + personnage.getPseudo() + " | Longueur Cheveux:" + personnage.getLongueurCheveux() + " | Argent: " + personnage.getArgent());
+        System.out.println("-------------------------------------------");
 
         System.out.println("Qu'est-ce que vous voulez faire:\n" +
                 "1. Une Coupe\n" +
@@ -76,14 +77,15 @@ public class Coiffeur extends Personnage implements Metiers {
 
                 if (choisir < 1 || choisir > 3) {
                     System.out.println("Veuillez entrer un numéro entre 1 et 3!");
+                    System.out.println("-------------------------------------------");
                     continue;
                 }
 
                 switch (choisir) {
                     case 1:
                     case 2:
-
                         System.out.println("Vous avez choisi -> " + ((choisir == 1) ? "Une Coupe" : "Une Extension"));
+                        System.out.println("-------------------------------------------");
                         effectuerLeTravail(choisir, personnage, null);
                         break;
                     case 3:
@@ -129,6 +131,7 @@ public class Coiffeur extends Personnage implements Metiers {
                 afficherMenuCoupe();
 
                 choisir = scanner.nextInt();
+                System.out.println("-------------------------------------------");
                 Type_Coupe coupeType = getTypeCoupe(choisir);
 
                 if (coupeType != null) {
@@ -139,9 +142,11 @@ public class Coiffeur extends Personnage implements Metiers {
                     return;      // Retour au menu précédent.
                 } else {
                     System.out.println("Choix invalide pour le type de coupe.");
+                    System.out.println("-------------------------------------------");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
                 scanner.nextLine();     // Consomme l'entrée incorrecte.
 
             }
@@ -258,10 +263,13 @@ public class Coiffeur extends Personnage implements Metiers {
                         return;
                     } else {
                         System.out.println("Veuillez entrer un nombre entre 1 et 40.");
+                        System.out.println("-------------------------------------------");
                     }
                 }
             } catch (InputMismatchException e) {
+                System.out.println("-------------------------------------------");
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
+                System.out.println("-------------------------------------------");
                 scanner.nextLine();      // Consomme l'entrée incorrecte.
             }
         }
@@ -289,6 +297,7 @@ public class Coiffeur extends Personnage implements Metiers {
     @Override
     public void facturerClient() {
         System.out.println("See you soon!");
+        System.out.println("-------------------------------------------");
     }
 
     /**
