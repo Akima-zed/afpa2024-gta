@@ -393,11 +393,13 @@ public class menuincroyablewow {
                         System.out.println("-------------------------------------------");
                         System.out.println("Choisissez un bon numéro par pitié");
                         System.out.println("-------------------------------------------");
+
                 }
             } catch (InputMismatchException | IndexOutOfBoundsException e) {
                 System.out.println("-------------------------------------------");
                 System.out.println("Entrée invalide! Veuillez entrer un numéro.");
                 System.out.println("-------------------------------------------");
+                scannerVehicule.nextLine();
             }
         }
     }
