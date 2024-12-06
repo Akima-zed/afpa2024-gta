@@ -1,5 +1,6 @@
 package org.example;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class PersonnageTest {
 
     @Test
+    @DisplayName("payer valide")
     void testPayer() {
         Personnage crediteur = new Personnage("Julie", 30, 160, "Femme");
         Personnage cible = new Personnage("zed", 25, 170, "Homme");
@@ -18,6 +20,7 @@ class PersonnageTest {
     }
 
     @Test
+    @DisplayName("payer invalide")
     void testPayerEchec() {
         Personnage crediteur = new Personnage("Julie", 30, 160, "Femme");
         Personnage cible = new Personnage("zed", 25, 170, "Homme");
@@ -29,6 +32,7 @@ class PersonnageTest {
 
 
     @Test
+    @DisplayName("crediter valide")
     void testCrediter() {
         Personnage personnage = new Personnage("Julie", 30, 160, "Femme");
         personnage.crediter(100);
@@ -36,6 +40,7 @@ class PersonnageTest {
     }
 
     @Test
+    @DisplayName("attaquer personnage")
     void testAttaquerPersonne() {
         Personnage attaquant = new Personnage("Julie", 30, 160, "Femme");
         Personnage cible = new Personnage("zed", 25, 170, "Homme");

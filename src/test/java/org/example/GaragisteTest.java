@@ -2,6 +2,7 @@ package org.example;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.awt.*;
@@ -37,12 +38,14 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("lister compétence")
     void testListerCompetence() {
         garagiste.listerCompetence(); // tester l'affichage
         Assertions.assertDoesNotThrow(() -> garagiste.listerCompetence());//vérif si méthode ne revoit pas exception
     }
 
     @Test
+    @DisplayName("Réparer Moteur ")
     void testReparerLeMoteur() {
         //cas valide
         voiture.moteur.setPointDegats(50);
@@ -62,6 +65,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("Réparer carrosserie ")
     public void testReparerCarrosserie() {
         // cas valide
         voiture.setPointsDegats(50);  // Simuler des dégâts à 50%
@@ -81,6 +85,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("Effectuer le travail ")
     void testEffectuerLeTravail() { // simule le choix utilisateur pour vérifier si ça correspond
         voiture.setPointsDegats(50);  // Dégâts à 50% sur la carrosserie
         garagiste.effectuerLeTravail(0, joueur, voiture);  // Réparer la carrosserie (idCompetence = 0)
@@ -92,6 +97,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("Repeindre le véhicule cas normal ")
     void testRepeindreLeVehicule() {
         //cas valide
         String input = "Rouge\n"; // Simule l'entrée utilisateur "Rouge"
@@ -102,6 +108,7 @@ class GaragisteTest {
         assertEquals(50, joueur.getArgent(), "Le solde du joueur devrait être réduit de 50€.");
     }
     @Test
+    @DisplayName("Repeindre le véhicule solde insuffisant ")
     void testRepeindreLeVehiculeAvecArgentInsuffisant() {
         joueur.setArgent(40);  // Le joueur a 40€, pas assez pour la peinture qui coûte 50€
         String input = "Rouge\n";  // Simule l'entrée de la couleur "Rouge"
@@ -116,6 +123,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("essai entré choix de couleur ")
     void testRepeindreLeVehiculeAvecTroisEssais() {
         // Cas où l'utilisateur entre trois fois une valeur invalide
         String input = "123\ngris\n!!\n"; // Simule 3 entrées invalides
@@ -135,7 +143,8 @@ class GaragisteTest {
     }
 
     @Test
-    void testFacturerClient() {// Initialiser les données de test
+    @DisplayName("Facturer client ")
+    void testFacturerClient() {
         voiture.setPointsDegats(50);
         garagiste.reparerCarrosserie(joueur, voiture);   // Simulation de réparation de la carrosserie
         assertEquals(50, garagiste.getTotalFacture(), "Le total de la facture doit correspondre à " +
@@ -148,8 +157,9 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("achat véhicule ")
     void testAcheterVehicule() {
-        // je n'ai pas réussi sans remettre des paramètres et le véhicule avec un état "disponible"
+
         voiture.setProprietaire(null); // Assurez-vous que le véhicule n'a pas de propriétaire
         joueur.setArgent(150); // Le joueur a assez d'argent pour acheter
         garagiste.getStockVehiculeOccasion().clear(); // Réinitialiser le stock
@@ -184,6 +194,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("vendre véhicule ")
     void testVendreVehicule() {
         // Configuration initiale
         joueur.setArgent(200); // Le joueur commence avec 200 €
@@ -241,6 +252,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("ajout occasion au garage ")
     public void testAjouterVehiculeAuGarageOccasion() {
         // vérif si véhicule bien ajouter au stock
         garagiste.ajouterVehiculeAuGarageOccasion(voiture);
@@ -249,6 +261,7 @@ class GaragisteTest {
     }
 
     @Test
+    @DisplayName("achat occasion cas normal")
     public void testAcheterVehiculeOccasion() {
         // Le joueur a assez d'argent
         joueur.setArgent(150);  // Le joueur a assez d'argent pour acheter la voiture
@@ -271,6 +284,7 @@ class GaragisteTest {
    }
 
     @Test
+    @DisplayName("achat occasion cas solde insuffisant")
     public void testAcheterVehiculeOccasion_insuffisant() {
 
         joueur.setArgent(50);  // Le joueur a 50€, mais le prix de la voiture est de 100€
