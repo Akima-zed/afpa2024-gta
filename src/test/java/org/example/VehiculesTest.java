@@ -1,6 +1,7 @@
 package org.example;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -14,6 +15,7 @@ class VehiculesTest {
     private Vehicules voiture;
 
     @Test
+    @DisplayName("conduire")
     void testConduire() {
         //cas normal
         Personnage joueur = new Personnage("zed", 20, 175, "Homme");
@@ -42,6 +44,7 @@ class VehiculesTest {
     }
 
     @Test
+    @DisplayName("prendre dégats")
     void prendreDegats() {
         Personnage joueur = new Personnage("zed", 20, 175, "Homme");
         voiture = new Voiture(MarqueVehicules.AUDI, ModeleVehicules.MTLCA, "Rouge", proprietaire);
@@ -72,6 +75,7 @@ class VehiculesTest {
     }
 
     @Test
+    @DisplayName("Dégat négatif")
     void testDegatsNegatifs() {
         // Initialisation de la voiture avec des valeurs valides
         Personnage proprietaire = new Personnage("Proprio", 30, 180, "Femme");
@@ -91,6 +95,7 @@ class VehiculesTest {
     }
 
     @Test
+    @DisplayName("sortir véhicule")
     void sortirVehicule() {
         Personnage joueur2 = new Personnage("julie", 11, 160, "Femme");
         voiture = new Voiture(MarqueVehicules.AUDI, ModeleVehicules.MTLCA, "Rouge", proprietaire);

@@ -25,7 +25,8 @@ class CoiffeurTest {
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 0 (for "Zidane")
-        assertEquals(0, personnage.getLongueurCheveux(), "The hair length should be updated to 0 after the 'Zidane' haircut.");
+        assertEquals(0, personnage.getLongueurCheveux(), "The hair length should be updated to 0 " +
+                "after the 'Zidane' haircut.");
     }
 
     @Test
@@ -42,7 +43,8 @@ class CoiffeurTest {
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 3 (for "Militaire")
-        assertEquals(3, personnage.getLongueurCheveux(), "The hair length should be updated to 3 after the 'Militaire' haircut.");
+        assertEquals(3, personnage.getLongueurCheveux(), "The hair length should be updated to 3 " +
+                "after the 'Militaire' haircut.");
     }
 
     @Test
@@ -59,7 +61,8 @@ class CoiffeurTest {
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 9 (for "Courts")
-        assertEquals(9, personnage.getLongueurCheveux(), "The hair length should be updated to 9 after the 'Courts' haircut.");
+        assertEquals(9, personnage.getLongueurCheveux(), "The hair length should be updated to 9 " +
+                "after the 'Courts' haircut.");
     }
 
     @Test
@@ -76,7 +79,8 @@ class CoiffeurTest {
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 22 (for "Mi_Longs")
-        assertEquals(22, personnage.getLongueurCheveux(), "The hair length should be updated to 22 after the 'Mi_Longs' haircut.");
+        assertEquals(22, personnage.getLongueurCheveux(), "The hair length should be updated to 22" +
+                "after the 'Mi_Longs' haircut.");
     }
 
     @Test
@@ -93,7 +97,8 @@ class CoiffeurTest {
         coiffeur.choisirTypeDeCoupe(personnage);
 
         // Verify that the hair length is updated to 40 (for "Longs")
-        assertEquals(40, personnage.getLongueurCheveux(), "The hair length should be updated to 40 after the 'Longs' haircut.");
+        assertEquals(40, personnage.getLongueurCheveux(), "The hair length should be updated to 40 " +
+                "after the 'Longs' haircut.");
     }
 
     @Test
@@ -111,7 +116,8 @@ class CoiffeurTest {
         coiffeur.poserExtensions(personnage);
 
         // Verify that the hair length is still 60 (no extension added)
-        assertEquals(60, personnage.getLongueurCheveux(), "The hair length should remain at 60 because extensions cannot be added.");
+        assertEquals(60, personnage.getLongueurCheveux(), "The hair length should remain at 60 " +
+                "because extensions cannot be added.");
     }
 
     @Test
@@ -129,7 +135,8 @@ class CoiffeurTest {
         coiffeur.poserExtensions(personnage);
 
         // Verify that the hair length is updated to 50 (30 + 20)
-        assertEquals(50, personnage.getLongueurCheveux(), "The hair length should be updated to 50 after adding 20 cm extensions.");
+        assertEquals(50, personnage.getLongueurCheveux(), "The hair length should be updated to" +
+                " 50 after adding 20 cm extensions.");
     }
 
     @Test
@@ -151,30 +158,35 @@ class CoiffeurTest {
         coiffeur.facturerClient();  // This should print "See you soon!"
 
         // Verify that the player's money has been deducted accordingly
-        assertEquals(initialMoney - haircutCost, personnage.getArgent(), "The player's money should be deducted by the haircut cost.");
+        assertEquals(initialMoney - haircutCost, personnage.getArgent(), "The player's money should" +
+                " be deducted by the haircut cost.");
     }
 
     @Test
     @DisplayName("factureClient - Joueur has not the money")
-    void testFacturerClientPasArgent() {
-        // Create a real Personnage object
+    void testClientSansArgentPourPayer() {
         Personnage personnage = new Personnage("Player1", 15, 180, "Male");
+        personnage.setArgent(5); // initialiser le solde client à 5€
         Coiffeur coiffeur = new Coiffeur("John", 15, 180, "Male");
 
-        // Let's test the billing method after a cut
-        // First, simulate the haircut and set the cost for a specific cut
-        int haircutCost = coiffeur.getCostForCoupe(Type_Coupe.COURT);  // This should return 18 for "Courts"
+        // Définir une coupe plus chere que le solde du joueur
+        Type_Coupe typeCoupeTest = Type_Coupe.MI_LONGS; // prix = 44
+        int montantTest = coiffeur.getCostForCoupe(typeCoupeTest);
 
-        // We simulate the player paying for the haircut (Here, let's assume they pay it)
-        int initialMoney = personnage.getArgent(); // Assume the player has some initial money
-        personnage.setArgent(initialMoney - haircutCost); // Deduct money for the haircut
+        // Appel de la méthode payer
+        boolean resultatPaiement = coiffeur.payer( personnage,coiffeur, montantTest);
 
-        // Call the billing method
-        coiffeur.facturerClient();  // This should print "See you soon!"
+        // Vérifier que le client n'a pas pu payer
+        assertFalse(resultatPaiement, "La méthode payer doit retourner false si le solde est insuffisant.");
 
-        // Verify that the player's money has been deducted accordingly
-        assertEquals(initialMoney - haircutCost, personnage.getArgent(), "The player's money should be deducted by the haircut cost.");
+        // Vérifier que la facturation n'a pas été appliquée
+        coiffeur.facturer(personnage, typeCoupeTest);
+
+        // S'assurer que le solde reste inchangé après la tentative de paiement
+        assertEquals(5, personnage.getArgent(), "Le solde du client ne doit pas changer après une" +
+                " tentative échouée.");
     }
+
 
     @Test
     void payerTest() {
