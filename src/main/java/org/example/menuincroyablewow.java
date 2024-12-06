@@ -6,14 +6,16 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- *
+ * Cette classe représente le système de menu principal du jeu, offrant au joueur plusieurs choix et options telles que créer une nouvelle partie,
+ * gérer les véhicules, visiter divers endroits (comme le coiffeur ou le garagiste), et interagir avec les personnages du jeu.
  */
 public class menuincroyablewow {
+
 
     // ----------------------- AFFICHAGE ----------------------------------
 
     /**
-     * Menu kryesore me te cilen nis loja
+     * Affiche le menu principal du jeu, où le joueur peut commencer une nouvelle partie ou quitter.
      */
     public static void menuPrincipal() {
         Scanner scanner = new Scanner(System.in);
@@ -28,7 +30,6 @@ public class menuincroyablewow {
                 "╚██████╔╝  ██║   ██║  ██║    ██║     ╚██████╔╝╚██████╔╝\n" +
                 " ╚═════╝   ╚═╝   ╚═╝  ╚═╝    ╚═╝      ╚═════╝  ╚═════╝ ");
         System.out.println("*****************************");
-
 
         while (true) {
             try {
@@ -60,7 +61,7 @@ public class menuincroyablewow {
     }
 
     /**
-     *
+     * Lance une nouvelle partie où le joueur peut créer un personnage, personnaliser son apparence et son environnement.
      */
     private static void newGame() {
         Scanner scanner = new Scanner(System.in);
@@ -102,8 +103,9 @@ public class menuincroyablewow {
     }
 
     /**
+     * Affiche le menu du joueur permettant d'interagir avec divers personnages et objets du jeu (véhicules, coiffeur, garagiste).
      *
-     * @param personnage
+     * @param personnage L'objet représentant le personnage du joueur.
      */
     public static void menuJoueur(Personnage personnage) {
         Scanner scanner = new Scanner(System.in);
@@ -120,7 +122,8 @@ public class menuincroyablewow {
         while (true) {
             try {
                 System.out.println("\t\t\tMenu du Joueur");
-                System.out.println("-------------------------------------------");;
+                System.out.println("-------------------------------------------");
+                ;
                 System.out.println("Qu'est-ce que vous voulez faire:\n" +
                         "1. Menu Vehicules\n" +
                         "2. Aller chez Coiffeur\n" +
@@ -161,8 +164,10 @@ public class menuincroyablewow {
     }
 
     /**
-     * Méthode qui affiche notre menu de sélection de quoi faire avec les véhicules
-     * @param joueur Joueur qui sera passé dans les autres méthodes plus bas
+     * Affiche un menu permettant au joueur de choisir une action à réaliser avec ses véhicules.
+     * Il offre des options pour choisir un type de véhicule spécifique ou afficher une liste des véhicules disponibles.
+     *
+     * @param joueur Le joueur dont les véhicules seront affichés et sélectionnés.
      */
     public static void menuVehicules(Personnage joueur) {
         Scanner scannerVehicules = new Scanner(System.in);
@@ -181,36 +186,30 @@ public class menuincroyablewow {
             System.out.print("Votre choix: ");
             int choixScanner = scannerVehicules.nextInt();
 
-            switch (choixScanner) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                    System.out.println("Vous avez choisi -> " + (choixScanner == 1 ? "Une Voiture" :
-                            (choixScanner == 2 ? "Une Avion" :
-                                    (choixScanner == 3 ? "Une Bateau" :
-                                            (choixScanner == 4 ? "Une Moto ?" :
-                                                    (choixScanner == 5 ? "Une Camion" : "Liste des véhicules disponibles"))))));
-                    System.out.println("-------------------------------------------");
-                    afficherVehicules(joueur, choixScanner);
-                    break;
-                case 7:
-                    creerVehicule(joueur);
-                    break;
-                case 8:
-                    return;
-                default:
-                    System.out.println("Veuillez choisir un nombre valide svp !");
-                    break;
+            if (choixScanner >= 1 && choixScanner <= 6) {
+                System.out.println("Vous avez choisi -> " + (choixScanner == 1 ? "Une Voiture" :
+                        (choixScanner == 2 ? "Une Avion" :
+                                (choixScanner == 3 ? "Une Bateau" :
+                                        (choixScanner == 4 ? "Une Moto ?" :
+                                                (choixScanner == 5 ? "Une Camion" : "Liste des véhicules disponibles"))))));
+                System.out.println("-------------------------------------------");
+                afficherVehicules(joueur, choixScanner);
+            } else if (choixScanner == 7) {
+                creerVehicule(joueur);
+                break;
+            } else if (choixScanner == 8) {
+                return;
+            } else {
+                System.out.println("Veuillez choisir un nombre valide svp !");
+                break;
             }
         }
     }
 
     /**
      * Méthode pour afficher les véhicules disponibles par type et ensuite pouvoir les choisir
-     * @param joueur Le joueur qui possède ces véhicules
+     *
+     * @param joueur      Le joueur qui possède ces véhicules
      * @param information Aucune idée
      */
     public static void afficherVehicules(Personnage joueur, int information) {
@@ -223,25 +222,20 @@ public class menuincroyablewow {
             if (information == 1) {
                 System.out.println("\t\t\tMenu Voiture");
                 System.out.println("-------------------------------------------");
-            }
-            else if (information == 2) {
+            } else if (information == 2) {
                 System.out.println("\t\t\tMenu Avion");
                 System.out.println("-------------------------------------------");
-            }
-            else if (information == 3) {
+            } else if (information == 3) {
                 System.out.println("\t\t\tMenu Bateau");
                 System.out.println("-------------------------------------------");
-            }
-            else if (information == 4) {
+            } else if (information == 4) {
                 System.out.println("\t\t\tMenu Moto");
                 System.out.println("-------------------------------------------");
-            }
-            else if (information == 5) {
+            } else if (information == 5) {
                 System.out.println("\t\t\tMenu Moto");
                 System.out.println("-------------------------------------------");
-            }
-            else if (information == 6) {
-                System.out.println("Liste des véhicules disponibles pour "+joueur.getPseudo()+" : ");
+            } else if (information == 6) {
+                System.out.println("Liste des véhicules disponibles pour " + joueur.getPseudo() + " : ");
                 System.out.println("-------------------------------------------");
             }
 
@@ -296,7 +290,7 @@ public class menuincroyablewow {
             }
         }
 
-        if (information == 6){
+        if (information == 6) {
             System.out.println("\nPress any button to return to the main vehicle menu!");
             Scanner scanner = new Scanner(System.in);
             scanner.nextLine();
@@ -306,11 +300,11 @@ public class menuincroyablewow {
             System.out.println("-------------------------------------------");
             System.out.println("Souhaitez-vous :");
             System.out.println("1 - \tSélectionner un véhicule");
-            System.out.println("2 - \tRetourner au menu principal");
+            System.out.println("2 - \tBack");
             Scanner scannerChoixVoiture = new Scanner(System.in);
             System.out.print("Votre choix: ");
             int choixMenuVehicules = scannerChoixVoiture.nextInt();
-            switch (choixMenuVehicules){
+            switch (choixMenuVehicules) {
                 case 1:
                     System.out.println("Vous avez choisi -> Sélectionner un véhicule");
                     System.out.println("-------------------------------------------");
@@ -329,34 +323,36 @@ public class menuincroyablewow {
 
     /**
      * Nous permet de pouvoir choisir un véhicule
+     *
      * @param vehiculesList La liste des véhicules disponibles à choisir
-     * @param position Aucune idée
-     * @param joueur Le joueur qui possède ces véhicules qu'on va passer aux autres méthodes
+     * @param position      Aucune idée
+     * @param joueur        Le joueur qui possède ces véhicules qu'on va passer aux autres méthodes
      */
     public static void menuVehiculesAvance(List<Vehicules> vehiculesList, int position, Personnage joueur) {
 
         int positionVoiture = position - 1;
-        if (vehiculesList.get(positionVoiture) == null){
+        if (vehiculesList.get(positionVoiture) == null) {
             System.out.println("This car dont exist!");
-        } else{
+        } else {
             menuVehicules(vehiculesList.get(positionVoiture), joueur);
         }
     }
 
     /**
      * Affiche les méthodes disponibles pour un véhicule
+     *
      * @param vehicule Le véhicule qu'on va utiliser
-     * @param joueur Le joueur qui va le faire
+     * @param joueur   Le joueur qui va le faire
      */
-    public static void menuVehicules(Vehicules vehicule, Personnage joueur){
+    public static void menuVehicules(Vehicules vehicule, Personnage joueur) {
         System.out.println("-------------------------------------------");
-        System.out.println("Que voulez-vous faire avec votre "+vehicule.getMarque()+" - "+vehicule.getModele()+" ?");
+        System.out.println("Que voulez-vous faire avec votre " + vehicule.getMarque() + " - " + vehicule.getModele() + " ?");
         while (true) {
             vehicule.afficherMethodes();
             Scanner scannerVehicule = new Scanner(System.in);
             System.out.print("Que voulez-vous faire ? ");
             int choixMenuVehicules = scannerVehicule.nextInt();
-            switch (choixMenuVehicules){
+            switch (choixMenuVehicules) {
                 case 1:
                     System.out.println("Vous avez choisi -> Afficher les informations du vehicule");
                     System.out.println("-------------------------------------------");
@@ -388,9 +384,9 @@ public class menuincroyablewow {
         }
     }
 
-
     /**
      * Permet juste de créer un véhicule et l'ajouter à l'inventaire du joueur
+     *
      * @param joueur Le joueur qui va recevoir le véhicule
      */
     public static void creerVehicule(Personnage joueur) {
@@ -467,6 +463,7 @@ public class menuincroyablewow {
 
     /**
      * Créé la voiture avec les infos voulues
+     *
      * @return renvoie la marque, TITANIC si l'input est mauvais
      */
     public static MarqueVehicules creerVoiture() {
@@ -495,6 +492,7 @@ public class menuincroyablewow {
 
     /**
      * Créé l'avion avec les infos voulues
+     *
      * @return renvoie la marque, TITANIC si l'input est mauvais
      */
     public static MarqueVehicules creerAvion() {
@@ -521,6 +519,7 @@ public class menuincroyablewow {
 
     /**
      * Créé le bateau avec les infos voulues
+     *
      * @return renvoie la marque, TITANIC si l'input est mauvais
      */
     public static MarqueVehicules creerBateau() {
@@ -547,6 +546,7 @@ public class menuincroyablewow {
 
     /**
      * Créé le camion avec les infos voulues
+     *
      * @return renvoie la marque, TITANIC si l'input est mauvais
      */
     public static MarqueVehicules creerCamion() {
@@ -573,6 +573,7 @@ public class menuincroyablewow {
 
     /**
      * Créé la moto avec les infos voulues
+     *
      * @return renvoie la marque, TITANIC si l'input est mauvais
      */
     public static MarqueVehicules creerMoto() {
@@ -599,6 +600,7 @@ public class menuincroyablewow {
 
     /**
      * Permet de choisir la couleur de sa voiture
+     *
      * @return Renvoie un string qui correspong à la couleur
      */
     public static String choixCouleurVehicule() {
@@ -612,6 +614,7 @@ public class menuincroyablewow {
 
     /**
      * Permet de choisir un modèle pour notre véhicule. Comme il n'y a pas de modèle spécifique par véhicule osef
+     *
      * @return renvoie le Modèle choisi
      */
     public static ModeleVehicules choixModele() {
@@ -657,8 +660,11 @@ public class menuincroyablewow {
     // ----------------------- CREATION PERSONNAGE + ENVIRONMENT ----------------------------------
 
     /**
+     * Cette méthode crée un environnement pour le personnage en lui attribuant plusieurs véhicules différents.
+     * Elle crée une voiture, un bateau, un avion et une moto, puis les ajoute à la liste des véhicules du personnage.
      *
-     * @param personnage
+     * @param personnage Le personnage auquel les véhicules seront associés. Ce paramètre représente l'utilisateur du jeu
+     *                   auquel ces objets sont attribués.
      */
     public static void createEnvironment(Personnage personnage) {
         Voiture voiture = new Voiture(MarqueVehicules.AUDI, ModeleVehicules.OPTH, "red", personnage);
@@ -686,7 +692,7 @@ public class menuincroyablewow {
     }
 
     /**
-     * FOnction pour déterminer quels vêtements notre personnage va porter
+     * Fonction pour déterminer quels vêtements notre personnage va porter
      *
      * @param joueur Le personnage sur lequel on va mettre nos vêtements
      */
