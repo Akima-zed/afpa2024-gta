@@ -317,7 +317,7 @@ public class menuincroyablewow {
                             System.out.println("Vous avez choisi -> Sélectionner un véhicule");
                             System.out.println("-------------------------------------------");
                             menuVehiculesAvance(vehiculesList, joueur);
-                            break;
+                            return;
                         case 2:
                             System.out.println("Vous avez choisi -> Retourner au menu principal");
                             System.out.println("-------------------------------------------");
