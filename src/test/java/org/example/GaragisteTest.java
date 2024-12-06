@@ -17,23 +17,27 @@ class GaragisteTest {
 
     private Garagiste garagiste;
     private Voiture voiture;
+    private Voiture voiture2;
     private Personnage joueur;
+    private Personnage joueur2;
     private MarqueVehicules marque;
     private ModeleVehicules modele;
     private int prix;
 
     @BeforeEach
-    void setUp() {  // Initialisation d'un garagiste, d'un propriétaire et d'une voiture pour les tests
+    void setUp() {  // Initialisation d'un garagiste, d'un propriétaire et d'une voiture pour tout les tests
         joueur = new Personnage("Julie", 10, 160, "Femme");
-        garagiste = new Garagiste("MécanoMax", 15, 175, "Homme");
+        joueur2 = new Personnage("zed",11,155,"Homme");
+        garagiste = new Garagiste("Mécanonix", 15, 175, "Homme");
         voiture = new Voiture(MarqueVehicules.DELOREAN, ModeleVehicules.BTTF1985, "gris", joueur);
+        voiture2 = new Voiture(MarqueVehicules.FERRARI, ModeleVehicules.MTLCA, "rouge", joueur);
         MarqueVehicules marque = MarqueVehicules.AUDI;
         ModeleVehicules modele = ModeleVehicules.SLPKNT;
         prix = 50;
     }
 
     @Test
-    void testListerCompetence() {// On ne peut pas tester directement la méthode car elle attend une entrée utilisateur.
+    void testListerCompetence() {
         garagiste.listerCompetence(); // tester l'affichage
         Assertions.assertDoesNotThrow(() -> garagiste.listerCompetence());//vérif si méthode ne revoit pas exception
     }
@@ -112,6 +116,25 @@ class GaragisteTest {
     }
 
     @Test
+    void testRepeindreLeVehiculeAvecTroisEssais() {
+        // Cas où l'utilisateur entre trois fois une valeur invalide
+        String input = "123\ngris\n!!\n"; // Simule 3 entrées invalides
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        joueur.setArgent(100); // Le joueur a de l'argent pour la peinture
+        String couleurInitiale = voiture.getCouleur(); // Récupérer la couleur initiale (gris)
+
+        garagiste.repeindreLeVehicule(joueur, voiture);
+
+        // Vérification que la couleur du véhicule n'a pas changé après trois essais infructueux
+        assertEquals(couleurInitiale, voiture.getCouleur(), "La couleur du véhicule ne doit pas changer" +
+                " après trois essais infructueux.");
+        assertEquals(50, joueur.getArgent(), "L'argent du joueur ne doit pas changer après trois " +
+                "essais infructueux.");
+
+    }
+
+    @Test
     void testFacturerClient() {// Initialiser les données de test
         voiture.setPointsDegats(50);
         garagiste.reparerCarrosserie(joueur, voiture);   // Simulation de réparation de la carrosserie
@@ -126,24 +149,159 @@ class GaragisteTest {
 
     @Test
     void testAcheterVehicule() {
-        // cas valide
-        garagiste.acheterVehicule(joueur); // achat effectuer
-        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit avoir un véhicule.");
-        assertEquals(100, joueur.getArgent(), "Le joueur doit avoir 100 € après l'achat.");
-        // cas pas assez d'argent*
-        assertEquals(0, joueur.getVehicules().size(), "Le joueur ne doit avoir aucun véhicule.");
-        assertEquals(40, joueur.getArgent(), "Le joueur doit toujours avoir 40 €.");
+        // je n'ai pas réussi sans remettre des paramètres et le véhicule avec un état "disponible"
+        voiture.setProprietaire(null); // Assurez-vous que le véhicule n'a pas de propriétaire
+        joueur.setArgent(150); // Le joueur a assez d'argent pour acheter
+        garagiste.getStockVehiculeOccasion().clear(); // Réinitialiser le stock
+        garagiste.getStockVehiculeOccasion().add(voiture); // Ajouter la voiture au stock
 
+
+        String input = "1\n";  // Simuler le choix 1 .
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        // Achat du véhicule avec un prix déterminé par les dégâts
+        int prix = voiture.getPointsDegats() > 90 ? 100 : 50;
+        garagiste.acheterVehicule(joueur); // Tentative d'achat
+
+        // cas avec argent suffisant
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit posséder 1 véhicule.");
+        assertEquals(150 - prix, joueur.getArgent(), "Le solde du joueur doit être réduit du prix " +
+                "d'achat.");
+        assertEquals(joueur, voiture.getProprietaire(), "Le joueur doit être le propriétaire du véhicule.");
+
+        // cas pas assez d'argent
+        joueur.setArgent(40);
+        garagiste.getStockVehiculeOccasion().clear(); // Réinitialiser le stock
+        garagiste.getStockVehiculeOccasion().add(voiture); // Ajouter à nouveau la voiture
+        System.setIn(new ByteArrayInputStream(input.getBytes())); // Re-simuler l'entrée
+        garagiste.acheterVehicule(joueur);
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur ne doit pas avoir de nouveau" +
+                " véhicule.");
+        assertEquals(40, joueur.getArgent(), "Le solde du joueur ne doit pas changer.");
+
+        // Restaurer System.in après le test
+        System.setIn(System.in);
     }
 
     @Test
     void testVendreVehicule() {
+        // Configuration initiale
+        joueur.setArgent(200); // Le joueur commence avec 200 €
+        joueur.getVehicules().clear(); // Réinitialiser la liste des véhicules
+        voiture.setProprietaire(joueur);
+        joueur.getVehicules().add(voiture); // Ajouter un véhicule au joueur
+
+        // Vérifications préliminaires
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit posséder 1 véhicule avant " +
+                "la vente.");
+        assertEquals(200, joueur.getArgent(), "Le solde initial du joueur doit être de 200 €.");
+
+        // Simuler les entrées utilisateur pour vendre le véhicule
+        String simulatedInput = "1\nO\n"; // Le joueur choisit le premier véhicule et confirme la vente
+        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes())); // Simuler System.in
+
+        // Appeler la méthode vendreVehicule
         garagiste.vendreVehicule(joueur);
-        assertEquals(250,joueur.getArgent(),"Le joueur devrait etre créditer");
-        assertEquals(1,joueur.getVehicules().size(),"le joueur possède 1 véhicule");
+
+        // Vérifications après la vente
+        assertEquals(0, joueur.getVehicules().size(), "Le joueur ne doit plus avoir de véhicules" +
+                " après la vente.");
+        assertEquals(300, joueur.getArgent(), "Le solde doit être augmenté de 100 € (prix pour un" +
+                " véhicule avec dégâts > 90).");
+        assertTrue(garagiste.getStockVehiculeOccasion().contains(voiture), "Le véhicule vendu doit être" +
+                " ajouté au stock d'occasion.");
+
+        // Tester la réponse "N" pour annuler la vente
+        joueur.getVehicules().add(voiture); // Ajouter à nouveau le véhicule
+        simulatedInput = "1\nN\n"; // Le joueur choisit le premier véhicule mais annule la vente
+        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes())); // Simuler System.in
+
+        garagiste.vendreVehicule(joueur);
+
+        // Vérifications après l'annulation
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit toujours posséder son " +
+                "véhicule après annulation.");
+        assertEquals(300, joueur.getArgent(), "Le solde du joueur ne doit pas changer après " +
+                "annulation.");
+
+        // Tester un choix invalide
+        simulatedInput = "2\n"; // Le joueur choisit une option invalide
+        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes())); // Simuler System.in
+
+        garagiste.vendreVehicule(joueur);
+
+        // Vérifications après un choix invalide
+        assertEquals(1, joueur.getVehicules().size(), "Le joueur doit toujours posséder son" +
+                " véhicule après un choix invalide.");
+        assertEquals(300, joueur.getArgent(), "Le solde du joueur ne doit pas changer après" +
+                " un choix invalide.");
+
+        // Restaurer System.in
+        System.setIn(System.in);
     }
 
+    @Test
+    public void testAjouterVehiculeAuGarageOccasion() {
+        // vérif si véhicule bien ajouter au stock
+        garagiste.ajouterVehiculeAuGarageOccasion(voiture);
+        assertTrue(garagiste.getStockVehiculeOccasion().contains(voiture));
 
+    }
 
+    @Test
+    public void testAcheterVehiculeOccasion() {
+        // Le joueur a assez d'argent
+        joueur.setArgent(150);  // Le joueur a assez d'argent pour acheter la voiture
 
+        // Ajouter la voiture au stock du garagiste
+        garagiste.getStockVehiculeOccasion().clear();  // Réinitialiser le stock
+        garagiste.getStockVehiculeOccasion().add(voiture);  // Ajouter la voiture au stock
+
+        int argentInitial = joueur.getArgent();  // Sauvegarder l'argent initial du joueur
+
+        // Simuler l'entrée de l'utilisateur pour choisir le véhicule (choisir la première voiture)
+        System.setIn(new ByteArrayInputStream("1\n".getBytes()));  // Le joueur choisit le véhicule 1
+        garagiste.acheterVehiculeOccasion(joueur);  // Le joueur tente d'acheter la voiture
+
+        // Assertions pour vérifier l'achat du véhicule
+        assertTrue(joueur.getVehicules().contains(voiture), "La voiture n'a pas été ajoutée.");
+        assertEquals(argentInitial - 100, joueur.getArgent(), "Le solde du joueur n'a pas été mis " +
+                "à jour correctement.");
+        assertEquals(joueur, voiture.getProprietaire(), "Le joueur n'est pas le propriétaire de la voiture.");
+   }
+
+    @Test
+    public void testAcheterVehiculeOccasion_insuffisant() {
+
+        joueur.setArgent(50);  // Le joueur a 50€, mais le prix de la voiture est de 100€
+
+        // Ajouter la voiture au stock du garagiste
+        garagiste.getStockVehiculeOccasion().clear();  // Réinitialiser le stock
+        garagiste.getStockVehiculeOccasion().add(voiture);  // Ajouter la voiture au stock
+
+        int argentInitial = joueur.getArgent();  // Sauvegarder l'argent initial du joueur
+
+        // Vérification avant de commencer l'achat
+        System.out.println("Argent initial: " + argentInitial);
+        System.out.println("Avant achat, véhicules du joueur: " + joueur.getVehicules().size());
+
+        // Simuler l'entrée de l'utilisateur pour choisir le véhicule (choisir la première voiture)
+        System.setIn(new ByteArrayInputStream("1\n".getBytes()));  // Le joueur choisit la voiture 1
+        garagiste.acheterVehiculeOccasion(joueur);  // Le joueur tente d'acheter la voiture
+
+        // Vérifications après l'achat
+        System.out.println("Après achat, véhicules du joueur: " + joueur.getVehicules().size());
+
+        // Assertions pour vérifier que l'achat n'a pas eu lieu
+        assertFalse(joueur.getVehicules().contains(voiture), "La voiture n'a pas été ajoutée.");
+        assertEquals(argentInitial, joueur.getArgent(), "Le solde du joueur doit rester inchangé.");
+        assertTrue(garagiste.getStockVehiculeOccasion().contains(voiture), "Le véhicule doit rester dans le " +
+                "stock du garagiste.");
+
+    }
 }
+
+
+
+
+

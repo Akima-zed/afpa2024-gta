@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
+/**
+ * La classe Garagiste représente un personnage spécialisé dans les réparations de véhicules dans un garage.
+ * Elle étend la classe Personnage et implémente l'interface Metiers.
+ */
 public class Garagiste extends Personnage implements Metiers {
 
     // Attributs
@@ -16,11 +20,29 @@ public class Garagiste extends Personnage implements Metiers {
     private List<Voiture> vehiculesEnVente ; // Liste des véhicules disponibles à la vente
     private List<Voiture> stockVehiculeOccasion = new ArrayList<>();// véhicules disponibles chez le garagiste
 
+    /**
+     * Constructeur de la classe Garagiste.
+     * Initialise un garagiste avec un pseudo, des caractéristiques physiques, et une liste de véhicules en vente.
+     *
+     * @param pseudo le pseudo du garagiste.
+     * @param longueurCheveux la longueur des cheveux du garagiste.
+     * @param taille la taille du garagiste.
+     * @param sexe le sexe du garagiste.
+     * @param vehiculesEnVente la liste des véhicules en vente.
+     */
     public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe, List<Voiture> vehiculesEnVente) {
         super(pseudo, longueurCheveux, taille, sexe);
     }
 
-    // Constructeur
+    /**
+     * Constructeur de la classe Garagiste.
+     * Initialise un garagiste avec un pseudo, des caractéristiques physiques, mais sans véhicules en vente.
+     *
+     * @param pseudo le pseudo du garagiste.
+     * @param longueurCheveux la longueur des cheveux du garagiste.
+     * @param taille la taille du garagiste.
+     * @param sexe le sexe du garagiste.
+     */
     public Garagiste(String pseudo, int longueurCheveux, int taille, String sexe) {
         super(pseudo, longueurCheveux, taille, sexe);
 
@@ -39,8 +61,10 @@ public class Garagiste extends Personnage implements Metiers {
          stockVehiculeOccasion = new ArrayList<>();
     }
 
-    // Méthodes
-
+    /**
+     * Liste les compétences disponibles du garagiste.
+     * Affiche les options d'actions que le joueur peut choisir.
+     */
     @Override
     public void listerCompetence() {
         System.out.println("\nQue voulez-vous que " + this.getPseudo() + " fasse aujourd'hui ? \n");
@@ -52,6 +76,12 @@ public class Garagiste extends Personnage implements Metiers {
     public void listerCompetence(Personnage personnage) { // Pas utilisé ici concerne Class coiffeur
     }
 
+    /**
+     * Affiche le menu principal du garage et gère les choix de tâches du joueur.
+     *
+     * @param joueur le joueur qui souhaite utiliser les services du garagiste.
+     * @param voiture la voiture à réparer.
+     */
     public void menu(Personnage joueur, Voiture voiture) {
         Scanner scanner = new Scanner(System.in);
         boolean quitter = false;
@@ -96,7 +126,14 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
-    void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) {
+    /**
+     * Demande au joueur s'il souhaite effectuer une autre réparation ou voir la facture.
+     *
+     * @param scanner le scanner pour lire les entrées de l'utilisateur.
+     * @param joueur le joueur qui a déposé la voiture.
+     * @param voiture la voiture à réparer.
+     */
+    void demanderContinuerOuFacture(Scanner scanner, Personnage joueur, Voiture voiture) { //test scanner en parametre
         System.out.println("\nSouhaitez-vous effectuer une autre réparation ou voir la facture ?");
         System.out.println("1 : Revenir au menu garage. ");
         System.out.println("2 : Voir la facture et quitter le garage .");
@@ -112,6 +149,13 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Effectue le travail de réparation sur la voiture en fonction de la compétence choisie.
+     *
+     * @param idCompetence l'identifiant de la compétence à effectuer.
+     * @param client le client qui a déposé la voiture.
+     * @param voiture la voiture à réparer.
+     */
     @Override
     public void effectuerLeTravail(int idCompetence, Personnage client, Voiture voiture) {
         this.voitureEnCours = voiture;
@@ -125,6 +169,12 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Répare la carrosserie du véhicule.
+     *
+     * @param client le client qui a déposé la voiture.
+     * @param voiture la voiture à réparer.
+     */
     public void reparerCarrosserie(Personnage client, Voiture voiture) {
         System.out.println("\n" + this.getPseudo() + " travaille sur votre : " + voiture.getMarque() +
                 " " + voiture.getModele());
@@ -144,6 +194,12 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Répare le moteur du véhicule.
+     *
+     * @param client le client qui a déposé la voiture.
+     * @param voiture la voiture à réparer.
+     */
     public void reparerLeMoteur(Personnage client, Voiture voiture) {
         System.out.println("\n" + this.getPseudo() + " travaille sur votre : " + voiture.getMarque() +
                 " " + voiture.getModele());
@@ -163,6 +219,12 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Peint le véhicule dans une nouvelle couleur.
+     *
+     * @param client le client qui a déposé la voiture.
+     * @param voiture la voiture à repeindre.
+     */
     public void repeindreLeVehicule(Personnage client, Voiture voiture) {
         // Affichage de la voiture en cours de réparation
         System.out.println("\n" + this.getPseudo() + " travaille sur votre : " + voiture.getMarque() +
@@ -196,6 +258,9 @@ public class Garagiste extends Personnage implements Metiers {
         System.out.println("Trop d'essais infructueux. Retour au menu principal.");
     }
 
+    /**
+     * Affiche la facture pour les réparations effectuées et le montant total.
+     */
     @Override
     public void facturerClient() {
         if (voitureEnCours == null || idCompetenceEnCours == -1) {
@@ -218,6 +283,10 @@ public class Garagiste extends Personnage implements Metiers {
         totalFacture = 0;
     }
 
+    /**
+     * Affiche le menu d'achat et de vente de véhicules et gère les choix du joueur.
+     * @param joueur Le joueur qui effectue l'achat ou la vente.
+     */
     public void menuAchatVente(Personnage joueur) {
         Scanner scanner = new Scanner(System.in);
         boolean continuer = true;
@@ -265,6 +334,10 @@ public class Garagiste extends Personnage implements Metiers {
     }
 
 
+    /**
+     * Affiche les véhicules disponibles pour un joueur et permet de sélectionner une catégorie pour filtrer les véhicules.
+     * @param joueur Le joueur pour lequel afficher les véhicules.
+     */
     public void afficherVehicules(Personnage joueur) {
         // Affichage de la liste des véhicules du joueur
         System.out.println("\n=== Liste des véhicules disponibles pour " + joueur.getPseudo() + " ===");
@@ -422,6 +495,12 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Permet au joueur de vendre un de ses véhicules.
+     * Le véhicule choisi est retiré de la liste des véhicules du joueur et ajouté au stock d'occasion du garagiste.
+     *
+     * @param joueur Le personnage joueur qui effectue la vente.
+     */
     public void vendreVehicule(Personnage joueur) {
         Scanner scanner = new Scanner(System.in);
 
@@ -469,7 +548,7 @@ public class Garagiste extends Personnage implements Metiers {
                 joueur.getVehicules().remove(choixVehicule);
 
                 // Ajouter le véhicule au stock d'occasion
-                ajouterVehiculeAuGarageOccasion(voitureEnCours);
+                ajouterVehiculeAuGarageOccasion(vehiculeChoisi);
 
                 System.out.println("\nVente effectuée ! Votre solde est maintenant de : " + joueur.getArgent() + " €.");
             } else if (reponse.equals("N")) {
@@ -482,12 +561,23 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
-    private void ajouterVehiculeAuGarageOccasion(Voiture vehicule) {
-        stockVehiculeOccasion.add(vehicule); // Ajouter le véhicule au stock d'occasion du garagiste
+    /**
+     * Ajoute un véhicule au stock d'occasion du garagiste.
+     *
+     * @param vehicule Le véhicule à ajouter au stock.
+     */
+    void ajouterVehiculeAuGarageOccasion(Vehicules vehicule) {
+        stockVehiculeOccasion.add((Voiture) vehicule); // Ajouter le véhicule au stock d'occasion du garagiste
         System.out.println("Le véhicule " + vehicule.getMarque() + " " + vehicule.getModele() + " est maintenant dans" +
                 " le stock d'occasion du garagiste.");
     }
 
+    /**
+     * Permet au joueur d'acheter un véhicule d'occasion.
+     * Vérifie la disponibilité du véhicule et si le joueur a suffisamment d'argent.
+     *
+     * @param joueur Le personnage joueur qui effectue l'achat.
+     */
     public void acheterVehiculeOccasion(Personnage joueur) {
         Scanner scanner = new Scanner(System.in);
 
@@ -510,7 +600,17 @@ public class Garagiste extends Personnage implements Metiers {
                 return;
             }
 
-            int prixOccasion = vehiculeChoisi.getPointsDegats() > 90 ? 100 : 50;
+            // Calculer le prix en fonction du pourcentage de dégâts
+            int prixOccasion;
+            int pointsDegats = vehiculeChoisi.getPointsDegats();
+
+            if (pointsDegats > 90) {
+                prixOccasion = 100; // Très dégradé
+            } else if (pointsDegats > 50) {
+                prixOccasion = 75; // Moyennement dégradé
+            } else {
+                prixOccasion = 50; // Peu dégradé
+            }
 
             // Vérifier si le joueur a assez d'argent
             if (joueur.getArgent() >= prixOccasion) {
@@ -533,6 +633,12 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Permet au joueur d'acheter un véhicule neuf.
+     * Affiche les véhicules en stock et vérifie si le joueur peut se permettre d'acheter le véhicule choisi.
+     *
+     * @param joueur Le personnage joueur qui effectue l'achat.
+     */
     public void acheterVehicule(Personnage joueur) {
         Scanner scanner = new Scanner(System.in);
 
@@ -570,6 +676,9 @@ public class Garagiste extends Personnage implements Metiers {
         }
     }
 
+    /**
+     * Affiche tous les véhicules disponibles en stock, avec leur prix et leur état.
+     */
     public void afficherVehiculesEnStock() {
         System.out.println("=== VEHICULES DISPONIBLES EN STOCK ===");
         for (int i = 0; i < stockVehiculeOccasion.size(); i++) {
@@ -588,7 +697,6 @@ public class Garagiste extends Personnage implements Metiers {
                     " | État: " + etatProprietaire);
         }
     }
-
 
     public List<Voiture> getStockVehiculeOccasion() {
         return stockVehiculeOccasion;

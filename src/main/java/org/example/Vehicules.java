@@ -66,6 +66,9 @@ public abstract class Vehicules {
             String choix = scanner.nextLine();
             choix = choix.toUpperCase();
             if(choix.equals("O") || choix.equals("OUI")){
+                for (Personnage conducteur : this.getConducteur()) { //remettre l'ancien conducteur a qui on a volé
+                    conducteur.setEnConduite(false); // le véhicule sans état de conduite
+                }
                 this.conducteur.clear();
                 this.conducteur.add(joueur);
                 joueur.setEnConduite(true);
@@ -93,6 +96,13 @@ public abstract class Vehicules {
      * @param degats Le nombre de dégâts reçus
      */
     public void prendreDegats(int degats){
+        if (degats < 0) {
+            System.out.println("Les dégâts ne peuvent pas être négatifs.");
+            return; // Sortir sans rien faire
+        }
+        int nouveauxPointsDegats = this.getPointsDegats() - degats;
+        int nouveauxPointsMoteur = this.moteur.getPointDegats() - degats;
+
         this.setPointsDegats(this.getPointsDegats()-degats);
         this.moteur.setPointDegats(this.moteur.getPointDegats()-degats);
         // Si le véhicule ou le moteur atteint 0HP, on sort le conducteur
